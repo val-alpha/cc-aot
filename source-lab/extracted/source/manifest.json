@@ -1,0 +1,71 @@
+{
+  "$schema": "https://byvalab.studio/schemas/reconstruction-manifest.json",
+  "name": "claude-code-v2.1.337-reconstruction",
+  "version": "1.0.0",
+  "lab": "Byva Lab Studio",
+  "source": {
+    "binary": "Claude Code v2.1.337",
+    "type": "JIT (JavaScriptCore)",
+    "sizeBytes": 428303648,
+    "bunVersion": "1.5.0"
+  },
+  "extraction": {
+    "method": "objcopy + chunk parsing + pattern matching",
+    "chunksAnalyzed": 1211,
+    "chunksTotal": 4229,
+    "roundsCompleted": 100,
+    "extractedAt": "2026-12"
+  },
+  "reconstruction": {
+    "totalFiles": 23,
+    "language": "TypeScript",
+    "typeAnnotations": "inferred",
+    "categories": {
+      "core": ["workflows.ts", "models.ts", "tools.ts", "sessions.ts", "ultraplan.ts", "coordinator.ts", "side-question.ts"],
+      "ui": ["ink-renderer.ts", "ui-components.ts", "ui-helpers.ts"],
+      "system": ["errors.ts", "auth.ts", "cache.ts", "plugins.ts", "network.ts", "memory.ts", "context.ts", "monitoring.ts", "testing.ts", "deployment.ts"],
+      "polyfills": ["polyfills.ts", "url-polyfill.ts", "deep-research-workflow.ts"],
+      "index": ["index.ts"]
+    }
+  },
+  "files": [
+    { "path": "workflows.ts", "category": "core", "lines": 200, "description": "6 built-in workflows, registry, pipeline" },
+    { "path": "models.ts", "category": "core", "lines": 180, "description": "Model catalog, effort levels, cost index" },
+    { "path": "tools.ts", "category": "core", "lines": 220, "description": "Tool definitions, MCP, tool pool" },
+    { "path": "sessions.ts", "category": "core", "lines": 200, "description": "Session management, transcript, fork/resume" },
+    { "path": "ultraplan.ts", "category": "core", "lines": 220, "description": "Browser-based planning feature" },
+    { "path": "coordinator.ts", "category": "core", "lines": 230, "description": "Sub-agent coordination pattern" },
+    { "path": "side-question.ts", "category": "core", "lines": 200, "description": "Side question mechanism" },
+    { "path": "ink-renderer.ts", "category": "ui", "lines": 280, "description": "Yoga layout engine, custom nodes" },
+    { "path": "ui-components.ts", "category": "ui", "lines": 180, "description": "Button, Input, Select, Progress components" },
+    { "path": "ui-helpers.ts", "category": "ui", "lines": 60, "description": "UI helper functions" },
+    { "path": "errors.ts", "category": "system", "lines": 210, "description": "Error catalog, retry, circuit breaker" },
+    { "path": "auth.ts", "category": "system", "lines": 190, "description": "OAuth, tokens, permissions, sandbox" },
+    { "path": "cache.ts", "category": "system", "lines": 210, "description": "TTL cache, LRU, memoization" },
+    { "path": "plugins.ts", "category": "system", "lines": 170, "description": "Plugin loading, marketplace" },
+    { "path": "network.ts", "category": "system", "lines": 260, "description": "HTTP/2, HTTP/3, WebSocket, SSE" },
+    { "path": "memory.ts", "category": "system", "lines": 200, "description": "Memory stores, skills, context prefetch" },
+    { "path": "context.ts", "category": "system", "lines": 240, "description": "Context window, compaction, long context" },
+    { "path": "monitoring.ts", "category": "system", "lines": 360, "description": "Logging, metrics, profiling, tracing" },
+    { "path": "testing.ts", "category": "system", "lines": 380, "description": "Test runner, snapshots, mocks, benchmarks" },
+    { "path": "deployment.ts", "category": "system", "lines": 370, "description": "Releases, artifacts, CI/CD pipelines" },
+    { "path": "polyfills.ts", "category": "polyfills", "lines": 120, "description": "Error handling, Proxy polyfills" },
+    { "path": "url-polyfill.ts", "category": "polyfills", "lines": 180, "description": "URL, atob/btoa, structuredClone polyfills" },
+    { "path": "deep-research-workflow.ts", "category": "polyfills", "lines": 450, "description": "Deep research workflow implementation" },
+    { "path": "index.ts", "category": "index", "lines": 60, "description": "Export all components" }
+  ],
+  "statistics": {
+    "totalLines": 5260,
+    "totalFiles": 23,
+    "coreFiles": 7,
+    "uiFiles": 3,
+    "systemFiles": 10,
+    "polyfillFiles": 3
+  },
+  "references": {
+    "roundsSummary": "../docs/ROUNDS-1-100-SUMMARY.md",
+    "featureMap": "../docs/CLAUDE-CODE-FEATURE-MAP.md",
+    "sourceGroups": "../docs/SOURCE-GROUPS.md",
+    "methodology": "../../../docs/METODOLOGI.md"
+  }
+}
