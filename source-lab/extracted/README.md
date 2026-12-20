@@ -7,6 +7,8 @@ Koleksi source code dan dokumentasi yang diekstrak dari binary Claude Code v2.1.
 ```
 extracted/
 ├── docs/          # Dokumentasi Markdown
+│   ├── tasks/     # Dokumentasi Task 1-3
+│   └── ...        # Dokumentasi lainnya
 ├── source/        # TypeScript source files (dengan type annotations)
 ├── raw/           # Raw extracted JavaScript & data
 └── chunks/        # 1211 extracted chunk files (16 MB)
@@ -16,6 +18,7 @@ extracted/
 
 | File | Deskripsi |
 |------|-----------|
+| `tasks/` | Dokumentasi Task 1-3 (extraction, workflows, AOT comparison) |
 | `FEATURES.md` | Ringkasan fitur utama Claude Code |
 | `FEATURES-v2.md` | Inventory fitur lengkap v2 |
 | `DEEP-INVENTORY.md` | Env vars (1025), API endpoints, internal systems |
@@ -23,9 +26,6 @@ extracted/
 | `TEN-ROUND-SCAN.md` | Hasil 10 putaran deep scan |
 | `DEEP-RESEARCH.md` | Deep research workflow documentation |
 | `TERMINAL-UI.md` | Terminal UI (Ink framework) architecture |
-| `TASK1-EXTRACTION.md` | Dokumentasi chunk extraction |
-| `TASK2-WORKFLOWS.md` | Workflow logic analysis |
-| `TASK3-AOT-COMPARISON.md` | AOT vs JIT binary comparison |
 | `SUMMARY.md` | Extraction summary |
 | `deep-researcher-agent.md` | Deep researcher agent definition |
 
