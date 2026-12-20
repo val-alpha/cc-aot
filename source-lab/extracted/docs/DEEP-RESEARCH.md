@@ -1,19 +1,19 @@
-# Deep Research Workflow -- Extracted Source
+# Deep Research Workflow: Extracted Source
 
-Source code untuk fitur **deep research** di Claude Code v2.1.337, diekstrak dari
-binary JIT.
+Source code for the **deep research** feature in Claude Code v2.1.337, extracted from
+JIT binary.
 
-## File
+## Files
 
-| File | Deskripsi |
-|------|-----------|
-| `deep-research-workflow.ts` | Workflow implementation lengkap dengan TypeScript types |
-| `deep-research-workflow.js` | Raw minified JavaScript dari binary |
+| File | Description |
+|------|-------------|
+| `deep-research-workflow.ts` | Complete workflow implementation with TypeScript types |
+| `deep-research-workflow.js` | Raw minified JavaScript from binary |
 | `deep-researcher-agent.md` | Agent definition (markdown) |
 
-## Arsitektur Deep Research
+## Deep Research Architecture
 
-Pipeline 5 phase:
+5-phase pipeline:
 
 ```
 Scope → Search → Fetch → Verify → Synthesize
@@ -30,37 +30,37 @@ Scope → Search → Fetch → Verify → Synthesize
 ## Constants
 
 ```typescript
-VOTES_PER_CLAIM = 3        // Setiap claim diverifikasi 3 kali
+VOTES_PER_CLAIM = 3        // Each claim verified 3 times
 REFUTATIONS_REQUIRED = 2   // 2/3 refutes = claim killed
-MAX_FETCH = 15             // Max sources yang di-fetch
-MAX_VERIFY_CLAIMS = 25     // Max claims yang diverifikasi
+MAX_FETCH = 15             // Max sources to fetch
+MAX_VERIFY_CLAIMS = 25     // Max claims to verify
 ```
 
 ## Security Features
 
-Workflow ini include security hardening:
+This workflow includes security hardening:
 
-- **URL homograph protection**: Regex mencegah `evil.com\@trusted.com` attack
+- **URL homograph protection**: Regex prevents `evil.com\@trusted.com` attack
 - **Terminal escape prevention**: Strip C0/C1 controls, bidi chars, zero-width chars
 - **Quote forging prevention**: Strip double-quote lookalike Unicode family
-- **Prompt injection framing**: `WEB_NOTE` memisahkan web content dari instructions
+- **Prompt injection framing**: `WEB_NOTE` separates web content from instructions
 
 ## Effort Configuration
 
-Deep researcher agent menggunakan:
+Deep researcher agent uses:
 ```yaml
 model:
   id: {{OPUS_ID}}
   effort: low
 ```
 
-Agent menggunakan Opus model dengan effort level `low` untuk efisiensi biaya,
-karena tugasnya adalah orchestration (decompose, fetch, verify), bukan reasoning
-yang berat.
+Agent uses Opus model with `low` effort level for cost efficiency,
+because its task is orchestration (decompose, fetch, verify), not heavy
+reasoning.
 
-## Referensi
+## References
 
 - Raw extraction: `deep-research-workflow.js` (minified)
 - TypeScript version: `deep-research-workflow.ts` (readable, typed)
 - Agent definition: `deep-researcher-agent.md`
-- Offset di binary: ~224982983 (.bun section)
+- Binary offset: ~224982983 (.bun section)

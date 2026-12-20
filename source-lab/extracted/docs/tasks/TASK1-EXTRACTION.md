@@ -1,51 +1,51 @@
 # Task 1: Complete Source Code Extraction
 
-## Tujuan
+## Objective
 
-Extract complete source code dari semua chunks di section `.bun` binary Claude Code v2.1.337 JIT.
+Extract complete source code from all chunks in the `.bun` section of Claude Code v2.1.337 JIT binary.
 
-## Metodologi
+## Methodology
 
-1. Baca section `.bun` (255 MB) dari binary
-2. Cari semua chunk paths (`/$bunfs/root/chunk-XXXXX.js`)
-3. Untuk setiap chunk, extract region data hingga chunk path berikutnya
-4. Filter region yang mengandung JavaScript code (minimal 3 keyword: function, const, class, etc.)
-5. Simpan hasil ke `source-lab/extracted/chunks/`
+1. Read `.bun` section (255 MB) from binary
+2. Find all chunk paths (`/$bunfs/root/chunk-XXXXX.js`)
+3. For each chunk, extract region data until the next chunk path
+4. Filter regions containing JavaScript code (minimum 3 keywords: function, const, class, etc.)
+5. Save results to `source-lab/extracted/chunks/`
 
-## Hasil
+## Results
 
-| Metrik | Nilai |
+| Metric | Value |
 |--------|-------|
-| Total chunk paths ditemukan | 612,925 occurrences |
+| Total chunk paths found | 612,925 occurrences |
 | Unique chunks | 4,229 |
-| Chunks dengan JS code | 1,211 |
+| Chunks with JS code | 1,211 |
 | Total size extracted | 16 MB |
 
 ## Sample Extracted Code
 
-Dari `chunk-001egst9.js`:
+From `chunk-001egst9.js`:
 ```javascript
 ").getReplPrimitiveTools().filter((x)=>x.name===wt?v()==="windows":x.name!==ke):[];return{tools:rf([...o.tools().filter((x)=>!w.has(x)),...e.built??[],...h.assembleToolPool(g,s.getMcp().tools,{skipReplFilter:!0,asBuilt:!0,machineMcpTools:e1e(s)}),...F0([...k,...R],g),...e.keptTools],(x)=>x.name),base:y}}function Rd(e,o,s){if(!b(e)||e.deny!==void 0)return;if(!Array
 ```
 
-Dari `chunk-x9598rva.js`:
+From `chunk-x9598rva.js`:
 ```javascript
 ");await n(l,c)}})}async function _Ac(l,c){let n;if(await Wvn(l,[(r)=>e(f7n,{children:e(PRr,{errorsToIgnore:c,onComplete:()=>r(),onSettingsReload:(u)=>{n=u}})}),(r)=>
 ```
 
-## Temuan
+## Findings
 
-1. **Code adalah minified JavaScript** - variable names di-rename (l, c, n, r, e, t)
-2. **Actual executable logic** - bukan hanya metadata, tapi code yang bisa dijalankan
-3. **React/Ink components** - terlihat dari pattern JSX-like (`children:e(PRr,...)`)
-4. **Tool system** - terlihat dari `getReplPrimitiveTools()`, `assembleToolPool()`, `getMcp().tools()`
+1. **Code is minified JavaScript** - variable names renamed (l, c, n, r, e, t)
+2. **Actual executable logic** - not just metadata, but runnable code
+3. **React/Ink components** - visible from JSX-like patterns (`children:e(PRr,...)`)
+4. **Tool system** - visible from `getReplPrimitiveTools()`, `assembleToolPool()`, `getMcp().tools()`
 
-## Keterbatasan
+## Limitations
 
-1. **Binary format complex** - .bun section menggunakan serialized format dengan binary headers
-2. **Region-based extraction** - extract berdasarkan jarak antar chunk paths, bukan parsing format perfect
-3. **Overlapping regions** - chunk paths muncul multiple times, causing some fragmentation
-4. **Minified code** - variable names di-rename, sulit dibaca tanpa beautification
+1. **Complex binary format** - .bun section uses serialized format with binary headers
+2. **Region-based extraction** - extract based on distance between chunk paths, not perfect format parsing
+3. **Overlapping regions** - chunk paths appear multiple times, causing some fragmentation
+4. **Minified code** - variable names renamed, hard to read without beautification
 
 ## File Output
 
