@@ -174,3 +174,48 @@ selama riset. Setiap entri mencatat command, output, dan hasil verifikasi.
 - Status: GAGAL
 - Evidence ID: -
 - Catatan: Package unbun tidak tersedia di npm registry publik
+
+### VV-018: Download Claude Code v2.1.337
+
+- Tanggal: 2025-01-15
+- Command: `curl -sL "https://github.com/anthropics/claude-code/releases/download/v2.1.337/claude-linux-x64.tar.gz"`
+- Output: Download 185 MB tarball, extract binary claude 428 MB
+- Status: BERHASIL
+- Evidence ID: EV-017
+- Catatan: Binary dari GitHub releases official
+
+### VV-019: Analisis strings Claude Code v2.1.337
+
+- Tanggal: 2025-01-15
+- Command: `strings claude | grep` untuk JS patterns, @bun, section headers
+- Output: 4264 match @bun, JS patterns terdeteksi (require, module.exports, import, function), section .bun 255 MB
+- Status: BERHASIL
+- Evidence ID: EV-017, EV-019
+- Catatan: Binary mengandung JavaScript source (JIT-based)
+
+### VV-020: Extract section .bun Claude Code v2.1.337
+
+- Tanggal: 2025-01-15
+- Command: `objcopy --dump-section .bun=/tmp/claude-337-bun.bin claude`
+- Output: Berhasil extract 255,480,633 bytes
+- Status: BERHASIL
+- Evidence ID: EV-017
+- Catatan: Section .bun berisi serialized module data
+
+### VV-021: Test cc2js pada Claude Code v2.1.337
+
+- Tanggal: 2025-01-15
+- Command: `cc2js ./claude --no-link -o /tmp/cc2js-337-test`
+- Output: "Found 4486 modules; entry=cli (33 KB); version=2.1.337" then stopped at 26s during re-bundling
+- Status: PARSIAL (parse berhasil, re-bundling stopped)
+- Evidence ID: EV-018, EV-020
+- Catatan: Module graph parse berhasil, full recovery belum terverifikasi karena sandbox limitation
+
+### VV-022: cc2js dengan flag --no-install --no-ripgrep --keep-temp
+
+- Tanggal: 2025-01-15
+- Command: `cc2js ./claude --no-link --no-install --no-ripgrep --keep-temp -o /tmp/cc2js-337-test3`
+- Output: Sama, stopped di 26s, temp dir kosong
+- Status: PARSIAL
+- Evidence ID: EV-020
+- Catatan: Flag tidak membantu, modules diproses di memory bukan disk

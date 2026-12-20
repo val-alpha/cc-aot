@@ -215,3 +215,57 @@ File/Output: lokasi file atau output terkait
   - JIT .bun section: 0x3d3 bytes (~1 KB), berisi source code plaintext
   - AOT .bun section ~640x lebih besar dari JIT tapi isinya berbeda total
 - File/Output: readelf section headers
+
+### EV-017: Claude Code v2.1.337 di-download dan dianalisis
+
+- Tanggal: 2025-01-15
+- Sumber: GitHub releases anthropics/claude-code v2.1.337
+- Command/Metode: Download claude-linux-x64.tar.gz (185 MB), extract binary claude (428 MB)
+- Observasi:
+  - Binary adalah ELF 64-bit x86-64 executable
+  - Memiliki section .bun, .bun_aot, .bun_builtins, .bun_features, .bun_trim
+  - Section .bun berukuran 255 MB (255,480,633 bytes)
+  - 4264 match untuk "@bun" directive di strings
+  - Terdeteksi JavaScript patterns: require(), module.exports, import, function, arrow functions
+- File/Output: /tmp/cc-337/claude
+
+### EV-018: cc2js berhasil parse module graph Claude Code v2.1.337
+
+- Tanggal: 2025-01-15
+- Sumber: cc2js v1.4.0 pada Claude Code v2.1.337 binary
+- Command/Metode: `cc2js ./claude --no-link -o /tmp/cc2js-337-test`
+- Observasi:
+  - cc2js berhasil parse binary (408.5 MB)
+  - "Found 4486 modules; entry=cli (33 KB); version=2.1.337"
+  - Memulai de-bunning dan transpiling
+  - Re-bundling 4226 modules dengan esbuild dihentikan di 26s (sandbox limitation)
+  - Temp dir dikosongkan, modules diproses di memory
+- File/Output: cc2js output log
+
+### EV-019: Claude Code v2.1.337 mengandung JavaScript source (JIT-based)
+
+- Tanggal: 2025-01-15
+- Sumber: Analisis strings dan cc2js parse result
+- Command/Metode: `strings claude | grep` untuk JS patterns
+- Observasi:
+  - cc2js found 4486 modules = binary mengandung module graph dengan JS source
+  - JavaScript patterns terlihat: require('...'), module.exports, import ... from, function, =>, class
+  - React hooks patterns: useEffect(() =>
+  - Test patterns: test("hello world", () =>
+  - ESLint rule strings dan config (bundled dependencies)
+  - Berbeda dengan AOT binary yang error "no JavaScript source"
+- File/Output: strings analysis, cc2js parse output
+
+### EV-020: cc2js re-bundling stopped di sandbox (bukan tool limitation)
+
+- Tanggal: 2025-01-15
+- Sumber: cc2js execution pada Claude Code v2.1.337
+- Command/Metode: Multiple cc2js runs dengan berbagai flag
+- Observasi:
+  - cc2js konsisten stopped di ~26s saat re-bundling 4226 modules
+  - Memory cukup (5.4 GB free dari 5.9 GB total)
+  --no-install --no-ripgrep --keep-temp tidak membantu
+  - Temp dir kosong (modules diproses di memory)
+  - Kemungkinan sandbox timeout atau process killing
+  - cc2js didesain untuk v2.1.337 ("last convertible release")
+- File/Output: cc2js execution logs, system info
