@@ -1,0 +1,16 @@
+# Compiled binaries dan build artifacts
+lab/fixtures/typed-aot
+lab/fixtures/typed-jit
+lab/fixtures/untyped-aot
+lab/fixtures/untyped-jit
+lab/fixtures/typed-v15-aot
+lab/fixtures/typed-v15-jit
+lab/fixtures/untyped-v15-aot
+lab/fixtures/untyped-v15-jit
+lab/fixtures/typed-aot-nosrc
+lab/fixtures/typed-aot-obf
+lab/fixtures/typed-aot-trim
+lab/fixtures/typed-explain
+lab/fixtures/typed-obf
+lab/fixtures/typed-trim
+lab/fixtures/*.map*
