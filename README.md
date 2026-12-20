@@ -139,4 +139,4 @@ GitHub: https://github.com/val-alpha
 
 ---
 
-*Last updated: 2025*
+*Last updated: December 2026*
