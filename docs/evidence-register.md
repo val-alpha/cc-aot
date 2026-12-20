@@ -1,271 +1,271 @@
 # Evidence Register
 
-Register bukti untuk setiap observasi dalam riset. Setiap entri mendapat Evidence ID
-unik yang dirujuk dalam verification log dan final report.
+Evidence register for each observation in the research. Each entry gets a unique
+Evidence ID referenced in the verification log and final report.
 
-## Format Entri
+## Entry Format
 
 ```
 Evidence ID: EV-XXX
-Tanggal: YYYY-MM-DD
-Sumber: deskripsi sumber bukti
-Command/Metode: command atau metode yang digunakan
-Observasi: fakta yang diamati (bukan inferensi)
-File/Output: lokasi file atau output terkait
+Date: YYYY-MM-DD
+Source: description of evidence source
+Command/Method: command or method used
+Observation: observed fact (not inference)
+File/Output: related file location or output
 ```
 
-## Entri Bukti
+## Evidence Entries
 
-### EV-001: Dokumentasi Bun AOT
+### EV-001: Bun AOT Documentation
 
-- Tanggal: 2025-01-15
-- Sumber: https://bun.com/docs/compiler/aot
-- Command/Metode: web_fetch_exa
-- Observasi:
-  - `bun compile` adalah shorthand untuk `bun build --compile --aot`
-  - AOT compilation bersifat experimental
-  - Dengan AOT, kode di-compile ke machine code saat build time, executable berjalan tanpa JIT
-  - Dengan `--no-aot`, executable mengandung JavaScript source dan berjalan dengan JIT
-  - AOT melakukan type checking terlebih dahulu; type error menghentikan build
-  - Fitur tambahan: `--aot-harden`, `--aot-order` (PGO), `--no-compile-runtime`, `--obfuscate`, `--trim`
-  - Untyped code bisa lebih lambat di AOT dibanding JIT
-  - `--explain` menampilkan kode yang di-compile ke slow path
-- File/Output: Fetch dari bun.com/docs/compiler/aot
+- Date: 2025-01-15
+- Source: https://bun.com/docs/compiler/aot
+- Command/Method: web_fetch_exa
+- Observation:
+  - `bun compile` is shorthand for `bun build --compile --aot`
+  - AOT compilation is experimental
+  - With AOT, code is compiled to machine code at build time, executable runs without JIT
+  - With `--no-aot`, executable contains JavaScript source and runs with JIT
+  - AOT performs type checking first; type errors stop the build
+  - Additional features: `--aot-harden`, `--aot-order` (PGO), `--no-compile-runtime`, `--obfuscate`, `--trim`
+  - Untyped code can be slower in AOT compared to JIT
+  - `--explain` shows code compiled to slow path
+- File/Output: Fetch from bun.com/docs/compiler/aot
 
-### EV-002: Dokumentasi JavaScriptCore WebKit
+### EV-002: WebKit JavaScriptCore Documentation
 
-- Tanggal: 2025-01-15
-- Sumber: https://docs.webkit.org/Deep%20Dive/JSC/JavaScriptCore.html
-- Command/Metode: web_search_exa + web_fetch_exa
-- Observasi:
-  - JavaScriptCore adalah optimizing virtual machine dengan multi-tier architecture
-  - Tier: LLInt (interpreter), Baseline JIT, DFG JIT, FTL JIT
-  - LLInt mengeksekusi bytecode dari parser dengan zero start-up cost
-  - Baseline JIT aktif setelah function dipanggil 6+ kali
-  - DFG JIT aktif setelah function dipanggil 60+ kali atau loop 1000+ iterasi
-  - FTL adalah high-throughput optimizing JIT (lowering ke LLVM)
-  - Semua tier koleksi profiling information untuk speculative execution
-- File/Output: Fetch dari docs.webkit.org
+- Date: 2025-01-15
+- Source: https://docs.webkit.org/Deep%20Dive/JSC/JavaScriptCore.html
+- Command/Method: web_search_exa + web_fetch_exa
+- Observation:
+  - JavaScriptCore is an optimizing virtual machine with multi-tier architecture
+  - Tiers: LLInt (interpreter), Baseline JIT, DFG JIT, FTL JIT
+  - LLInt executes bytecode from parser with zero start-up cost
+  - Baseline JIT activates after function is called 6+ times
+  - DFG JIT activates after function is called 60+ times or loop 1000+ iterations
+  - FTL is high-throughput optimizing JIT (lowering to LLVM)
+  - All tiers collect profiling information for speculative execution
+- File/Output: Fetch from docs.webkit.org
 
-### EV-003: Bun 1.5 memperkenalkan AOT compilation
+### EV-003: Bun 1.5 introduces AOT compilation
 
-- Tanggal: 2025-01-15
-- Sumber: https://bun.com/blog/bun-v1.5
-- Command/Metode: web_search_exa
-- Observasi:
-  - AOT compilation (`bun compile`) diperkenalkan di Bun 1.5 (December 2026)
-  - Bun 1.4.0 tidak memiliki flag `--aot` atau `--no-aot`
-  - Claude Code v2.1.339 switch ke Bun AOT, hasil: 40% less memory, 40% less CPU, 20% faster startup, 22% smaller binary
-  - `bun compile` menggunakan type checker built-in Bun
-- File/Output: Blog Bun 1.5
+- Date: 2025-01-15
+- Source: https://bun.com/blog/bun-v1.5
+- Command/Method: web_search_exa
+- Observation:
+  - AOT compilation (`bun compile`) introduced in Bun 1.5 (December 2026)
+  - Bun 1.4.0 does not have `--aot` or `--no-aot` flags
+  - Claude Code v2.1.339 switched to Bun AOT, result: 40% less memory, 40% less CPU, 20% faster startup, 22% smaller binary
+  - `bun compile` uses Bun's built-in type checker
+- File/Output: Bun 1.5 Blog
 
-### EV-004: Perbandingan binary AOT vs JIT (Bun 1.5.0)
+### EV-004: AOT vs JIT Binary Comparison (Bun 1.5.0)
 
-- Tanggal: 2025-01-15
-- Sumber: Synthetic lab, bun 1.5.0
-- Command/Metode: `bun compile` dengan dan tanpa `--no-aot`
-- Observasi:
-  - Binary AOT: 70,401,424 bytes (70.4 MB)
-  - Binary JIT (--no-aot): 161,147,408 bytes (161 MB)
-  - Penurunan ukuran: ~56%
-  - AOT build melakukan type check ("check 48 lines") sebelum compile
-  - AOT build lebih cepat: ~290ms vs ~966ms (JIT)
+- Date: 2025-01-15
+- Source: Synthetic lab, bun 1.5.0
+- Command/Method: `bun compile` with and without `--no-aot`
+- Observation:
+  - AOT binary: 70,401,424 bytes (70.4 MB)
+  - JIT binary (--no-aot): 161,147,408 bytes (161 MB)
+  - Size reduction: ~56%
+  - AOT build performs type check ("check 48 lines") before compile
+  - AOT build faster: ~290ms vs ~966ms (JIT)
 - File/Output: lab/fixtures/typed-v15-aot, lab/fixtures/typed-v15-jit
 
-### EV-005: Performa runtime AOT vs JIT
+### EV-005: AOT vs JIT Runtime Performance
 
-- Tanggal: 2025-01-15
-- Sumber: Synthetic lab, 100,000 iterasi hot loop
-- Command/Metode: Eksekusi binary dengan argument 100000
-- Observasi:
+- Date: 2025-01-15
+- Source: Synthetic lab, 100,000 iterations hot loop
+- Command/Method: Execute binary with argument 100000
+- Observation:
   - Typed AOT: 0.15 ms
-  - Typed JIT: 6.15 ms (41x lebih lambat dari AOT)
+  - Typed JIT: 6.15 ms (41x slower than AOT)
   - Untyped AOT: 0.16 ms
-  - Untyped JIT: 9.88 ms (62x lebih lambat dari AOT)
-  - Hasil perhitungan identik di semua varian: 27950570210.25
-- File/Output: Output eksekusi keempat binary
+  - Untyped JIT: 9.88 ms (62x slower than AOT)
+  - Calculation result identical across all variants: 27950570210.25
+- File/Output: Execution output of all four binaries
 
-### EV-006: Source code embedding di binary
+### EV-006: Source Code Embedding in Binary
 
-- Tanggal: 2025-01-15
-- Sumber: `strings` pada binary
-- Command/Metode: `strings <binary> | grep "function addPoints"`
-- Observasi:
-  - Binary AOT: 0 match (source code TIDAK ada di binary)
-  - Binary JIT: 1 match (source code ADA di binary)
-  - AOT benar-benar strip source code JavaScript
-- File/Output: strings output dari typed-v15-aot dan typed-v15-jit
+- Date: 2025-01-15
+- Source: `strings` on binary
+- Command/Method: `strings <binary> | grep "function addPoints"`
+- Observation:
+  - AOT binary: 0 match (source code NOT in binary)
+  - JIT binary: 1 match (source code IS in binary)
+  - AOT completely strips JavaScript source code
+- File/Output: strings output from typed-v15-aot and typed-v15-jit
 
-### EV-007: Bun 1.4.0 tidak support AOT
+### EV-007: Bun 1.4.0 does not support AOT
 
-- Tanggal: 2025-01-15
-- Sumber: `bun build --help` pada bun 1.4.0
-- Command/Metode: `bun build --help | grep aot`
-- Observasi:
-  - Bun 1.4.0 tidak memiliki flag `--aot` atau `--no-aot`
-  - Semua binary compile di 1.4.0 berukuran sama (82,535,624 bytes)
-  - Semua binary 1.4.0 mengandung source code JavaScript
-  - `bun compile` sebagai command tidak ada di 1.4.0
-- File/Output: Help output bun 1.4.0
+- Date: 2025-01-15
+- Source: `bun build --help` on bun 1.4.0
+- Command/Method: `bun build --help | grep aot`
+- Observation:
+  - Bun 1.4.0 does not have `--aot` or `--no-aot` flags
+  - All binaries compiled on 1.4.0 are same size (82,535,624 bytes)
+  - All 1.4.0 binaries contain JavaScript source code
+  - `bun compile` as a command does not exist in 1.4.0
+- File/Output: bun 1.4.0 help output
 
-### EV-008: Extract source code dari section .bun JIT binary
+### EV-008: Extract source code from .bun section of JIT binary
 
-- Tanggal: 2025-01-15
-- Sumber: `objcopy --dump-section .bun` pada typed-v15-jit
-- Command/Metode: `objcopy --dump-section .bun=/tmp/bun-jit.bin typed-v15-jit`
-- Observasi:
-  - Section `.bun` JIT binary berisi source code JavaScript/TypeScript plaintext lengkap
-  - Source terlihat: `// @bun`, `// typed-fixture.ts`, semua function definition
-  - Section `.bun` AOT binary tidak bisa diekstrak (error: "section .bun not in segment")
-  - Section `.bun` AOT berukuran 640KB tapi mostly zeros; JIT hanya 1KB berisi source
-- File/Output: /tmp/bun-jit.bin berisi source code plaintext
+- Date: 2025-01-15
+- Source: `objcopy --dump-section .bun` on typed-v15-jit
+- Command/Method: `objcopy --dump-section .bun=/tmp/bun-jit.bin typed-v15-jit`
+- Observation:
+  - JIT binary `.bun` section contains complete plaintext JavaScript/TypeScript source code
+  - Source visible: `// @bun`, `// typed-fixture.ts`, all function definitions
+  - AOT binary `.bun` section cannot be extracted (error: "section .bun not in segment")
+  - AOT `.bun` section is 640KB but mostly zeros; JIT is only 1KB containing source
+- File/Output: /tmp/bun-jit.bin contains plaintext source code
 
-### EV-009: Section .bun_aot identik di AOT dan JIT
+### EV-009: .bun_aot section identical in AOT and JIT
 
-- Tanggal: 2025-01-15
-- Sumber: `readelf -x .bun_aot` pada kedua binary
-- Command/Metode: Hex dump section .bun_aot
-- Observasi:
-  - Section `.bun_aot` berukuran sama (0x1330 = 4912 bytes) di AOT dan JIT
-  - Content hex dump IDENTIK di kedua binary
-  - Mengandung magic bytes: BUNAOTLO, BUNAOTTB, BUNAOTHO, BUNAOTRT
-  - Section ini adalah metadata AOT yang ada di kedua varian
-- File/Output: Hex dump .bun_aot dari typed-v15-aot dan typed-v15-jit
+- Date: 2025-01-15
+- Source: `readelf -x .bun_aot` on both binaries
+- Command/Method: Hex dump .bun_aot section
+- Observation:
+  - `.bun_aot` section same size (0x1330 = 4912 bytes) in AOT and JIT
+  - Hex dump content IDENTICAL in both binaries
+  - Contains magic bytes: BUNAOTLO, BUNAOTTB, BUNAOTHO, BUNAOTRT
+  - This section is AOT metadata present in both variants
+- File/Output: .bun_aot hex dump from typed-v15-aot and typed-v15-jit
 
-### EV-010: cc2js berhasil convert JIT binary
+### EV-010: cc2js successfully converts JIT binary
 
-- Tanggal: 2025-01-15
-- Sumber: cc2js v1.4.0 pada typed-v15-jit
-- Command/Metode: `cc2js ./typed-v15-jit --no-link -o /tmp/cc2js-jit-test`
-- Observasi:
-  - cc2js berhasil parse Bun module graph (unbunjs)
+- Date: 2025-01-15
+- Source: cc2js v1.4.0 on typed-v15-jit
+- Command/Method: `cc2js ./typed-v15-jit --no-link -o /tmp/cc2js-jit-test`
+- Observation:
+  - cc2js successfully parsed Bun module graph (unbunjs)
   - Found 1 module, entry=typed-v15-jit (830 B)
-  - Berhasil convert ke cli.js (35 KB) untuk Node.js
-  - Installing runtime deps dan bundling ripgrep berhasil
-  - Output di /tmp/cc2js-jit-test berisi cli.js, bun-shim.cjs, node_modules, rg
+  - Successfully converted to cli.js (35 KB) for Node.js
+  - Installing runtime deps and bundling ripgrep succeeded
+  - Output in /tmp/cc2js-jit-test contains cli.js, bun-shim.cjs, node_modules, rg
 - File/Output: /tmp/cc2js-jit-test/cli.js
 
-### EV-011: cc2js gagal pada AOT binary
+### EV-011: cc2js fails on AOT binary
 
-- Tanggal: 2025-01-15
-- Sumber: cc2js v1.4.0 pada typed-v15-aot
-- Command/Metode: `cc2js ./typed-v15-aot --no-link -o /tmp/cc2js-aot-test`
-- Observasi:
-  - cc2js mengenali binary AOT (67.1 MB)
+- Date: 2025-01-15
+- Source: cc2js v1.4.0 on typed-v15-aot
+- Command/Method: `cc2js ./typed-v15-aot --no-link -o /tmp/cc2js-aot-test`
+- Observation:
+  - cc2js recognizes AOT binary (67.1 MB)
   - Error: "the entry module has no JavaScript source"
   - Message: "From 2.1.339 on, Claude Code is compiled ahead of time (AOT) into machine code, so its binaries no longer contain the JavaScript source that cc2js converts."
-  - AOT binary tidak mengandung JavaScript source yang bisa di-convert
-- File/Output: Error output cc2js
+  - AOT binary does not contain JavaScript source that can be converted
+- File/Output: cc2js error output
 
-### EV-012: cc2js dokumentasi keterbatasan AOT
+### EV-012: cc2js documentation of AOT limitations
 
-- Tanggal: 2025-01-15
-- Sumber: https://github.com/cc-friend/cc2js
-- Command/Metode: web_search_exa
-- Observasi:
-  - Claude Code 2.1.337 adalah versi terakhir yang bisa di-convert cc2js
-  - Dari 2.1.339 (December 7, 2026), Anthropic compile Claude Code dengan AOT
-  - cc2js bekerja dengan mengambil JavaScript yang di-embed Bun di binary
-  - AOT compile menghilangkan JavaScript source, hanya tersisa machine code
-  - Recover source dari AOT binary butuh decompilasi machine code, di luar kemampuan cc2js
+- Date: 2025-01-15
+- Source: https://github.com/cc-friend/cc2js
+- Command/Method: web_search_exa
+- Observation:
+  - Claude Code 2.1.337 is the last version convertible by cc2js
+  - From 2.1.339 (December 7, 2026), Anthropic compiles Claude Code with AOT
+  - cc2js works by extracting JavaScript embedded by Bun in the binary
+  - AOT compilation removes JavaScript source, leaving only machine code
+  - Recovering source from AOT binary requires machine code decompilation, beyond cc2js capability
 - File/Output: GitHub cc-friend/cc2js README
 
-### EV-013: Flag --trim mengurangi ukuran binary secara drastis
+### EV-013: --trim flag drastically reduces binary size
 
-- Tanggal: 2025-01-15
-- Sumber: `bun compile --trim` pada typed-fixture.ts
-- Command/Metode: `bun compile ./typed-fixture.ts --trim --outfile typed-trim`
-- Observasi:
-  - Binary normal AOT: 70.4 MB
-  - Binary AOT + --trim: 19.4 MB (51.0 MB trimmed, 72% reduction)
-  - Binary trim tetap berfungsi normal (0.15 ms untuk 100k iterasi)
-  - Binary trim tetap tidak mengandung source code (0 match strings)
+- Date: 2025-01-15
+- Source: `bun compile --trim` on typed-fixture.ts
+- Command/Method: `bun compile ./typed-fixture.ts --trim --outfile typed-trim`
+- Observation:
+  - Normal AOT binary: 70.4 MB
+  - AOT binary + --trim: 19.4 MB (51.0 MB trimmed, 72% reduction)
+  - Trim binary still works normally (0.15 ms for 100k iterations)
+  - Trim binary still does not contain source code (0 string matches)
 - File/Output: lab/fixtures/typed-trim
 
-### EV-014: Flag --explain menunjukkan tidak ada slow path
+### EV-014: --explain flag shows no slow path
 
-- Tanggal: 2025-01-15
-- Sumber: `bun compile --explain` pada typed-fixture.ts
-- Command/Metode: `bun compile ./typed-fixture.ts --explain`
-- Observasi:
+- Date: 2025-01-15
+- Source: `bun compile --explain` on typed-fixture.ts
+- Command/Method: `bun compile ./typed-fixture.ts --explain`
+- Observation:
   - Output: "Nothing to fix. The slower code runs once, reads each value once, costs little or belongs to Bun."
-  - Typed fixture di-compile dengan optimal oleh AOT, tidak ada slow path
-- File/Output: Build output --explain
+  - Typed fixture compiled optimally by AOT, no slow path
+- File/Output: --explain build output
 
-### EV-015: ELF section header perbedaan AOT vs JIT
+### EV-015: ELF section header differences AOT vs JIT
 
-- Tanggal: 2025-01-15
-- Sumber: `readelf -h` dan `readelf -S` pada kedua binary
-- Command/Metode: ELF header analysis
-- Observasi:
+- Date: 2025-01-15
+- Source: `readelf -h` and `readelf -S` on both binaries
+- Command/Method: ELF header analysis
+- Observation:
   - AOT: 57 section headers, 30 program headers
   - JIT: 43 section headers, 11 program headers
-  - AOT memiliki lebih banyak section dan program header
-  - Entry point address sama: 0x357ade0
-  - Section names identik di kedua binary (termasuk .bun, .bun_aot, .bun_builtins, .bun_features, .bun_trim)
+  - AOT has more sections and program headers
+  - Entry point address same: 0x357ade0
+  - Section names identical in both binaries (including .bun, .bun_aot, .bun_builtins, .bun_features, .bun_trim)
 - File/Output: readelf output
 
-### EV-016: Section .bun size perbedaan drastis
+### EV-016: .bun section size drastic difference
 
-- Tanggal: 2025-01-15
-- Sumber: `readelf -S` section .bun
-- Command/Metode: Section size comparison
-- Observasi:
+- Date: 2025-01-15
+- Source: `readelf -S` .bun section
+- Command/Method: Section size comparison
+- Observation:
   - AOT .bun section: 0x9c101 bytes (~640 KB), mostly zeros
-  - JIT .bun section: 0x3d3 bytes (~1 KB), berisi source code plaintext
-  - AOT .bun section ~640x lebih besar dari JIT tapi isinya berbeda total
+  - JIT .bun section: 0x3d3 bytes (~1 KB), contains plaintext source code
+  - AOT .bun section ~640x larger than JIT but content is totally different
 - File/Output: readelf section headers
 
-### EV-017: Claude Code v2.1.337 di-download dan dianalisis
+### EV-017: Claude Code v2.1.337 downloaded and analyzed
 
-- Tanggal: 2025-01-15
-- Sumber: GitHub releases anthropics/claude-code v2.1.337
-- Command/Metode: Download claude-linux-x64.tar.gz (185 MB), extract binary claude (428 MB)
-- Observasi:
-  - Binary adalah ELF 64-bit x86-64 executable
-  - Memiliki section .bun, .bun_aot, .bun_builtins, .bun_features, .bun_trim
-  - Section .bun berukuran 255 MB (255,480,633 bytes)
-  - 4264 match untuk "@bun" directive di strings
-  - Terdeteksi JavaScript patterns: require(), module.exports, import, function, arrow functions
+- Date: 2025-01-15
+- Source: GitHub releases anthropics/claude-code v2.1.337
+- Command/Method: Download claude-linux-x64.tar.gz (185 MB), extract claude binary (428 MB)
+- Observation:
+  - Binary is ELF 64-bit x86-64 executable
+  - Has .bun, .bun_aot, .bun_builtins, .bun_features, .bun_trim sections
+  - .bun section is 255 MB (255,480,633 bytes)
+  - 4264 matches for "@bun" directive in strings
+  - Detected JavaScript patterns: require(), module.exports, import, function, arrow functions
 - File/Output: /tmp/cc-337/claude
 
-### EV-018: cc2js berhasil parse module graph Claude Code v2.1.337
+### EV-018: cc2js successfully parses Claude Code v2.1.337 module graph
 
-- Tanggal: 2025-01-15
-- Sumber: cc2js v1.4.0 pada Claude Code v2.1.337 binary
-- Command/Metode: `cc2js ./claude --no-link -o /tmp/cc2js-337-test`
-- Observasi:
-  - cc2js berhasil parse binary (408.5 MB)
+- Date: 2025-01-15
+- Source: cc2js v1.4.0 on Claude Code v2.1.337 binary
+- Command/Method: `cc2js ./claude --no-link -o /tmp/cc2js-337-test`
+- Observation:
+  - cc2js successfully parsed binary (408.5 MB)
   - "Found 4486 modules; entry=cli (33 KB); version=2.1.337"
-  - Memulai de-bunning dan transpiling
-  - Re-bundling 4226 modules dengan esbuild dihentikan di 26s (sandbox limitation)
-  - Temp dir dikosongkan, modules diproses di memory
+  - Started de-bunning and transpiling
+  - Re-bundling 4226 modules with esbuild stopped at 26s (sandbox limitation)
+  - Temp dir cleared, modules processed in memory
 - File/Output: cc2js output log
 
-### EV-019: Claude Code v2.1.337 mengandung JavaScript source (JIT-based)
+### EV-019: Claude Code v2.1.337 contains JavaScript source (JIT-based)
 
-- Tanggal: 2025-01-15
-- Sumber: Analisis strings dan cc2js parse result
-- Command/Metode: `strings claude | grep` untuk JS patterns
-- Observasi:
-  - cc2js found 4486 modules = binary mengandung module graph dengan JS source
-  - JavaScript patterns terlihat: require('...'), module.exports, import ... from, function, =>, class
+- Date: 2025-01-15
+- Source: Strings analysis and cc2js parse result
+- Command/Method: `strings claude | grep` for JS patterns
+- Observation:
+  - cc2js found 4486 modules = binary contains module graph with JS source
+  - JavaScript patterns visible: require('...'), module.exports, import ... from, function, =>, class
   - React hooks patterns: useEffect(() =>
   - Test patterns: test("hello world", () =>
-  - ESLint rule strings dan config (bundled dependencies)
-  - Berbeda dengan AOT binary yang error "no JavaScript source"
+  - ESLint rule strings and config (bundled dependencies)
+  - Different from AOT binary which errors "no JavaScript source"
 - File/Output: strings analysis, cc2js parse output
 
-### EV-020: cc2js re-bundling stopped di sandbox (bukan tool limitation)
+### EV-020: cc2js re-bundling stopped in sandbox (not tool limitation)
 
-- Tanggal: 2025-01-15
-- Sumber: cc2js execution pada Claude Code v2.1.337
-- Command/Metode: Multiple cc2js runs dengan berbagai flag
-- Observasi:
-  - cc2js konsisten stopped di ~26s saat re-bundling 4226 modules
-  - Memory cukup (5.4 GB free dari 5.9 GB total)
-  --no-install --no-ripgrep --keep-temp tidak membantu
-  - Temp dir kosong (modules diproses di memory)
-  - Kemungkinan sandbox timeout atau process killing
-  - cc2js didesain untuk v2.1.337 ("last convertible release")
+- Date: 2025-01-15
+- Source: cc2js execution on Claude Code v2.1.337
+- Command/Method: Multiple cc2js runs with various flags
+- Observation:
+  - cc2js consistently stopped at ~26s during re-bundling of 4226 modules
+  - Memory sufficient (5.4 GB free from 5.9 GB total)
+  - --no-install --no-ripgrep --keep-temp did not help
+  - Temp dir empty (modules processed in memory)
+  - Likely sandbox timeout or process killing
+  - cc2js designed for v2.1.337 ("last convertible release")
 - File/Output: cc2js execution logs, system info

@@ -1,35 +1,35 @@
-# Metodologi Riset: Reverse Engineering Claude Code
+# Research Methodology: Reverse Engineering Claude Code
 
-Dokumentasi lengkap metodologi, tools, dan cara kerja yang digunakan dalam riset ini.
+Complete documentation of methodology, tools, and workflow used in this research.
 
 ## Overview
 
-Riset ini melakukan reverse engineering pada binary Claude Code v2.1.337 (JIT) dan v2.1.339 (AOT) untuk:
-1. Memahami arsitektur internal Claude Code
-2. Mengekstrak source code yang tersembunyi
-3. Memetakan semua fitur, command, dan sistem
-4. Membandingkan JIT vs AOT compilation
+This research performs reverse engineering on Claude Code binary v2.1.337 (JIT) and v2.1.339 (AOT) to:
+1. Understand Claude Code internal architecture
+2. Extract hidden source code
+3. Map all features, commands, and systems
+4. Compare JIT vs AOT compilation
 
-## Tools yang Digunakan
+## Tools Used
 
 ### Primary Tools
 
-| Tool | Fungsi | Penggunaan |
-|------|--------|------------|
+| Tool | Function | Usage |
+|------|----------|-------|
 | **Bun** | JavaScript runtime & bundler | Compile fixtures, extract sections |
 | **cc2js** | Bun binary to Node.js converter | Parse module graph, extract source |
-| **objcopy** | ELF section extraction | Extract .bun section dari binary |
+| **objcopy** | ELF section extraction | Extract .bun section from binary |
 | **readelf** | ELF header analysis | Analyze section headers, sizes |
-| **strings** | String extraction | Extract readable strings dari binary |
+| **strings** | String extraction | Extract readable strings from binary |
 | **Python** | Scripting & analysis | Custom extraction scripts |
-| **Exa** | Web search & fetch | Documentasi resmi Claude Code |
+| **Exa** | Web search & fetch | Official Claude Code documentation |
 | **GitHub CLI** | Repo management | Clone, commit, push |
 
 ### Analysis Tools
 
-| Tool | Fungsi |
-|------|--------|
-| `grep` | Pattern searching di extracted chunks |
+| Tool | Function |
+|------|----------|
+| `grep` | Pattern searching in extracted chunks |
 | `sed` | Text processing |
 | `awk` | Text processing |
 | `find` | File finding |
@@ -39,18 +39,18 @@ Riset ini melakukan reverse engineering pada binary Claude Code v2.1.337 (JIT) d
 
 ### Documentation Tools
 
-| Tool | Fungsi |
-|------|--------|
+| Tool | Function |
+|------|----------|
 | Markdown | Documentation format |
 | Git | Version control |
 
-## Metodologi Kerja
+## Working Methodology
 
 ### Phase 1: Environment Setup
 
 ```
 1. Clone repo val-alpha/cc-aot
-2. Setup Bun 1.5.0 (upgrade dari 1.4.0)
+2. Setup Bun 1.5.0 (upgrade from 1.4.0)
 3. Install cc2js v1.4.0
 4. Download Claude Code binaries (v2.1.337, v2.1.339)
 ```
@@ -59,27 +59,27 @@ Riset ini melakukan reverse engineering pada binary Claude Code v2.1.337 (JIT) d
 
 **Task 1: Chunk Extraction**
 ```
-1. Extract .bun section dari binary menggunakan objcopy
+1. Extract .bun section from binary using objcopy
 2. Parse chunk paths (/$bunfs/root/chunk-XXXXX.js)
-3. Extract region data antara chunk paths
-4. Filter chunks dengan JavaScript code
-5. Hasil: 1211 chunks (16 MB)
+3. Extract region data between chunk paths
+4. Filter chunks with JavaScript code
+5. Result: 1211 chunks (16 MB)
 ```
 
 **Task 2: Workflow Analysis**
 ```
-1. Cari workflow registry di binary
+1. Search workflow registry in binary
 2. Analyze workflow loading system
 3. Extract workflow metadata structure
-4. Hasil: 6 workflows identified
+4. Result: 6 workflows identified
 ```
 
 **Task 3: AOT vs JIT Comparison**
 ```
-1. Download v2.1.339 (AOT) dari GitHub releases
+1. Download v2.1.339 (AOT) from GitHub releases
 2. Compare section sizes, .text sections
 3. Compare JavaScript source presence
-4. Hasil: AOT 31% lebih kecil, source code hilang
+4. Result: AOT 31% smaller, source code missing
 ```
 
 ### Phase 3: Round-based Search (Rounds 1-100)
@@ -127,11 +127,11 @@ Riset ini melakukan reverse engineering pada binary Claude Code v2.1.337 (JIT) d
 
 ### .bun Section Format
 
-Binary Bun compiled executable memiliki section `.bun` yang berisi:
+Bun compiled executable binary has a `.bun` section containing:
 - Module paths (`/$bunfs/root/chunk-XXXXX.js`)
-- Binary headers dengan length prefixes
-- Source code sebagai plaintext strings
-- Metadata dan configuration
+- Binary headers with length prefixes
+- Source code as plaintext strings
+- Metadata and configuration
 
 ### Extraction Algorithm
 
@@ -182,7 +182,7 @@ Binary Bun compiled executable memiliki section `.bun` yang berisi:
 
 ### Python Scripts
 
-Custom scripts untuk:
+Custom scripts for:
 - Chunk extraction
 - Function/body extraction
 - Pattern matching
@@ -191,8 +191,8 @@ Custom scripts untuk:
 
 ## Evidence Collection
 
-Setiap temuan didokumentasikan dengan:
-- Offset di binary
+Each finding is documented with:
+- Offset in binary
 - Chunk name
 - Code snippet
 - Context analysis
@@ -216,7 +216,7 @@ docs/
 
 ## Limitations
 
-1. **Binary format complex**: .bun section using serialized format
+1. **Complex binary format**: .bun section using serialized format
 2. **Minified code**: Variable names renamed, hard to read
 3. **Partial extraction**: Region-based, not perfect format parsing
 4. **AOT binary**: Machine code only, no source to extract

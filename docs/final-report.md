@@ -1,232 +1,231 @@
 # Final Report: Bun AOT Compilation Analysis
 
-## Ringkasan Eksekutif
+## Executive Summary
 
-Riset ini menganalisis mekanisme AOT (Ahead-of-Time) compilation pada Bun 1.5,
-membandingkannya dengan mode JIT (`--no-aot`), dan mengevaluasi kemampuan tool
-reverse engineering untuk memulihkan source code dari binary hasil compile.
+This research analyzes the AOT (Ahead-of-Time) compilation mechanism in Bun 1.5,
+comparing it with JIT mode (`--no-aot`), and evaluates the capability of reverse
+engineering tools to recover source code from compiled binaries.
 
-**Temuan utama**: AOT compilation memberikan performa 41-62x lebih cepat dan
-binary 56% lebih kecil, tetapi secara efektif mencegah pemulihan source code
-menggunakan tool yang ada (cc2js gagal pada binary AOT).
+**Key finding**: AOT compilation provides 41-62x faster performance and
+56% smaller binaries, but effectively prevents source code recovery
+using existing tools (cc2js fails on AOT binaries).
 
 ---
 
-## Observasi (Fakta dari Bukti)
+## Observations (Facts from Evidence)
 
-### 1. Versi Bun dan Ketersediaan AOT
+### 1. Bun Versions and AOT Availability
 
-- Bun 1.4.0 tidak memiliki flag `--aot` atau `--no-aot` (EV-007)
-- AOT compilation diperkenalkan di Bun 1.5 (December 2026) (EV-003)
-- `bun compile` adalah command baru di Bun 1.5, shorthand untuk `bun build --compile --aot` (EV-001)
+- Bun 1.4.0 does not have `--aot` or `--no-aot` flags (EV-007)
+- AOT compilation introduced in Bun 1.5 (December 2026) (EV-003)
+- `bun compile` is a new command in Bun 1.5, shorthand for `bun build --compile --aot` (EV-001)
 
-### 2. Perbandingan Binary AOT vs JIT
+### 2. AOT vs JIT Binary Comparison
 
-| Aspek | AOT | JIT (--no-aot) |
-|-------|-----|----------------|
-| Ukuran binary | 70.4 MB | 161 MB |
+| Aspect | AOT | JIT (--no-aot) |
+|--------|-----|----------------|
+| Binary size | 70.4 MB | 161 MB |
 | Build time | ~290 ms | ~966 ms |
-| Type check | Ya | Tidak |
-| Source code di binary | Tidak | Ya (plaintext) |
+| Type check | Yes | No |
+| Source code in binary | No | Yes (plaintext) |
 | Section headers | 57 | 43 |
 | Program headers | 30 | 11 |
 
 (EV-004, EV-015)
 
-### 3. Performa Runtime
+### 3. Runtime Performance
 
-Hot loop 100,000 iterasi:
+Hot loop 100,000 iterations:
 
-| Fixture | AOT | JIT | Rasio |
+| Fixture | AOT | JIT | Ratio |
 |---------|-----|-----|-------|
 | Typed (TypeScript) | 0.15 ms | 6.15 ms | 41x |
 | Untyped (JavaScript) | 0.16 ms | 9.88 ms | 62x |
 
-Hasil perhitungan identik di semua varian. (EV-005)
+Calculation result identical across all variants. (EV-005)
 
 ### 4. Source Code Embedding
 
-- Binary JIT mengandung source code JavaScript/TypeScript plaintext di section `.bun` (EV-006, EV-008)
-- Binary AOT tidak mengandung source code (0 match strings) (EV-006)
-- Section `.bun` AOT berukuran 640KB tapi mostly zeros; JIT hanya 1KB berisi source (EV-016)
-- Section `.bun_aot` identik di kedua binary, mengandung metadata AOT (EV-009)
+- JIT binary contains plaintext JavaScript/TypeScript source code in `.bun` section (EV-006, EV-008)
+- AOT binary does not contain source code (0 string matches) (EV-006)
+- AOT `.bun` section is 640KB but mostly zeros; JIT is only 1KB containing source (EV-016)
+- `.bun_aot` section identical in both binaries, contains AOT metadata (EV-009)
 
-### 5. Evaluasi Tool Reverse Engineering
+### 5. Reverse Engineering Tool Evaluation
 
 **cc2js v1.4.0**:
-- Berhasil convert binary JIT: parse module graph, extract source, convert ke Node.js cli.js (EV-010)
-- Gagal pada binary AOT: error "the entry module has no JavaScript source" (EV-011)
-- Dokumentasi cc2js mengkonfirmasi: Claude Code 2.1.339+ menggunakan AOT, tidak bisa di-convert (EV-012)
+- Successfully converted JIT binary: parsed module graph, extracted source, converted to Node.js cli.js (EV-010)
+- Failed on AOT binary: error "the entry module has no JavaScript source" (EV-011)
+- cc2js documentation confirms: Claude Code 2.1.339+ uses AOT, cannot be converted (EV-012)
 
 **unbun**:
-- Package tidak tersedia di npm registry publik (404) (VV-017)
+- Package not available in public npm registry (404) (VV-017)
 
 **Ghidra / Java**:
-- Tidak tersedia di sandbox environment
+- Not available in sandbox environment
 
-### 6. Flag AOT Tambahan
+### 6. Additional AOT Flags
 
-- `--trim`: mengurangi ukuran dari 70.4 MB ke 19.4 MB (72% reduction), binary tetap berfungsi (EV-013)
-- `--explain`: typed fixture tidak memiliki slow path, semua code di-compile optimal (EV-014)
-- `--obfuscate`: tidak mengurangi ukuran, hanya obfuscate function names
+- `--trim`: reduces size from 70.4 MB to 19.4 MB (72% reduction), binary still works (EV-013)
+- `--explain`: typed fixture has no slow path, all code compiled optimally (EV-014)
+- `--obfuscate`: does not reduce size, only obfuscates function names
 
-### 7. Validasi Real-World: Claude Code v2.1.337 (JIT) vs v2.1.339+ (AOT)
+### 7. Real-World Validation: Claude Code v2.1.337 (JIT) vs v2.1.339+ (AOT)
 
-Test pada binary Claude Code asli dari GitHub releases:
+Test on original Claude Code binary from GitHub releases:
 
 **v2.1.337 (JIT-based)**:
-- Binary 428 MB, section `.bun` 255 MB (EV-017)
-- cc2js berhasil parse **4486 modules**, entry=cli (33 KB) (EV-018)
-- JavaScript source patterns terdeteksi: require(), module.exports, import, function (EV-019)
-- 4264 match "@bun" directive
-- Re-bundling stopped di 26s karena sandbox limitation (EV-020)
+- 428 MB binary, `.bun` section 255 MB (EV-017)
+- cc2js successfully parsed **4486 modules**, entry=cli (33 KB) (EV-018)
+- JavaScript source patterns detected: require(), module.exports, import, function (EV-019)
+- 4264 "@bun" directive matches
+- Re-bundling stopped at 26s due to sandbox limitation (EV-020)
 
 **v2.1.339+ (AOT-based)**:
-- cc2js gagal: "the entry module has no JavaScript source" (EV-011)
-- Tidak ada JavaScript source yang bisa di-extract
+- cc2js failed: "the entry module has no JavaScript source" (EV-011)
+- No JavaScript source available to extract
 
-Validasi ini mengkonfirmasi temuan lab: JIT mengandung source code yang bisa
-extract, AOT tidak. (EV-017 hingga EV-020)
-
----
-
-## Inferensi (Kesimpulan dari Observasi)
-
-### 1. AOTCompilation Menghilangkan JIT Engine
-
-Penurunan ukuran binary 56% (161 MB ke 70.4 MB) mengindikasikan bahwa AOT
-menghilangkan JavaScriptCore JIT engine dari binary. Binary JIT mengandung
-seluruh JIT engine (LLInt, Baseline, DFG, FTL) sedangkan AOT hanya mengandung
-machine code hasil compile ahead-of-time.
-
-### 2. AOT Sebagai Mekanisme Proteksi Source Code
-
-Kombinasi dari:
-- Source code tidak di-embed di binary AOT
-- Section `.bun` AOT tidak bisa diekstrak dengan objcopy
-- cc2js gagal karena "no JavaScript source"
-
-Mengindikasikan bahwa AOT compilation secara efektif mencegah pemulihan
-source code menggunakan tool reverse engineering yang ada saat ini.
-
-### 3. Performa AOT Konsisten untuk Typed dan Untyped Code
-
-Meskipun dokumentasi menyebutkan untyped code bisa lebih lambat di AOT,
-hasil eksperimen menunjukkan AOT tetap 62x lebih cepat untuk untyped code.
-Ini mungkin karena fixture sederhana tidak memicu fallback ke interpreted path.
-
-### 4. Claude Code Sudah Menggunakan AOT
-
-Berdasarkan dokumentasi Bun 1.5 dan cc2js, Anthropic switch ke AOT di Claude
-Code v2.1.339 dengan hasil: 40% less memory, 40% less CPU, 20% faster startup,
-22% smaller binary. Ini memvalidasi manfaat AOT di produksi.
-
-### 5. Validasi Empiris: JIT Bisa di-Recover, AOT Tidak
-
-Test pada Claude Code v2.1.337 (JIT) membuktikan:
-- cc2js berhasil parse 4486 modules dari binary asli
-- JavaScript source code ada di section `.bun` (255 MB)
-- Source patterns (require, import, function) terdeteksi di strings
-
-Test pada binary AOT (fixture dan dokumentasi Claude Code 2.1.339+):
-- cc2js gagal dengan error "no JavaScript source"
-- Section `.bun` tidak bisa diekstrak dengan objcopy
-- Tidak ada source code plaintext di binary
-
-Ini mengkonfirmasi bahwa AOT compilation secara efektif mencegah source
-code recovery, sementara JIT binary rentan terhadap extraction. (EV-017 hingga EV-020)
+This validation confirms lab findings: JIT contains extractable source code, AOT does not. (EV-017 through EV-020)
 
 ---
 
-## Unknown (Hal yang Belum Diketahui)
+## Inferences (Conclusions from Observations)
 
-1. **Struktur internal machine code AOT**: Bagaimana machine code di-layout di
-   dalam binary AOT belum dianalisis secara detail. Section `.text` dan `.rodata`
-   perlu dianalisis lebih dalam dengan Ghidra atau objdump.
+### 1. AOT Compilation Removes JIT Engine
 
-2. **Kemampuan decompilasi machine code**: Apakah memungkinkan untuk
-   decompilasi machine code AOT kembali ke JavaScript/TypeScript menggunakan
-   tool seperti Ghidra, RETDec, atau tool dekompilasi lainnya?
+The 56% binary size reduction (161 MB to 70.4 MB) indicates that AOT
+removes the JavaScriptCore JIT engine from the binary. JIT binary contains
+the entire JIT engine (LLInt, Baseline, DFG, FTL) while AOT only contains
+ahead-of-time compiled machine code.
 
-3. **unbun package**: Package `unbun` tidak ditemukan di npm. Apakah ada
-   package alternatif atau tool lain untuk extract module graph dari Bun binary?
+### 2. AOT as Source Code Protection Mechanism
 
-4. **Performa pada aplikasi real-world**: Eksperimen dilakukan pada fixture
-   sederhana. Performa AOT pada aplikasi kompleks (dengan dynamic imports,
-   eval, new Function) belum diuji.
+The combination of:
+- Source code not embedded in AOT binary
+- AOT `.bun` section cannot be extracted with objcopy
+- cc2js fails with "no JavaScript source"
 
-5. **Cross-platform AOT**: AOT hanya build untuk platform where it runs.
-   Cross-compilation dengan `--no-aot` masih mungkin, tapi AOT cross-platform
-   belum diuji.
+Indicates that AOT compilation effectively prevents source code recovery
+using currently available reverse engineering tools.
 
-6. **Ghidra analysis**: Ghidra tidak tersedia di sandbox. Analisis native
-   machine code AOT dengan Ghidra belum dilakukan.
+### 3. AOT Performance Consistent for Typed and Untyped Code
 
-7. **Full recovery Claude Code v2.1.337**: cc2js berhasil parse 4486 modules,
-   tapi re-bundling stopped di 26s karena sandbox limitation. Full end-to-end
-   recovery belum terverifikasi 100%. Dibutuhkan environment tanpa sandbox
-   restriction untuk verifikasi lengkap. (EV-020)
+Although documentation mentions untyped code can be slower in AOT,
+experiment results show AOT is still 62x faster for untyped code.
+This may be because simple fixtures do not trigger fallback to interpreted path.
+
+### 4. Claude Code Already Uses AOT
+
+Based on Bun 1.5 documentation and cc2js, Anthropic switched to AOT in Claude
+Code v2.1.339 with results: 40% less memory, 40% less CPU, 20% faster startup,
+22% smaller binary. This validates AOT benefits in production.
+
+### 5. Empirical Validation: JIT Can Be Recovered, AOT Cannot
+
+Test on Claude Code v2.1.337 (JIT) proves:
+- cc2js successfully parsed 4486 modules from original binary
+- JavaScript source code exists in `.bun` section (255 MB)
+- Source patterns (require, import, function) detected in strings
+
+Test on AOT binary (fixture and Claude Code 2.1.339+ documentation):
+- cc2js fails with "no JavaScript source" error
+- `.bun` section cannot be extracted with objcopy
+- No plaintext source code in binary
+
+This confirms that AOT compilation effectively prevents source code recovery,
+while JIT binary is vulnerable to extraction. (EV-017 through EV-020)
 
 ---
 
-## Kegagalan
+## Unknowns (Things Not Yet Known)
 
-1. **Bun 1.4.0 tidak support AOT**: Upgrade ke 1.5.0 diperlukan untuk eksperimen AOT (EV-007)
+1. **AOT machine code internal structure**: How machine code is laid out in
+   AOT binary has not been analyzed in detail. `.text` and `.rodata` sections
+   need deeper analysis with Ghidra or objdump.
 
-2. **objcopy gagal extract section .bun AOT**: Error "section .bun not in segment"
-   mengindikasikan struktur section AOT berbeda dari JIT (EV-008)
+2. **Machine code decompilation capability**: Is it possible to
+   decompile AOT machine code back to JavaScript/TypeScript using
+   tools like Ghidra, RETDec, or other decompilation tools?
 
-3. **cc2js gagal pada AOT binary**: Tool gagal karena tidak ada JavaScript source
-   untuk di-extract (EV-011) - ini adalah hasil yang expected berdasarkan dokumentasi
+3. **unbun package**: The `unbun` package was not found on npm. Are there
+   alternative packages or other tools to extract module graph from Bun binary?
 
-4. **unbun package tidak ditemukan**: Package `unbun` return 404 di npm registry
+4. **Real-world application performance**: Experiments were on simple
+   fixtures. AOT performance on complex applications (with dynamic imports,
+   eval, new Function) has not been tested.
+
+5. **Cross-platform AOT**: AOT only builds for the platform where it runs.
+   Cross-compilation with `--no-aot` is still possible, but cross-platform
+   AOT has not been tested.
+
+6. **Ghidra analysis**: Ghidra is not available in sandbox. Native AOT
+   machine code analysis with Ghidra has not been performed.
+
+7. **Full recovery Claude Code v2.1.337**: cc2js successfully parsed 4486 modules,
+   but re-bundling stopped at 26s due to sandbox limitation. Full end-to-end
+   recovery has not been 100% verified. Requires environment without sandbox
+   restriction for complete verification. (EV-020)
+
+---
+
+## Failures
+
+1. **Bun 1.4.0 does not support AOT**: Upgrade to 1.5.0 required for AOT experiments (EV-007)
+
+2. **objcopy failed to extract AOT .bun section**: Error "section .bun not in segment"
+   indicates AOT section structure differs from JIT (EV-008)
+
+3. **cc2js failed on AOT binary**: Tool failed because there is no JavaScript source
+   to extract (EV-011) - this is an expected result based on documentation
+
+4. **unbun package not found**: `unbun` package returned 404 on npm registry
    (VV-017)
 
-5. **Ghidra tidak tersedia**: Tidak bisa melakukan deep native analysis
+5. **Ghidra not available**: Cannot perform deep native analysis
 
-6. **cc2js re-bundling stopped di sandbox**: Proses re-bundling 4226 modules
-   Claude Code v2.1.337 stopped di 26s secara konsisten. Kemungkinan sandbox
-   timeout atau process killing, bukan limitation cc2js. Full recovery belum
-   terverifikasi end-to-end. (EV-020)
-
----
-
-## Rekomendasi
-
-### Untuk Pengembang Aplikasi
-
-1. **Gunakan AOT untuk production**: Performa 41-62x lebih cepat dan binary
-   56% lebih kecil memberikan benefit signifikan
-2. **Gunakan `--trim` untuk CLI tools**: Pengurangan 72% ukuran binary
-   sangat berguna untuk distribusi
-3. **Pastikan TypeScript types lengkap**: AOT menggunakan types untuk optimasi;
-   type yang baik menghasilkan kode yang lebih cepat
-4. **Test dengan `--explain`**: Identifikasi slow path sebelum deploy
-
-### Untuk Keamanan / Reverse Engineering
-
-1. **AOT efektif sebagai proteksi source code**: Binary AOT tidak bisa
-   di-decompile menggunakan cc2js atau tool berbasis source extraction
-2. **Pertimbangkan kombinasi dengan `--obfuscate`**: Untuk proteksi tambahan
-   terhadap reverse engineering machine code
-3. **Monitoring**: Tool reverse engineering perlu dikembangkan untuk
-   menganalisis machine code AOT jika diperlukan audit keamanan
-
-### Untuk Riset Lanjutan
-
-1. **Instalasi Ghidra**: Lakukan deep analysis machine code AOT dengan Ghidra
-2. **Cari alternatif unbun**: Investigasi tool extract module graph Bun lainnya
-3. **Uji aplikasi real-world**: Test AOT pada aplikasi kompleks dengan dynamic
-   imports dan eval
-4. **Analisis section .bun_aot**: Reverse engineering format metadata BUNAOTLO,
-   BUNAOTTB, BUNAOTHO, BUNAOTRT
+6. **cc2js re-bundling stopped in sandbox**: Re-bundling process of 4226 modules
+   Claude Code v2.1.337 consistently stopped at 26s. Likely sandbox
+   timeout or process killing, not cc2js limitation. Full recovery not yet
+   verified end-to-end. (EV-020)
 
 ---
 
-## Referensi Evidence
+## Recommendations
 
-Semua observasi di atas dirujuk ke Evidence ID di `docs/evidence-register.md`
-dan verification steps di `docs/verification-log.md`.
+### For Application Developers
 
-- EV-001 hingga EV-020: Evidence entries
-- VV-001 hingga VV-022: Verification log entries
+1. **Use AOT for production**: 41-62x faster performance and 56% smaller
+   binaries provide significant benefits
+2. **Use `--trim` for CLI tools**: 72% binary size reduction
+   is very useful for distribution
+3. **Ensure complete TypeScript types**: AOT uses types for optimization;
+   good types produce faster code
+4. **Test with `--explain`**: Identify slow paths before deployment
+
+### For Security / Reverse Engineering
+
+1. **AOT effective as source code protection**: AOT binaries cannot
+   be decompiled using cc2js or source extraction-based tools
+2. **Consider combining with `--obfuscate`**: For additional protection
+   against machine code reverse engineering
+3. **Monitoring**: Reverse engineering tools need to be developed to
+   analyze AOT machine code if security audit is needed
+
+### For Further Research
+
+1. **Ghidra installation**: Perform deep AOT machine code analysis with Ghidra
+2. **Find unbun alternative**: Investigate other Bun module graph extraction tools
+3. **Test real-world applications**: Test AOT on complex applications with dynamic
+   imports and eval
+4. **Analyze .bun_aot section**: Reverse engineer BUNAOTLO,
+   BUNAOTTB, BUNAOTHO, BUNAOTRT metadata format
+
+---
+
+## Evidence References
+
+All observations above are referenced to Evidence IDs in `docs/evidence-register.md`
+and verification steps in `docs/verification-log.md`.
+
+- EV-001 through EV-020: Evidence entries
+- VV-001 through VV-022: Verification log entries

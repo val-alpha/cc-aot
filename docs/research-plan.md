@@ -1,69 +1,69 @@
 # Research Plan: Bun AOT Compilation Analysis
 
-## Latar Belakang
+## Background
 
-Bun menawarkan fitur AOT compilation untuk meningkatkan performa startup.
-Riset ini bertujuan memahami mekanisme internal AOT, membandingkan output
-dengan mode `--no-aot`, dan mengevaluasi kemampuan tool reverse engineering
-untuk menganalisis artifact hasil compile.
+Bun offers AOT compilation feature to improve startup performance.
+This research aims to understand the internal mechanism of AOT, compare output
+with `--no-aot` mode, and evaluate the capability of reverse engineering tools
+to analyze compiled artifacts.
 
-## Fase Riset
+## Research Phases
 
-### Fase 1: Review Sumber Primer
+### Phase 1: Primary Source Review
 
-- Dokumentasi resmi Bun tentang AOT compilation
-- Source code WebKit (JavaScriptCore) terkait AOT
-- Dokumentasi dan source Claude Code terkait implementasi
+- Official Bun documentation on AOT compilation
+- WebKit source code (JavaScriptCore) related to AOT
+- Claude Code documentation and source related to implementation
 
-### Fase 2: Synthetic AOT Lab
+### Phase 2: Synthetic AOT Lab
 
-- Buat fixture JavaScript sederhana
-- Compile dengan `bun build --compile` (AOT)
-- Compile dengan `bun build --compile --no-aot`
-- Bandingkan ukuran artifact, struktur, dan performa
+- Create simple JavaScript fixture
+- Compile with `bun build --compile` (AOT)
+- Compile with `bun build --compile --no-aot`
+- Compare artifact size, structure, and performance
 
-### Fase 3: Inventory Artifact Target
+### Phase 3: Target Artifact Inventory
 
-- Identifikasi artifact yang dihasilkan
-- Analisis read-only struktur binary
-- Catat Evidence ID untuk setiap temuan
+- Identify generated artifacts
+- Read-only binary structure analysis
+- Record Evidence ID for each finding
 
-### Fase 4: Evaluasi Tool Reverse Engineering
+### Phase 4: Reverse Engineering Tool Evaluation
 
-Tool yang dievaluasi:
+Tools evaluated:
 
-| Tool | Deskripsi |
-|------|-----------|
-| cc2js | Decompiler JavaScript dari binary |
-| bun-aot-decompiler | Decompiler khusus Bun AOT |
-| unbun | Unpacker Bun bundle |
-| REA (Reverse Engineer Anything) | Framework reverse engineering |
-| Ghidra | Platform analysis native binary |
+| Tool | Description |
+|------|-------------|
+| cc2js | JavaScript decompiler from binary |
+| bun-aot-decompiler | Specialized Bun AOT decompiler |
+| unbun | Bun bundle unpacker |
+| REA (Reverse Engineer Anything) | Reverse engineering framework |
+| Ghidra | Native binary analysis platform |
 
-Evaluasi dilakukan pada fixture kecil hasil Fase 2.
+Evaluation was performed on small fixtures from Phase 2.
 
-### Fase 5: Deep Analysis (Opsional)
+### Phase 5: Deep Analysis (Optional)
 
-Hanya dilakukan jika Fase 1 hingga 4 berhasil.
+Only performed if Phases 1 through 4 succeed.
 
-### Fase 6: Final Report
+### Phase 6: Final Report
 
-Laporan akhir berisi:
+Final report contains:
 
-- Observasi (fakta dari bukti)
-- Inferensi (kesimpulan dari observasi)
-- Unknown (hal yang belum diketahui)
-- Kegagalan (apa yang tidak berhasil)
-- Rekomendasi
+- Observations (facts from evidence)
+- Inferences (conclusions from observations)
+- Unknowns (things not yet known)
+- Failures (what did not work)
+- Recommendations
 
-## Batasan dan Aturan
+## Constraints and Rules
 
-- Pisahkan observasi, inferensi, dan unknown
-- Static analysis bukan runtime observation
-- Kredensial hanya dari secrets
-- Jangan publikasikan source proprietary atau exposure
-- REA, Ghidra, dan Exa: muat skill reverse-engineer-anything sebelum analisis binary
-- Bun compile: open_binary lalu inspect_artifact
-- Native/AOT: gunakan workflow native atau Ghidra yang tersedia
-- Exa: gunakan connector_exa_a64c.web_search_exa dan web_fetch_exa untuk sumber primer
-- Jangan gunakan Exa Agent berbayar tanpa persetujuan
+- Separate observations, inferences, and unknowns
+- Static analysis is not runtime observation
+- Credentials only from secrets
+- Do not publish proprietary source or exposure
+- REA, Ghidra, and Exa: load reverse-engineer-anything skill before binary analysis
+- Bun compile: open_binary then inspect_artifact
+- Native/AOT: use available native workflow or Ghidra
+- Exa: use connector_exa_a64c.web_search_exa and web_fetch_exa for primary sources
+- Do not use paid Exa Agent without approval
