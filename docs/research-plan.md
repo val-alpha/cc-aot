@@ -58,7 +58,6 @@ Laporan akhir berisi:
 
 ## Batasan dan Aturan
 
-- Dokumen tanpa em dash
 - Pisahkan observasi, inferensi, dan unknown
 - Static analysis bukan runtime observation
 - Kredensial hanya dari secrets
