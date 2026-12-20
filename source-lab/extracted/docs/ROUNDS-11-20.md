@@ -1,36 +1,36 @@
 # Rounds 11-20: Deep Analysis Results
 
-Hasil 10 putaran pencarian dengan pendekatan deep analysis (bukan counting saja).
+Results of 10 search rounds with deep analysis approach (not just counting).
 
 ## ROUND11: Function Body Extraction
 
-**Metode**: Extract complete function bodies dari chunks dengan brace matching.
+**Method**: Extract complete function bodies from chunks with brace matching.
 
-**Temuan**: Chunk `chunk-0e0855hr.js` berisi 73 functions, 11 berhasil diekstrak lengkap.
+**Findings**: Chunk `chunk-0e0855hr.js` contains 73 functions, 11 successfully extracted completely.
 
-Contoh functions:
+Example functions:
 - `X()` -- Monotonic/wall clock time getter
-- `le(s,d,u,c)` -- HTTP transport dengan timeout handling
+- `le(s,d,u,c)` -- HTTP transport with timeout handling
 - `ce(s,d)`, `Ue()`, `xe()` -- Event processing
 - `Z(s)`, `T(s)`, `ue()` -- State management
 
-**Kesimpulan**: Terdapat transport/communication layer (kemungkinan MCP atau IPC).
+**Conclusion**: There is a transport/communication layer (likely MCP or IPC).
 
 ## ROUND12: UI Components Analysis
 
-**Ditemukan**: 50 chunks mengandung UI component references.
+**Found**: 50 chunks contain UI component references.
 
 Components: Button, Input, Select, Progress, Svg, Fragment, hoverOf, autoFocus
 
 ## ROUND13: Configuration Schemas
 
-**Ditemukan**: 38 chunks mengandung schema definitions.
+**Found**: 38 chunks contain schema definitions.
 
 Patterns: `schema`, `properties`, `required`, JSON Schema structures
 
 ## ROUND14: Error Messages Context
 
-**Ditemukan**: 203 error messages dengan context.
+**Found**: 203 error messages with context.
 
 Sample errors:
 - "Your final reply must contain the markdown report..."
@@ -40,27 +40,27 @@ Sample errors:
 
 ## ROUND15: Prompt Templates
 
-**Ditemukan**: 55 chunks mengandung prompt templates.
+**Found**: 55 chunks contain prompt templates.
 
 ## ROUND16: Tool Definitions
 
-**Ditemukan**: 83 chunks mengandung tool definitions.
+**Found**: 83 chunks contain tool definitions.
 
 ## ROUND17: Model Configurations
 
-**Ditemukan**: 63 chunks mengandung model configurations.
+**Found**: 63 chunks contain model configurations.
 
 ## ROUND18: Session Management
 
-**Ditemukan**: 112 chunks mengandung session management logic.
+**Found**: 112 chunks contain session management logic.
 
 ## ROUND19: Plugin System
 
-**Ditemukan**: 84 chunks mengandung plugin system references.
+**Found**: 84 chunks contain plugin system references.
 
 ## ROUND20: Unexplored Features
 
-**Fitur baru ditemukan**:
+**New features discovered**:
 
 ### ultraplan
 - `ultraplan` sessions
@@ -69,7 +69,7 @@ Sample errors:
 - Cloud session implementation
 
 ### coordinator
-- Coordinator pattern untuk sub-agents
+- Coordinator pattern for sub-agents
 - Bash read-only checks
 - Task coordination
 
@@ -78,7 +78,7 @@ Sample errors:
 - Host answer handling
 - Timeout management
 
-## Statistik
+## Statistics
 
 | Round | Chunks Found | Key Finding |
 |-------|-------------|-------------|
@@ -93,7 +93,7 @@ Sample errors:
 | 9 | 84 chunks | Plugin system |
 | 10 | Multiple | ultraplan, coordinator, side_question |
 
-## File Referensi
+## File References
 
 - `chunks/chunk-0e0855hr.js` -- Function body extraction
 - `chunks/chunk-q2dgppk1.js` -- ultraplan, error messages

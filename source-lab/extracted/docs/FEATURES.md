@@ -1,6 +1,6 @@
-# Claude Code Features -- Extracted from Binary
+# Claude Code Features: Extracted from Binary
 
-Ringkasan fitur-fitur Claude Code v2.1.337 yang ditemukan di binary JIT.
+Summary of Claude Code v2.1.337 features found in JIT binary.
 
 ## Workflows (6 built-in)
 
@@ -8,8 +8,8 @@ Ringkasan fitur-fitur Claude Code v2.1.337 yang ditemukan di binary JIT.
 var workflows = ["autopilot", "bugfix", "dashboard", "deep-research", "docs", "investigate"];
 ```
 
-| Workflow | Deskripsi |
-|----------|-----------|
+| Workflow | Description |
+|----------|-------------|
 | `autopilot` | Autonomous operation mode |
 | `bugfix` | Bug fixing workflow |
 | `dashboard` | Dashboard/monitoring view |
@@ -25,7 +25,7 @@ function Hjt() { return join(rt(), "workflows"); }
 
 ## Deep Research Workflow (Detail)
 
-Pipeline 5 phase dengan adversarial verification:
+5-phase pipeline with adversarial verification:
 
 ```
 Scope → Search → Fetch → Verify → Synthesize
@@ -37,14 +37,14 @@ Constants:
 - `MAX_FETCH = 15`
 - `MAX_VERIFY_CLAIMS = 25`
 
-Lihat: `deep-research-workflow.ts` untuk source code lengkap.
+See: `deep-research-workflow.ts` for complete source code.
 
 ## Managed Agents (16 agents)
 
-Agents dari `shared/managed-agents/`:
+Agents from `shared/managed-agents/`:
 
-| Agent | Deskripsi |
-|-------|-----------|
+| Agent | Description |
+|-------|-------------|
 | `api-reference` | API reference agent |
 | `client-patterns` | Client patterns |
 | `core` | Core functionality |
@@ -65,7 +65,7 @@ Agents dari `shared/managed-agents/`:
 
 ## Feature Flags (tengu_*)
 
-**5067 feature flags** ditemukan di binary. Examples:
+**5067 feature flags** found in binary. Examples:
 
 - `tengu_sorrel_avocet` -- Deep research related
 - `tengu_swift_sloth` -- Workflow loading control
@@ -73,11 +73,11 @@ Agents dari `shared/managed-agents/`:
 - `tengu_adaptive_*` -- Adaptive features (axolotl, deer, pinwheel, robin)
 - `tengu_abundant_*` -- Various features (clock, heron, karp, owl, etc.)
 
-Feature flags menggunakan animal/code name pattern untuk A/B testing dan gradual rollout.
+Feature flags use animal/code name pattern for A/B testing and gradual rollout.
 
 ## Model Catalog & Effort System
 
-Model catalog dengan effort configuration:
+Model catalog with effort configuration:
 
 | Model | Default Effort | Cost Index (low→max) |
 |-------|---------------|----------------------|
@@ -94,7 +94,7 @@ Effort levels: `low`, `medium`, `high`, `xhigh`, `max`
 - Terminal detection: alacritty, kitty, wezterm, ghostty, etc.
 - Scroll management, style pool, screen reader support
 
-Lihat: `TERMINAL-UI.md` dan `ink-renderer.js`.
+See: `TERMINAL-UI.md` and `ink-renderer.js`.
 
 ## Skills System
 
@@ -136,10 +136,10 @@ Plugin-related features:
 - `scheduled-deployments` agent
 - Workflow scheduling support
 
-## Referensi File
+## File References
 
-| File | Deskripsi |
-|------|-----------|
+| File | Description |
+|------|-------------|
 | `deep-research-workflow.ts` | Deep research workflow source |
 | `deep-researcher-agent.md` | Deep researcher agent definition |
 | `TERMINAL-UI.md` | Terminal UI architecture |

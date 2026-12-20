@@ -1,13 +1,13 @@
 # Round Check Plan: Batch 5 (Rounds 101-110)
 
-Berdasarkan gap analysis dari deep research verification, batch 5 harus fokus pada fitur yang belum terverifikasi.
+Based on gap analysis from deep research verification, batch 5 should focus on unverified features.
 
 ## Gap Summary
 
-| Gap | Dokumentasi Resmi | Binary Finding | Priority |
-|-----|------------------|----------------|----------|
-| Ultracode vs Ultraplan | `/effort ultracode` setting | "ultraplan" di 10 chunks | HIGH |
-| Ultracode Keyword | Keyword `ultracode` dalam prompt | Tidak ditemukan | HIGH |
+| Gap | Official Documentation | Binary Finding | Priority |
+|-----|----------------------|----------------|----------|
+| Ultracode vs Ultraplan | `/effort ultracode` setting | "ultraplan" in 10 chunks | HIGH |
+| Ultracode Keyword | `ultracode` keyword in prompt | Not found | HIGH |
 | Agent View | `claude agents` command | "agent view" references | MEDIUM |
 | Agent Teams | Lead agent supervising peers | "coordinator" pattern | MEDIUM |
 | Projects | Cloud-based conversations | "projects" references | MEDIUM |
@@ -18,19 +18,19 @@ Berdasarkan gap analysis dari deep research verification, batch 5 harus fokus pa
 
 ### ROUND101-ULTRACODE
 
-**Fokus**: Verifikasi ultraplan = ultracode?
+**Focus**: Verify ultraplan = ultracode?
 
 **Search patterns**:
 - `ultracode` (exact)
 - `ultraplan` (already found)
-- Variasi: `ultra_code`, `ultra-code`, `UltraCode`
-- Context di sekitar "ultraplan" references
+- Variations: `ultra_code`, `ultra-code`, `UltraCode`
+- Context around "ultraplan" references
 
-**Expected**: Menentukan apakah ultraplan di binary = ultracode di dokumentasi.
+**Expected**: Determine if ultraplan in binary = ultracode in documentation.
 
 ### ROUND102-AGENTVIEW
 
-**Fokus**: Agent view feature.
+**Focus**: Agent view feature.
 
 **Search patterns**:
 - `agent view`, `agentView`, `agent_view`
@@ -41,7 +41,7 @@ Berdasarkan gap analysis dari deep research verification, batch 5 harus fokus pa
 
 ### ROUND103-TEAMS
 
-**Fokus**: Agent teams dan coordinator pattern.
+**Focus**: Agent teams and coordinator pattern.
 
 **Search patterns**:
 - `agent teams`, `agentTeams`, `agent_teams`
@@ -49,11 +49,11 @@ Berdasarkan gap analysis dari deep research verification, batch 5 harus fokus pa
 - Lead agent pattern
 - Team member coordination
 
-**Expected**: Verifikasi coordinator = agent teams lead?
+**Expected**: Verify coordinator = agent teams lead?
 
 ### ROUND104-PROJECTS
 
-**Fokus**: Projects feature (cloud-based conversations).
+**Focus**: Projects feature (cloud-based conversations).
 
 **Search patterns**:
 - `projects`, `Projects`, `PROJECTS`
@@ -65,7 +65,7 @@ Berdasarkan gap analysis dari deep research verification, batch 5 harus fokus pa
 
 ### ROUND105-WORKFLOWS
 
-**Fokus**: `/workflows` command dan progress view.
+**Focus**: `/workflows` command and progress view.
 
 **Search patterns**:
 - `/workflows` command
@@ -77,7 +77,7 @@ Berdasarkan gap analysis dari deep research verification, batch 5 harus fokus pa
 
 ### ROUND106-REMOTECONTROL
 
-**Fokus**: Remote Control features.
+**Focus**: Remote Control features.
 
 **Search patterns**:
 - `remote control`, `RemoteControl`
@@ -88,7 +88,7 @@ Berdasarkan gap analysis dari deep research verification, batch 5 harus fokus pa
 
 ### ROUND107-KEYWORDS
 
-**Fokus**: Keyword triggers.
+**Focus**: Keyword triggers.
 
 **Search patterns**:
 - `ultracode` keyword
@@ -100,7 +100,7 @@ Berdasarkan gap analysis dari deep research verification, batch 5 harus fokus pa
 
 ### ROUND108-SETTINGS
 
-**Fokus**: Settings schema dan /config options.
+**Focus**: Settings schema and /config options.
 
 **Search patterns**:
 - Settings schema
@@ -112,7 +112,7 @@ Berdasarkan gap analysis dari deep research verification, batch 5 harus fokus pa
 
 ### ROUND109-SLASHCOMMANDS
 
-**Fokus**: All slash commands.
+**Focus**: All slash commands.
 
 **Search patterns**:
 - `/deep-research`
@@ -126,7 +126,7 @@ Berdasarkan gap analysis dari deep research verification, batch 5 harus fokus pa
 
 ### ROUND110-REMAINING
 
-**Fokus**: Area yang belum ter-cover.
+**Focus**: Areas not yet covered.
 
 **Search patterns**:
 - Any remaining unexplored chunks
@@ -137,14 +137,14 @@ Berdasarkan gap analysis dari deep research verification, batch 5 harus fokus pa
 
 ## Success Criteria
 
-Batch 5 berhasil jika:
-1. Ultraplan = Ultracode terverifikasi (atau dibedakan)
-2. Agent View implementation diekstrak
-3. Agent Teams / Coordinator relationship jelas
-4. Projects feature dianalisis
-5. /workflows command dipahami
-6. Remote Control dianalisis
-7. Keyword trigger mechanism ditemukan
-8. Settings system diekstrak
-9. Complete slash command list didapat
-10. Semua gap dari dokumentasi resmi ter-cover
+Batch 5 succeeds if:
+1. Ultraplan = Ultracode verified (or distinguished)
+2. Agent View implementation extracted
+3. Agent Teams / Coordinator relationship clear
+4. Projects feature analyzed
+5. /workflows command understood
+6. Remote Control analyzed
+7. Keyword trigger mechanism found
+8. Settings system extracted
+9. Complete slash command list obtained
+10. All gaps from official documentation covered

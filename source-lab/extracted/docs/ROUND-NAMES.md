@@ -1,11 +1,11 @@
-# 10 Putaran Pencarian -- Named Rounds
+# 10 Search Rounds: Named Rounds
 
-Setiap putaran punya nama berdasarkan fokus pencariannya.
+Each round has a name based on its search focus.
 
-## Putaran 1-10
+## Rounds 1-10
 
-| # | Nama Putaran | Fokus |
-|---|-------------|-------|
+| # | Round Name | Focus |
+|---|------------|-------|
 | 1 | `ROUND1-NETWORK` | Network protocols & communication |
 | 2 | `ROUND2-FILESYSTEM` | File system operations |
 | 3 | `ROUND3-AUTH` | Authentication flows |
@@ -17,13 +17,13 @@ Setiap putaran punya nama berdasarkan fokus pencariannya.
 | 9 | `ROUND9-MONITORING` | Monitoring & observability |
 | 10 | `ROUND10-HIDDEN` | Hidden & remaining features |
 
-## Detail Setiap Putaran
+## Detail of Each Round
 
 ### ROUND1-NETWORK
 
-Network protocols dan communication mechanisms.
+Network protocols and communication mechanisms.
 
-**Ditemukan**:
+**Found**:
 - HTTP/2: 340, HTTP/3: 119, WebRTC: 83
 - WebSocket: 111, gRPC: 28, GraphQL: 11
 - Proxy: 1856, Retry: 1766, Timeout: 972
@@ -32,15 +32,15 @@ Network protocols dan communication mechanisms.
 
 File system operations.
 
-**Ditemukan**:
+**Found**:
 - Permissions: 5164, Symlink: 308
 - Read/Write: 166, Directory: 93, Watch: 18
 
 ### ROUND3-AUTH
 
-Authentication flows dan token management.
+Authentication flows and token management.
 
-**Ditemukan**:
+**Found**:
 - Token/Bearer: 4226, OAuth: 1017
 - API Key: 240, Session: 324, Refresh: 136
 
@@ -48,15 +48,15 @@ Authentication flows dan token management.
 
 Caching strategies.
 
-**Ditemukan**:
+**Found**:
 - Cache: 2191, TTL: 1096
 - Invalidate: 99, Memoize: 18, LRU: 4
 
 ### ROUND5-ERRORS
 
-Error handling dan recovery mechanisms.
+Error handling and recovery mechanisms.
 
-**Ditemukan**:
+**Found**:
 - Error Types: 2193, Retry: 1728
 - Fallback: 765, Try/Catch: 172, Circuit Breaker: 59
 
@@ -64,38 +64,38 @@ Error handling dan recovery mechanisms.
 
 Performance optimization techniques.
 
-**Ditemukan**:
+**Found**:
 - Stream: 2065, Memoization: 1633
 - Batch: 445, Lazy Load: 388, Pool: 350
 
 ### ROUND7-TESTING
 
-Testing dan evaluation frameworks.
+Testing and evaluation frameworks.
 
-**Ditemukan**:
+**Found**:
 - Test: 830, Snapshot: 521
 - Mock: 275, Benchmark: 146, Coverage: 73
 
 ### ROUND8-DEPLOY
 
-Deployment dan release mechanisms.
+Deployment and release mechanisms.
 
-**Ditemukan**:
+**Found**:
 - Artifact: 3477, Version: 2302
 - Deploy: 755, CI/CD: 64, Changelog: 19
 
 ### ROUND9-MONITORING
 
-Monitoring dan observability.
+Monitoring and observability.
 
-**Ditemukan**:
+**Found**:
 - Logging: 4351, Profiler: 1132
 - Metrics: 418, Tracing: 362, Alert: 135
 
 ### ROUND10-HIDDEN
 
-Hidden dan remaining features.
+Hidden and remaining features.
 
-**Ditemukan**:
+**Found**:
 - Admin: 10659, Dev Mode: 2042
 - Easter Egg: 736, Debug: 494, Beta: 414

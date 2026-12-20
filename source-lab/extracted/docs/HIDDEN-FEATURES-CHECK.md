@@ -1,6 +1,6 @@
 # Additional Round Check: Hidden Features & Artifacts
 
-Hasil pencarian fitur tersembunyi dan artifact sisa di binary Claude Code v2.1.337.
+Results of searching for hidden features and leftover artifacts in Claude Code v2.1.337 binary.
 
 ## Hidden Commands
 
@@ -10,7 +10,7 @@ Hasil pencarian fitur tersembunyi dan artifact sisa di binary Claude Code v2.1.3
 
 ## Permission Modes
 
-6 permission modes ditemukan:
+6 permission modes found:
 - `default`
 - `acceptEdits`
 - `bypassPermissions`
@@ -20,7 +20,7 @@ Hasil pencarian fitur tersembunyi dan artifact sisa di binary Claude Code v2.1.3
 
 ## Protected Folders
 
-3 functions untuk folder protection:
+3 functions for folder protection:
 - `isProtectedHiddenFolder`
 - `isProtectedHiddenHomeEntry`
 - `isProtectedHiddenName`
@@ -32,7 +32,7 @@ Hasil pencarian fitur tersembunyi dan artifact sisa di binary Claude Code v2.1.3
 
 ## Deprecated Commands
 
-23 deprecated references ditemukan, termasuk:
+23 deprecated references found, including:
 - `temperature` deprecated for this model
 - Deprecated alias for --environment
 - Deprecated alias for --cloud
@@ -41,7 +41,7 @@ Hasil pencarian fitur tersembunyi dan artifact sisa di binary Claude Code v2.1.3
 
 ## Feature Flags (tengu_*)
 
-**1695 unique tengu flags** ditemukan di extracted chunks (dari total 5067 di binary).
+**1695 unique tengu flags** found in extracted chunks (out of 5067 total in binary).
 
 Sample flags:
 - tengu_aborted_tool_call_abandoned
@@ -106,22 +106,22 @@ Sample flags:
 
 ## Unusual Strings
 
-**724 unusual strings** found, termasuk:
+**724 unusual strings** found, including:
 - Credential detection ("named like a credential")
 - Proxy authentication ("Proxy Authentication Required")
 - Work secret validation ("Invalid work secret")
 - Skill creation controls
 - Hidden command configurations
 
-## Kesimpulan
+## Conclusion
 
-1. **Hidden commands**: Ada command dengan `isHidden: true` (termasuk yang "moved to /config")
-2. **Permission modes**: 6 mode lengkap (default, acceptEdits, bypassPermissions, dontAsk, auto, plan)
-3. **Protected folders**: 3 fungsi proteksi folder hidden
-4. **Skill overrides**: Command `edit-skill-overrides` ada
-5. **Deprecated**: 23 referensi deprecated commands
-6. **Feature flags**: 1695 tengu flags di chunks (5067 total di binary)
+1. **Hidden commands**: Commands with `isHidden: true` exist (including "moved to /config")
+2. **Permission modes**: 6 complete modes (default, acceptEdits, bypassPermissions, dontAsk, auto, plan)
+3. **Protected folders**: 3 hidden folder protection functions
+4. **Skill overrides**: `edit-skill-overrides` command exists
+5. **Deprecated**: 23 deprecated command references
+6. **Feature flags**: 1695 tengu flags in chunks (5067 total in binary)
 7. **Unreleased features**: Beta (59), Experimental (23), Preview (51), Canary (3), Nightly (1)
 8. **Artifacts**: TODO (12), Debug log (48), Test data (140), Mock (22), Stub (24)
 
-Tidak ditemukan easter egg atau "god mode" yang sebenarnya - yang ditemukan adalah feature flag names dengan bird/animal names (tengu_fennel_godwit, etc.).
+No actual easter egg or "god mode" found - what was found are feature flag names with bird/animal names (tengu_fennel_godwit, etc.).

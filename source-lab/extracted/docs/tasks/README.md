@@ -1,10 +1,10 @@
 # Tasks 1-3: Deep Analysis Documentation
 
-Dokumentasi untuk 3 task deep analysis pada binary Claude Code v2.1.337 JIT.
+Documentation for 3 deep analysis tasks on Claude Code v2.1.337 JIT binary.
 
 ## Task Overview
 
-| Task | Judul | File | Status |
+| Task | Title | File | Status |
 |------|-------|------|--------|
 | 1 | Complete Source Code Extraction | `TASK1-EXTRACTION.md` | Done |
 | 2 | Workflow Logic Analysis | `TASK2-WORKFLOWS.md` | Done |
@@ -12,33 +12,33 @@ Dokumentasi untuk 3 task deep analysis pada binary Claude Code v2.1.337 JIT.
 
 ## Task 1: Complete Source Code Extraction
 
-**Tujuan**: Extract source code dari semua chunks di section `.bun`.
+**Objective**: Extract source code from all chunks in `.bun` section.
 
-**Hasil**:
-- 1211 chunks diekstrak (16 MB)
-- Terletak di `../chunks/`
-- Code adalah minified JavaScript dengan executable logic
+**Results**:
+- 1211 chunks extracted (16 MB)
+- Located in `../chunks/`
+- Code is minified JavaScript with executable logic
 
-**Dokumentasi**: `TASK1-EXTRACTION.md`
+**Documentation**: `TASK1-EXTRACTION.md`
 
 ## Task 2: Workflow Logic Analysis
 
-**Tujuan**: Analyze workflow logic (autopilot, bugfix, dashboard).
+**Objective**: Analyze workflow logic (autopilot, bugfix, dashboard).
 
-**Hasil**:
-- 6 workflows teridentifikasi
-- Workflow loading system ditemukan
-- Trust system dan feature flags dianalisis
+**Results**:
+- 6 workflows identified
+- Workflow loading system found
+- Trust system and feature flags analyzed
 
-**Dokumentasi**: `TASK2-WORKFLOWS.md`
+**Documentation**: `TASK2-WORKFLOWS.md`
 
 ## Task 3: AOT Binary Comparison
 
-**Tujuan**: Download v2.1.339 (AOT) dan bandingkan dengan v2.1.337 (JIT).
+**Objective**: Download v2.1.339 (AOT) and compare with v2.1.337 (JIT).
 
-**Hasil**:
-- AOT binary 31% lebih kecil (294 MB vs 428 MB)
-- JavaScript source code jauh berkurang (@bun: 4264 → 20)
-- Validasi temuan riset: AOT lebih aman
+**Results**:
+- AOT binary 31% smaller (294 MB vs 428 MB)
+- JavaScript source code significantly reduced (@bun: 4264 → 20)
+- Validates research finding: AOT is more secure
 
-**Dokumentasi**: `TASK3-AOT-COMPARISON.md`
+**Documentation**: `TASK3-AOT-COMPARISON.md`
