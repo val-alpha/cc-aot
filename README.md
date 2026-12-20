@@ -1,79 +1,79 @@
 # Byva Lab Studio
 
-**Laboratorium Reverse Engineering & Analisis Source Code**
+**Reverse Engineering & Source Code Analysis Lab**
 
-> Laboratorium riset untuk reverse engineering binary applications, ekstraksi source code, dan analisis fitur.
+> Research lab for reverse engineering binary applications, source code extraction, and feature analysis.
 
 ---
 
-## Tentang
+## About
 
-Repo ini adalah **Byva Lab Studio**, sebuah laboratorium riset yang fokus pada:
+This repo is **Byva Lab Studio**, a research lab focused on:
 - Reverse engineering binary applications
-- Ekstraksi source code dari compiled binaries
-- Pemetaan dan analisis fitur
-- Perbandingan kompilasi AOT vs JIT
+- Source code extraction from compiled binaries
+- Feature mapping and analysis
+- AOT vs JIT compilation comparison
 
-Saat ini fokus pada **Claude Code** (Anthropic), menganalisis binary v2.1.337 (JIT) dan v2.1.339 (AOT).
+Currently focused on **Claude Code** (Anthropic), analyzing binary v2.1.337 (JIT) and v2.1.339 (AOT).
 
-## Riset Saat Ini: Claude Code
+## Current Research: Claude Code
 
 ### Target
 
-- **Claude Code v2.1.337** (berbasis JIT) - binary 428 MB
-- **Claude Code v2.1.339** (berbasis AOT) - binary 294 MB
+- **Claude Code v2.1.337** (JIT-based) - 428 MB binary
+- **Claude Code v2.1.339** (AOT-based) - 294 MB binary
 
-### Metodologi
+### Methodology
 
-1. **Ekstraksi Binary**: Ekstrak section .bun menggunakan objcopy
-2. **Parsing Chunk**: Parse 4229 chunk, ekstrak 1211 dengan kode JS
-3. **Ekstraksi Function**: Ekstrak 300 fungsi, 300 class
-4. **Pemetaan Fitur**: Petakan 22 kategori fitur
-5. **Pencarian Berbasis Round**: 100+ round analisis mendalam
-6. **Dokumentasi**: Pemetaan lengkap fitur, perintah, dan sistem
+1. **Binary Extraction**: Extract .bun section using objcopy
+2. **Chunk Parsing**: Parse 4229 chunks, extract 1211 with JS code
+3. **Function Extraction**: Extract 300 functions, 300 classes
+4. **Feature Mapping**: Map 22 feature categories
+5. **Round-based Search**: 100+ rounds of deep analysis
+6. **Documentation**: Complete feature, command, and system mapping
 
-### Tools yang Digunakan
+### Tools Used
 
-| Tool | Fungsi |
-|------|--------|
-| Bun 1.5.0 | Runtime & kompilasi |
-| cc2js 1.4.0 | Konverter binary Bun ke Node.js |
-| objcopy | Ekstraksi section ELF |
-| readelf | Analisis header ELF |
-| Python | Script analisis kustom |
-| Exa | Pencarian web & dokumentasi |
+| Tool | Purpose |
+|------|---------|
+| Bun 1.5.0 | Runtime & compilation |
+| cc2js 1.4.0 | Bun binary to Node.js converter |
+| objcopy | ELF section extraction |
+| readelf | ELF header analysis |
+| Python | Custom analysis scripts |
+| Exa | Web search & documentation |
 
-### Hasil
+### Results
 
-| Metrik | Nilai |
+| Metric | Value |
 |--------|-------|
-| Round selesai | 100+ |
-| Chunk diekstrak | 1211 (16 MB) |
-| String unik | 69.280+ |
-| Identifier unik | 87.189 |
-| Kategori fitur | 22 |
-| Slash command | 1251 |
-| Flag CLI | 1848 |
-| Variabel environment | 1025 |
-| Feature flag | 5067 |
+| Rounds completed | 100+ |
+| Chunks extracted | 1211 (16 MB) |
+| Unique strings | 69,280+ |
+| Unique identifiers | 87,189 |
+| Feature categories | 22 |
+| Slash commands | 1251 |
+| CLI flags | 1848 |
+| Environment variables | 1025 |
+| Feature flags | 5067 |
 
-## Struktur Repository
+## Repository Structure
 
 ```
 cc-aot/
-├── README.md                  # File ini
+├── README.md                  # This file
 ├── docs/
-│   ├── METODOLOGI.md          # Dokumentasi metodologi
-│   ├── research-plan.md       # Rencana riset
-│   ├── evidence-register.md   # Register bukti
-│   ├── verification-log.md    # Log verifikasi
-│   └── final-report.md        # Laporan akhir
+│   ├── METODOLOGI.md          # Methodology documentation
+│   ├── research-plan.md       # Research plan
+│   ├── evidence-register.md   # Evidence register
+│   ├── verification-log.md    # Verification log
+│   └── final-report.md        # Final report
 └── source-lab/
     └── extracted/
-        ├── README.md          # Indeks file hasil ekstraksi
-        ├── docs/              # Semua dokumentasi
-        │   ├── tasks/         # Dokumentasi Task 1-3
-        │   ├── rounds/        # Dokumentasi ROUND1-10
+        ├── README.md          # Extracted files index
+        ├── docs/              # All documentation
+        │   ├── tasks/         # Task 1-3 docs
+        │   ├── rounds/        # ROUND1-10 docs
         │   ├── ROUNDS-1-100-SUMMARY.md
         │   ├── CLAUDE-CODE-FEATURE-MAP.md
         │   ├── CLAUDE-CODE-COMPLETE-MAPPING.md
@@ -82,61 +82,61 @@ cc-aot/
         │   ├── ROUND-CHECK-PLAN.md
         │   ├── ROUND-CHECK-BATCH5.md
         │   ├── HIDDEN-FEATURES-CHECK.md
-        │   └── ... (semua file .md)
-        ├── source/            # File source TypeScript
-        ├── raw/               # JavaScript hasil ekstraksi mentah
-        └── chunks/            # 1211 chunk hasil ekstraksi (16 MB)
+        │   └── ... (all .md files)
+        ├── source/            # TypeScript source files
+        ├── raw/               # Raw extracted JavaScript
+        └── chunks/            # 1211 extracted chunks (16 MB)
 ```
 
-## Dokumentasi Utama
+## Key Documentation
 
-| File | Deskripsi |
-|------|-----------|
-| `docs/METODOLOGI.md` | Metodologi lengkap dan tools yang digunakan |
-| `source-lab/extracted/docs/ROUNDS-1-100-SUMMARY.md` | Ringkasan 100 round |
-| `source-lab/extracted/docs/CLAUDE-CODE-FEATURE-MAP.md` | Pemetaan fitur (22 kategori) |
-| `source-lab/extracted/docs/CLAUDE-CODE-COMPLETE-MAPPING.md` | Pemetaan lengkap (fitur, perintah, sistem) |
-| `source-lab/extracted/docs/DEEP-RESEARCH-VERIFICATION.md` | Verifikasi vs dokumentasi resmi |
-| `source-lab/extracted/docs/SOURCE-GROUPS.md` | Organisasi source code |
-| `source-lab/extracted/docs/ROUND-CHECK-PLAN.md` | Rencana pengecekan round |
+| File | Description |
+|------|-------------|
+| `docs/METODOLOGI.md` | Complete methodology and tools used |
+| `source-lab/extracted/docs/ROUNDS-1-100-SUMMARY.md` | Summary of 100 rounds |
+| `source-lab/extracted/docs/CLAUDE-CODE-FEATURE-MAP.md` | Feature mapping (22 categories) |
+| `source-lab/extracted/docs/CLAUDE-CODE-COMPLETE-MAPPING.md` | Complete mapping (features, commands, systems) |
+| `source-lab/extracted/docs/DEEP-RESEARCH-VERIFICATION.md` | Verification vs official docs |
+| `source-lab/extracted/docs/SOURCE-GROUPS.md` | Source code organization |
+| `source-lab/extracted/docs/ROUND-CHECK-PLAN.md` | Round check plan |
 
-## Ringkasan Temuan
+## Findings Summary
 
-### Arsitektur Claude Code
+### Claude Code Architecture
 
 - **Runtime**: Bun (JavaScriptCore)
-- **Framework UI**: Ink (React untuk CLI) + Yoga Layout
-- **Kompilasi**: JIT (v2.1.337) atau AOT (v2.1.339+)
+- **UI Framework**: Ink (React for CLI) + Yoga Layout
+- **Compilation**: JIT (v2.1.337) or AOT (v2.1.339+)
 - **Protocol**: MCP (Model Context Protocol)
 
-### Penemuan Kunci
+### Key Discoveries
 
-1. **ultracode = ultraplan**: Terverifikasi, fitur orkestrasi workflow otomatis
-2. **1251 slash command**: Daftar perintah lengkap hasil ekstraksi
-3. **1848 flag CLI**: Inventori flag lengkap
-4. **1025 variabel environment**: Inventori env var lengkap
-5. **5067 feature flag**: Flag tengu_* untuk A/B testing
-6. **AOT lebih aman**: Source code tidak dapat dipulihkan dari binary AOT
+1. **ultracode = ultraplan**: Verified, automatic workflow orchestration feature
+2. **1251 slash commands**: Complete command list extracted
+3. **1848 CLI flags**: Full flag inventory
+4. **1025 environment variables**: Complete env var inventory
+5. **5067 feature flags**: tengu_* flags for A/B testing
+6. **AOT is more secure**: Source code not recoverable from AOT binaries
 
-### Perbandingan AOT vs JIT
+### AOT vs JIT Comparison
 
-| Aspek | JIT (v2.1.337) | AOT (v2.1.339) |
-|-------|----------------|----------------|
-| Ukuran | 428 MB | 294 MB (-31%) |
-| Source code | Plaintext di .bun | Tidak ada |
-| Kompatibel cc2js | Ya | Tidak |
-| Keamanan | Source dapat dipulihkan | Source terlindungi |
+| Aspect | JIT (v2.1.337) | AOT (v2.1.339) |
+|--------|----------------|----------------|
+| Size | 428 MB | 294 MB (-31%) |
+| Source code | Plaintext in .bun | Not present |
+| cc2js compatible | Yes | No |
+| Security | Source recoverable | Source protected |
 
-## Lisensi
+## License
 
-Ini adalah proyek riset untuk tujuan edukasi dan analisis.
-File binary milik pemiliknya masing-masing (Anthropic untuk Claude Code).
+This is a research project for educational and analytical purposes.
+Binary files belong to their respective owners (Anthropic for Claude Code).
 
-## Kontak
+## Contact
 
 **Byva Lab Studio**
 GitHub: https://github.com/val-alpha
 
 ---
 
-*Terakhir diperbarui: 2025*
+*Last updated: 2025*
