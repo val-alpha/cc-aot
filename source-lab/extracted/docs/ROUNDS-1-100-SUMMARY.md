@@ -1,6 +1,6 @@
 # Rounds 1-100: Complete Summary
 
-Dokumentasi komprehensif hasil 100 putaran pencarian di binary Claude Code v2.1.337 JIT.
+Comprehensive documentation of 100 search rounds in the Claude Code v2.1.337 JIT binary.
 
 ## Overview
 
@@ -13,9 +13,9 @@ Dokumentasi komprehensif hasil 100 putaran pencarian di binary Claude Code v2.1.
 
 ## Batch 1: Rounds 1-10 (Surface Scan)
 
-Fokus: Counting string references untuk mengidentifikasi area fitur.
+Focus: Counting string references to identify feature areas.
 
-| Round | Nama | Key Findings |
+| Round | Name | Key Findings |
 |-------|------|--------------|
 | 1 | NETWORK | HTTP/2: 340, HTTP/3: 119, WebRTC: 83, Proxy: 1856 |
 | 2 | FILESYSTEM | Permissions: 5164, Symlink: 308 |
@@ -30,37 +30,37 @@ Fokus: Counting string references untuk mengidentifikasi area fitur.
 
 ## Batch 2: Rounds 11-20 (Deep Analysis)
 
-Fokus: Actual function body extraction dan content distribution.
+Focus: Actual function body extraction and content distribution.
 
-| Round | Nama | Key Findings |
+| Round | Name | Key Findings |
 |-------|------|--------------|
-| 11 | FUNCTIONS | Transport layer functions dari chunk-0e0855hr.js |
-| 12 | UI | 50 chunks dengan UI components |
-| 13 | SCHEMAS | 38 chunks dengan config schemas |
-| 14 | ERRORS | 203 error messages dengan context |
-| 15 | PROMPTS | 55 chunks dengan prompt templates |
-| 16 | TOOLS | 83 chunks dengan tool definitions |
-| 17 | MODELS | 63 chunks dengan model configs |
-| 18 | SESSIONS | 112 chunks dengan session management |
-| 19 | PLUGINS | 84 chunks dengan plugin system |
+| 11 | FUNCTIONS | Transport layer functions from chunk-0e0855hr.js |
+| 12 | UI | 50 chunks with UI components |
+| 13 | SCHEMAS | 38 chunks with config schemas |
+| 14 | ERRORS | 203 error messages with context |
+| 15 | PROMPTS | 55 chunks with prompt templates |
+| 16 | TOOLS | 83 chunks with tool definitions |
+| 17 | MODELS | 63 chunks with model configs |
+| 18 | SESSIONS | 112 chunks with session management |
+| 19 | PLUGINS | 84 chunks with plugin system |
 | 20 | UNEXPLORED | ultraplan, coordinator, side_question discovered |
 
 ## Batch 3: Rounds 21-40 (Deep Research)
 
-Fokus: Deep dive pada fitur baru dan content distribution.
+Focus: Deep dive into new features and content distribution.
 
-| Round | Nama | Key Findings |
+| Round | Name | Key Findings |
 |-------|------|--------------|
 | 21 | ULTRAPLAN | 10 chunks, browser-based planning |
 | 22 | COORDINATOR | 35 chunks, sub-agent coordination |
 | 23 | SIDE_QUESTION | 15 chunks, side question mechanism |
-| 24 | TOOLS | 41 chunks dengan tool definitions |
+| 24 | TOOLS | 41 chunks with tool definitions |
 | 25 | PROMPTS | 20 chunks, up to 21 prompts per chunk |
-| 26 | MODELS | 0 (pattern tidak match) |
+| 26 | MODELS | 0 (pattern did not match) |
 | 27 | SESSIONS | 54 chunks |
 | 28 | PLUGINS | 27 chunks |
 | 29 | WORKFLOWS | 11 chunks |
-| 30 | ERRORS | 0 (pattern tidak match) |
+| 30 | ERRORS | 0 (pattern did not match) |
 | 31 | PHASES | 0 phases found |
 | 32 | CACHE | set: 1695, get: 2822, TTL: 1128 |
 | 33 | AUTH | token: 5519, OAuth: 856 |
@@ -74,7 +74,7 @@ Fokus: Deep dive pada fitur baru dan content distribution.
 
 ## Batch 4: Rounds 41-100 (Deep Content Extraction)
 
-Fokus: Extract code structure, language features, dan unique identifiers.
+Focus: Extract code structure, language features, and unique identifiers.
 
 ### Rounds 41-50: Code Structure
 

@@ -1,106 +1,118 @@
 # Claude Code Source Groups
 
-Pengelompokan source code dan artefak yang didapat dari binary Claude Code v2.1.337, berdasarkan hasil riset 100 putaran + deep research verifikasi.
+Grouping of source code and artifacts obtained from the Claude Code v2.1.337 binary, based on 100 rounds of research + deep research verification.
 
 ## Group 1: Core Application Code
 
-Source code aplikasi utama Claude Code.
+Main Claude Code application source code.
 
-| File/Folder | Deskripsi | Ukuran |
-|-------------|-----------|--------|
-| `chunks/` (1211 files) | Extracted chunk files dari .bun section | 16 MB |
-| `raw/functions.js` | 300 functions diekstrak | 963 KB |
-| `raw/classes.js` | 300 classes diekstrak | 855 KB |
-| `raw/extracted-constructs.json` | Metadata constructs | 1.8 MB |
+| File/Folder | Description | Size |
+|-------------|-------------|------|
+| `chunks/` (1211 files) | Extracted chunk files from .bun section | 16 MB |
+| `raw/functions.js` | 300 extracted functions | 963 KB |
+| `raw/classes.js` | 300 extracted classes | 855 KB |
+| `raw/extracted-constructs.json` | Construct metadata | 1.8 MB |
 
-**Isi**: Minified JavaScript code - UI components, tool system, session management, workflow loader.
+**Contents**: Minified JavaScript code - UI components, tool system, session management, workflow loader.
 
 ## Group 2: Workflow System
 
-Source code untuk workflow system.
+Source code for the workflow system.
 
-| File | Deskripsi |
-|------|-----------|
-| `source/deep-research-workflow.ts` | Deep research workflow dengan TypeScript types |
+| File | Description |
+|------|-------------|
+| `source/deep-research-workflow.ts` | Deep research workflow with TypeScript types |
+| `source/workflows.ts` | All built-in workflows + types |
 | `raw/deep-research-workflow.js` | Deep research workflow (raw minified) |
 | `docs/deep-researcher-agent.md` | Deep researcher agent definition |
 | `chunks/chunk-apz0aezr.js` | Workflow loading system |
 | `chunks/chunk-7pqk0a5f.js` | Version/config constants |
 
-**Isi**: Workflow registry, loader, deep research pipeline (Scope → Search → Fetch → Verify → Synthesize).
+**Contents**: Workflow registry, loader, deep research pipeline (Scope → Search → Fetch → Verify → Synthesize).
 
 ## Group 3: Terminal UI (Ink Framework)
 
-Source code untuk UI terminal.
+Source code for terminal UI.
 
-| File | Deskripsi |
-|------|-----------|
+| File | Description |
+|------|-------------|
 | `source/ui-components.ts` | UI components (Button, Input, Select, etc.) + types |
 | `source/ui-helpers.ts` | UI helper functions + types |
+| `source/ink-renderer.ts` | Yoga layout engine + types |
 | `raw/ink-renderer.js` | Yoga layout engine style setters |
 | `raw/ink-nodes.js` | Ink node types & input handling |
 | `docs/TERMINAL-UI.md` | Terminal UI architecture documentation |
 
-**Isi**: Ink framework internals - Yoga layout, custom nodes, input handling, terminal detection.
+**Contents**: Ink framework internals - Yoga layout, custom nodes, input handling, terminal detection.
 
 ## Group 4: Polyfills & Utilities
 
-Source code untuk polyfills dan utility functions.
+Source code for polyfills and utility functions.
 
-| File | Deskripsi |
-|------|-----------|
+| File | Description |
+|------|-------------|
 | `source/polyfills.ts` | Error handling & Proxy polyfills + types |
 | `source/url-polyfill.ts` | URL, atob/btoa, structuredClone polyfills + types |
 
-**Isi**: Polyfill implementations untuk environment compatibility.
+**Contents**: Polyfill implementations for environment compatibility.
 
 ## Group 5: Documentation
 
-Semua dokumentasi hasil riset.
+All research documentation.
 
-| File/Folder | Deskripsi |
-|-------------|-----------|
-| `docs/ROUNDS-1-100-SUMMARY.md` | Summary komprehensif rounds 1-100 |
-| `docs/CLAUDE-CODE-FEATURE-MAP.md` | Feature mapping (22 kategori) |
-| `docs/DEEP-RESEARCH-VERIFICATION.md` | Verifikasi fitur vs dokumentasi resmi |
-| `docs/ROUND-INDEX.md` | Index tracking rounds |
+| File/Folder | Description |
+|-------------|-------------|
+| `docs/ROUNDS-1-100-SUMMARY.md` | Comprehensive summary of rounds 1-100 |
+| `docs/CLAUDE-CODE-FEATURE-MAP.md` | Feature mapping (22 categories) |
+| `docs/DEEP-RESEARCH-VERIFICATION.md` | Feature verification vs official docs |
+| `docs/ROUND-INDEX.md` | Round tracking index |
 | `docs/TEN-ROUND-SCAN.md` | Batch 1 summary |
 | `docs/ROUNDS-11-20.md` | Batch 2 summary |
 | `docs/ROUNDS-21-40.md` | Batch 3 summary |
 | `docs/ROUNDS-41-100.md` | Batch 4 summary |
 | `docs/tasks/` | Task 1-3 documentation |
 | `docs/rounds/` | ROUND1-10 individual docs |
-| `docs/FEATURES.md` | Ringkasan fitur utama |
-| `docs/FEATURES-v2.md` | Inventory fitur v2 |
+| `docs/FEATURES.md` | Main features summary |
+| `docs/FEATURES-v2.md` | Feature inventory v2 |
 | `docs/DEEP-INVENTORY.md` | Env vars, API, internal systems |
 | `docs/DEEP-RESEARCH.md` | Deep research workflow docs |
 | `docs/SUMMARY.md` | Extraction summary |
 
 ## Group 6: Binary Artifacts (External)
 
-Binary files yang di-download untuk analisis (tidak di-commit ke repo).
+Binary files downloaded for analysis (not committed to repo).
 
-| File | Deskripsi | Lokasi |
-|------|-----------|--------|
+| File | Description | Location |
+|------|-------------|----------|
 | `cc-337/claude` | Claude Code v2.1.337 (JIT) | /tmp/cc-337/ |
 | `cc-339/claude` | Claude Code v2.1.339 (AOT) | /tmp/cc-339/ |
 | `claude-337-bun.bin` | Extracted .bun section | /tmp/ |
 
 ## Group 7: TypeScript Source (Curated)
 
-TypeScript files dengan type annotations yang direkonstruksi.
+TypeScript files with reconstructed type annotations.
 
-| File | Deskripsi |
-|------|-----------|
+| File | Description |
+|------|-------------|
 | `source/deep-research-workflow.ts` | Deep research workflow + types |
+| `source/workflows.ts` | All workflows + types |
+| `source/models.ts` | Model catalog + types |
+| `source/tools.ts` | Tool system + types |
+| `source/sessions.ts` | Session management + types |
+| `source/ink-renderer.ts` | Ink renderer + types |
+| `source/errors.ts` | Error handling + types |
+| `source/auth.ts` | Authentication + types |
+| `source/cache.ts` | Caching + types |
+| `source/plugins.ts` | Plugin system + types |
+| `source/network.ts` | Network layer + types |
 | `source/ui-components.ts` | UI components + types |
 | `source/ui-helpers.ts` | UI helpers + types |
 | `source/polyfills.ts` | Polyfills + types |
 | `source/url-polyfill.ts` | URL polyfills + types |
 
-**Catatan**: Type annotations adalah inferensi, bukan original types.
+**Note**: Type annotations are inference, not original types.
 
-## Ringkasan Struktur
+## Structure Summary
 
 ```
 source-lab/
@@ -113,9 +125,19 @@ source-lab/
     │   ├── ROUNDS-1-100-SUMMARY.md
     │   ├── CLAUDE-CODE-FEATURE-MAP.md
     │   ├── DEEP-RESEARCH-VERIFICATION.md
-    │   └── ... (semua .md files)
-    ├── source/                  # Group 7: TypeScript Source
+    │   └── ... (all .md files)
+    ├── source/                  # Group 7: TypeScript Source (15 files)
     │   ├── deep-research-workflow.ts
+    │   ├── workflows.ts
+    │   ├── models.ts
+    │   ├── tools.ts
+    │   ├── sessions.ts
+    │   ├── ink-renderer.ts
+    │   ├── errors.ts
+    │   ├── auth.ts
+    │   ├── cache.ts
+    │   ├── plugins.ts
+    │   ├── network.ts
     │   ├── ui-components.ts
     │   ├── ui-helpers.ts
     │   ├── polyfills.ts
@@ -131,14 +153,14 @@ source-lab/
         └── (1211 .js files)
 ```
 
-## Statistik per Group
+## Statistics per Group
 
-| Group | Jumlah File | Total Size |
-|-------|-------------|------------|
+| Group | File Count | Total Size |
+|-------|-----------|------------|
 | 1. Core Application | 1211+ | 16 MB |
-| 2. Workflow System | 5 | ~100 KB |
-| 3. Terminal UI | 5 | ~50 KB |
+| 2. Workflow System | 6 | ~100 KB |
+| 3. Terminal UI | 6 | ~50 KB |
 | 4. Polyfills | 2 | ~10 KB |
 | 5. Documentation | 25+ | ~100 KB |
 | 6. Binary Artifacts | 3 | ~700 MB (external) |
-| 7. TypeScript Source | 5 | ~30 KB |
+| 7. TypeScript Source | 15 | ~80 KB |

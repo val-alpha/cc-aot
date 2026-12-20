@@ -1,19 +1,19 @@
-# Terminal UI Engine -- Ink Framework
+# Terminal UI Engine: Ink Framework
 
-Arsitektur UI terminal Claude Code v2.1.337 yang diekstrak dari binary JIT.
+Terminal UI architecture of Claude Code v2.1.337 extracted from JIT binary.
 
 ## Framework: Ink + Yoga Layout
 
-Claude Code menggunakan **Ink** (React for CLI) dengan **Yoga Layout** engine
-(Facebook's layout engine untuk React Native).
+Claude Code uses **Ink** (React for CLI) with **Yoga Layout** engine
+(Facebook's layout engine for React Native).
 
-## Komponen yang Ditemukan
+## Components Found
 
 ### 1. Layout Engine (Yoga)
 
 File: `ink-renderer.js`
 
-Style setters yang diekstrak:
+Extracted style setters:
 - `setMargin`, `setMarginPercent`, `setMarginAuto`
 - `setPadding`, `setPaddingPercent`
 - `setBorder`
@@ -27,19 +27,19 @@ Style setters yang diekstrak:
 
 File: `ink-nodes.js`
 
-Node types Ink:
-- `ink-text` -- Text node dengan styling
+Ink node types:
+- `ink-text` -- Text node with styling
 - `ink-raw-ansi` -- Raw ANSI escape sequences
 - `ink-virtual-text` -- Virtual/invisible text
 - `ink-link` -- Clickable links (terminal hyperlink)
 
 ### 3. Input Handling
 
-- `handleSetRawMode` -- Raw mode untuk keypress
+- `handleSetRawMode` -- Raw mode for keypress
 - `processInput` -- Input processing
 - `handleReadable` -- Stream readable handler
 - `handleSuspend` / `handleSuspend` -- Suspend/resume
-- `writeBeforeExit` -- Cleanup sebelum exit
+- `writeBeforeExit` -- Cleanup before exit
 
 ### 4. Terminal Detection
 
@@ -93,20 +93,20 @@ alacritty | cursor | foot | ghostty | iterm | kitty | vscode | wezterm
 - `changedSinceLastFrame` -- Frame diff detection
 - `paintsPastRect`, `childrenOverlap` -- Overflow detection
 
-## UI Components (dari extraction sebelumnya)
+## UI Components (from previous extraction)
 
-File: `ui-components.ts`, `ui-helpers.ts`
+Files: `ui-components.ts`, `ui-helpers.ts`
 
 React/Ink components:
 - `Fragment` -- Column flex container
-- `Button` -- Clickable button dengan hotkey
-- `Input` -- Text input dengan key addressing
+- `Button` -- Clickable button with hotkey
+- `Input` -- Text input with key addressing
 - `Select` -- Dropdown/choice selection
 - `Progress` -- Progress bar (leaf component)
 - `Svg` -- SVG image rendering
 - `hoverOf`, `autoFocusOf` -- Prop validators
 
-## Arsitektur Rendering
+## Rendering Architecture
 
 ```
 React Components (Button, Input, etc.)
@@ -120,11 +120,12 @@ Ink renderer → ANSI escape sequences
 Terminal stdout
 ```
 
-## Referensi File
+## File References
 
-| File | Deskripsi |
-|------|-----------|
+| File | Description |
+|------|-------------|
 | `ink-renderer.js` | Yoga layout style setters (minified) |
-| `ink-nodes.js` | Ink node types dan input handling |
-| `ui-components.ts` | UI components dengan TypeScript types |
+| `ink-nodes.js` | Ink node types and input handling |
+| `source/ink-renderer.ts` | Yoga layout engine with TypeScript types |
+| `ui-components.ts` | UI components with TypeScript types |
 | `ui-helpers.ts` | UI helper functions |
