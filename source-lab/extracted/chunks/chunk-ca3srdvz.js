@@ -1,0 +1,12 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-ca3srdvz.js
+// Offset: 176143195
+// Region: 176143225 to 176145010
+
+";import{readdirSync as p,statSync as f}from"fs";import{basename as d,dirname as u,join as m,resolve as y,sep as b}from"path";var l=400,c=8,h=/^skill\.md$/i;function TOe(){return K()||HD()}function FCs(e){let o=e.filter((n)=>$ml(n.filePath)),r=o.filter((n)=>h.test(d(n.filePath))).map((n)=>u(n.filePath)+b);return e.filter((n)=>!o.includes(n)&&!r.some((i)=>n.filePath.startsWith(i)))}function $ml(e){if(!h.test(d(e))||qX()!=="asks:")return z_e(e);let o=u(e),r=z_e(e)?"its SKILL.md is gone or could have been changed by this session's account":F(o);if(r!=="")t(`skill ${d(o)} not loaded (${o}): ${r}`);return r!==""}function F(e){let o=[[e,0]],r=0;try{for(let[n,i]of o)for(let s of p(n,{withFileTypes:!0})){let a=m(n,s.name);if(++r>l)return`its folder has more than ${l} entries`;if(s.isDirectory()&&i===c)return`its folder is more than ${c} folders deep`;if(s.isSymbolicLink()&&f(a).isDirectory())return"its folder holds a link to another folder";if(z_e(a))return"a file in its folder could have been changed by this session's account";if(s.isDirectory())o.push([a,i+1])}return""}catch{return"its folder could not be read whole"}}function qX(){if(!E7e())return"";return z_e()?"held:":"asks:"}function z_e(e=m($S(),".claude")){if(!E7e())return!1;if(K())return!0;return g(e)}function _ac(e){return g(e)}function g(e){let o=Wo(),r=y(e),n=o.managedFileProtections.siblingRecords,i=n.get(r);if(i===void 0){try{let a=f(r);i={uid:a.uid,gid:a.gid,mode:a.mode}}catch{i="none"}n.set(r,i)}let s=i==="none"?void 0:i;return x5n(o,r,s,s)}
+export{TOe,FCs,$ml,qX,z_e,_ac};
+ // @bun @bytecode
+// (c) Anthropic PBC. All rights reserved. Use is subject to the Legal Agreements outlined here: https://code.claude.com/docs/en/legal-and-compliance.
+
+// Version: 2.1.337
+import{TTe,xee,xc,Fq,$kn,Wat,Ka}from"

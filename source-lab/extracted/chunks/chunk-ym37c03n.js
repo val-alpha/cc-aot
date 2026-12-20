@@ -1,0 +1,6 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-ym37c03n.js
+// Offset: 246393072
+// Region: 246393102 to 246394147
+
+";function JMo(i){return i.flatMap((l)=>$Re(hne([{type:"addRules",destination:"session",behavior:"allow",rules:[Df(l,"allow")]}])).map(xn))}function YDs(i,l){let u=JMo(l);if(u.length===0)return i;return t(`Applying permission update: Adding ${u.length} allow rule(s) to source 'mcpMount': ${_(u)}`),{...i,alwaysAllowRules:{...i.alwaysAllowRules,mcpMount:[...i.alwaysAllowRules.mcpMount??[],...u]}}}function XDs(i,l,u){let A=i.alwaysAllowRules.mcpMount??[],S=i.strippedDangerousRules?.mcpMount??[],o=JMo(l),[p,f]=[A.filter((h)=>u==="one"||!o.includes(h)),S.filter((h)=>u==="one"||!o.includes(h))];if(u==="one")for(let h of o){let j=p.includes(h)?p:f,b=j.lastIndexOf(h);if(b!==-1)j.splice(b,1)}let g=A.length-p.length+S.length-f.length;if(g===0)return i;return t(`Applying permission update: Removing ${g} allow rule(s) from source 'mcpMount', of ${_(o)}`),{...i,alwaysAllowRules:{...i.alwaysAllowRules,mcpMount:p},...f.length!==S.length&&{strippedDangerousRules:{...i.strippedDangerousRules,mcpMount:f}}}}function D(){return import.meta.require("

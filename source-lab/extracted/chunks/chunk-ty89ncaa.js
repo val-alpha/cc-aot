@@ -1,0 +1,6 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-ty89ncaa.js
+// Offset: 196326202
+// Region: 196326232 to 196327444
+
+");return e()!==null&&!qd()}async function Qo(e,t){let o=Lt(),d=Ut(e,t);if(o.spawning.has(d)||Wt(o,d)!==void 0)return!0;return Jo(o)<Yo&&await za()}async function fBr(e){let t=Lt(),o=Ut(e.slug,e.threadId);for(let l=t.spawning.get(o);l!==void 0;l=t.spawning.get(o)){let h=await l;if(h.outcome==="fallback")return h}Dq("remote");let d=Wt(t,o);if(d!==void 0)return Xa(t,d,e);if(Jo(t)>=Yo)return $t(e,"cap");let s=Ja(t,o,e);t.spawning.set(o,s);try{return await s}finally{Dq("remote"),t.spawning.delete(o)}}function Xa(e,t,o){let d=o.summon?.gestureAt;if(!(d!==void 0&&t.comments.some((l)=>l.summon?.gestureAt===d)))GDe(t.agentId,o.followUp,t.taskRegistry,{rowSource:"harness"}),t.followUps.add(o.followUp),Zo(e,t,o);return t.comments.push({summon:o.summon,onSettled:o.onSettled}),c("artifact_comments_autoreact",{handed_to_fork:!0,joined:!0,seeded:o.route==="seeded"}),{outcome:"joined",agentId:t.agentId}}function Zo(e,t,o){if(!pe()||!Ko(t))return;(async()=>{let d;try{let[{getLastCacheSafeParams:s},{resumeAgentBackground:l,isResumeDenied:h,ResumeAgentStateError:g,AgentResumeInProgressError:A,AgentResumeTransientError:R},{isShuttingDown:w},{isTerminalShutdown:b},{contextAfterTurn:U}]=await Promise.all([import("

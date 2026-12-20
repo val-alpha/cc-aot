@@ -1,0 +1,11 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-j2s1nxss.js
+// Offset: 221368676
+// Region: 221368706 to 221370747
+
+"),Gt={sessionId:Rt??"",environmentId:ut,source:"standalone",pid:process.pid,procStart:await Tt(),...us(Le),...yt.length>0&&{activeSessionIds:yt,activeSessionIdsPersistedAt:Je},...Dt.length>0&&{projectThreadSessionIds:Dt,projectThreadSessionIdsPersistedAt:De},...Le.parkedProjectThreadSessionIds&&{parkedProjectThreadSessionIds:Le.parkedProjectThreadSessionIds,parkedProjectThreadSessionIdsPersistedAt:Le.parkedProjectThreadSessionIdsPersistedAt}};if(Le.preserveOnShutdown=await Re(u,Gt,e.storageV5),Le.ownsPointer=Le.preserveOnShutdown,Le.preserveOnShutdown)Le.enqueuePointerWrite=xe(),an=ho(Re,Tt,u,Gt,e.storageV5,n,Le.enqueuePointerWrite,Ee,de,()=>Le.pointerCleared===!0)}let Jt;try{Jt=await po(Le,ut,st,ze,gn,vt,n,void 0,Rt,async()=>e.getAccessToken(),void 0,pn)}finally{if(an)clearInterval(an)}let Ht=Jt&&fo(Jt.kind==="hybrid_organization"?"org_denied":Jt.kind,Jt.detail);if(Ht)throw Ht}function qi(e){let n=()=>{};return{printBanner:(u,o)=>e(`registered environmentId=${o} dir=${u.dir} spawnMode=${u.spawnMode} capacity=${u.maxSessions}`),logSessionStart:(u,o)=>e(`session start ${u}`),logSessionComplete:(u,o)=>e(`session complete ${u} (${o}ms)`),logSessionFailed:(u,o)=>e(`session failed ${u}: ${o}`),logStatus:e,logVerbose:e,logError:(u)=>e(`error: ${u}`),logWarning:(u)=>e(`warning: ${u}`),logReconnected:(u)=>e(`reconnected after ${u}ms`),addSession:(u,o)=>e(`session attached ${u}`),removeSession:(u)=>e(`session detached ${u}`),updateIdleStatus:n,updateReconnectingStatus:n,updateSessionStatus:n,updateSessionActivity:n,updateSessionCount:n,setSpawnModeDisplay:n,setRepoInfo:n,setDebugLogPath:n,setAttached:n,setSessionTitle:n,clearStatus:n,toggleQr:n,refreshDisplay:n,setCloudSessionsStatus:n,detachTerminal:n}}export{Dn as BridgeHeadlessPermanentError,Tu as bridgeMain,Iu as runBridgeHeadless};
+ // @bun @bytecode
+// (c) Anthropic PBC. All rights reserved. Use is subject to the Legal Agreements outlined here: https://code.claude.com/docs/en/legal-and-compliance.
+
+// Version: 2.1.337
+import{d5i,c5i,fIr,u5i,Q$s,f5i,p5i}from"

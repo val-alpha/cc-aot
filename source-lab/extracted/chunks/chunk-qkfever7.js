@@ -1,0 +1,12 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-qkfever7.js
+// Offset: 193849626
+// Region: 193849656 to 193850969
+
+";var d=4096;function u(o){let{toolName:r,ruleContent:e}=Df(o,"allow");return r===nt&&Ppn(e)&&!e?.startsWith("~")}function PBs(o){return(o.alwaysAllowRules.session??[]).filter(u)}function wQt(o){let r=go();return Ikr((e)=>{if(e===r)return;r=e;try{o((n)=>{let s=n.toolPermissionContext,l=PBs(s);if(l.length===0)return n;return t(`Folder move: dropped ${l.length} session grant(s) for the previous folder's .claude`),wms([{type:"addRules",rules:l.map((a)=>Df(a,"allow")),behavior:"allow",destination:"session"}]),{...n,toolPermissionContext:O4t(s,{...s,alwaysAllowRules:{...s.alwaysAllowRules,session:s.alwaysAllowRules.session?.filter((a)=>!l.includes(a))}})}})}catch(n){i(Error("Dropping the .claude grants on a folder move threw",{cause:n}))}})}function m(){let o=we();return y_(o)??o}function oDr(o){if(!o?.allow.some(u))return o;let r={...o,claudeGrantFolder:m()};return _(r).length>d&&_(o).length<=d?o:r}function U$l(o,r){try{return r===void 0||r===m()?o:o.filter((e)=>!u(e))}catch(e){return i(Error("Checking the folder of the carried .claude grants threw",{cause:e})),[]}}
+export{PBs,wQt,oDr,U$l};
+ // @bun @bytecode
+// (c) Anthropic PBC. All rights reserved. Use is subject to the Legal Agreements outlined here: https://code.claude.com/docs/en/legal-and-compliance.
+
+// Version: 2.1.337
+import{to,Ds}from"

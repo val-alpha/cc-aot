@@ -1,0 +1,6 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-71me5x0v.js
+// Offset: 221332680
+// Region: 221332710 to 221333583
+
+"),D=await B(n,f,e,1e4,{useV2:P,orgUUID:T,trustedDeviceToken:N});if(D==="untrusted_device"){let X=await REo(N,(Z)=>B(n,f,e,1e4,{useV2:P,orgUUID:T,trustedDeviceToken:Z}),u);if(X!==void 0)D=X}if(typeof D==="number"&&D<300)return c("bridge_session_unarchive"),t(`[bridge:init] Unarchived reaped session ${e} before reattach (status=${String(D)})`),!0;if(D===409)return t(`[bridge:init] Session ${e} already active (unarchived by another client) \u2014 resuming without a mutation to compensate`),!1;return m("bridge_session_unarchive",typeof D==="number"?`http_${D}`:D),t(`[bridge:init] Unarchive of reaped session ${e} failed (status=${String(D)}) \u2014 keeping prior reattach behavior`,{level:"warn"}),!1}catch(o){return t(`[bridge:init] unarchiveBridgeSessionIfNeeded(${e}) failed: ${d(o)}`,{level:"warn"}),!1}}async function Vi(e,n){let{getBridgeSession:u}=await import("

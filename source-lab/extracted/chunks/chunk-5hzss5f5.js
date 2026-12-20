@@ -1,0 +1,6 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-5hzss5f5.js
+// Offset: 189827710
+// Region: 189827740 to 189828636
+
+");return` \xB7 it did not accept your sign-in through your organization's identity provider${g.organizationGatewayIdpSignIn()===void 0?": Claude Code can't offer that sign-in here, so ask your administrator":fr()?` \xB7 ${h.howToSignInToOrganizationsGateway(s.provider==="bedrock").slice(0,-1)}`:s.provider==="bedrock"?" \xB7 Run /login in Claude Code. Or run claude auth login --organization-gateway in a terminal, then start Claude Code again":" \xB7 Run /login in Claude Code, or claude auth login --organization-gateway in a terminal, to sign in again"}`}return s.silentRefresh?" \xB7 your organization's credential helper gave the credential that was refused: ask your administrator":" \xB7 your organization's credential helper gave the credential that was refused: send your message again to run it once more, or ask your administrator"}return}function ijs(e){{let o=import.meta.require("

@@ -1,0 +1,6 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-vk6pyd4x.js
+// Offset: 197464361
+// Region: 197464391 to 197465358
+
+");Ko(R,E,{messages:Se.messages,agentId:Se.toolUseContext.agentId,engineState:()=>Se.toolUseContext.getAppState()})}return R}while(!0){let R=yield*Kk();if(R!==Wo)return R}}function Av(e,o,s,g){switch(e){case"overloaded":case"server_error":return`Switched to ${s} due to high demand for ${o}`;case"model_not_found":case"permission_denied":case"model_blocked":{let y=e==="model_not_found"&&!ZEe(g)?Gk(g):"";return`Switched to ${s} because ${o} is not available${y}`}case"last_resort":return`Switched to ${s} because ${o} returned an error that could not be retried${Gk(g)}`}}function Gk(e){let o=e===void 0?"":d(e),s=oe(o,300),g=s.length<o.length?`${s}\u2026`:o;return g?` (${g})`:""}function sl(e){for(let o=e.length-1;o>=0;o--){let s=e[o];if(s.type==="user"&&!s.isMeta&&!s.toolUseResult&&!s.isCompactSummary)return o}return 0}function gm(e,o){try{if(!o)return;e.activeMcpServer=void 0,e.activeMcpTool=void 0}catch(s){i(s)}}function rl(e){if(he())import.meta.require("

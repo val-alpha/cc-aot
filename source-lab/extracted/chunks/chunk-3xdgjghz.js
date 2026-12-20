@@ -1,0 +1,6 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-3xdgjghz.js
+// Offset: 193644748
+// Region: 193644778 to 193645935
+
+");return s.CLAUDE_CODE_CHILD_SESSION?w:void 0}var w="This setting cannot be changed from an editor started inside a Claude Code session. Start the editor outside the session and try again.",h="Claude Design cannot be signed in from inside a Claude Code session. Start the editor outside the session and try again.";async function ikt(s){let u=[],r=0,e=Bun.stdin.stream().getReader();for(;;){let{done:o,value:t}=await e.read();if(o)break;if(r+=t.byteLength,r>s)return await e.cancel(),null;u.push(t)}return new TextDecoder().decode(Buffer.concat(u))}function gGi(s,u){s.command("edit-permission-rules",{hidden:!0}).allowExcessArguments(!1).description("Apply one permission-rule edit read as JSON from stdin (used by the VS Code extension)").requiredOption("--json","Read the edit as JSON from stdin").action(u(async(r)=>{if(process.stdin.isTTY)return Zn("claude edit-permission-rules reads one JSON edit from stdin; it is run by the VS Code extension, not by hand");let e=await DTe();if(e!==void 0)return Zn(e);let{isPermissionRuleCheck:o,isPermissionRuleCompose:t,runPermissionRuleCheck:i,runPermissionRuleCompose:n,runPermissionRuleEdit:p}=await import("

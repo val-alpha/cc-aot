@@ -1,0 +1,6 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-tj4z0rx5.js
+// Offset: 231222107
+// Region: 231222137 to 231223126
+
+").then(({commitTheme:n})=>n(t,{themeSetting:ae,setTheme:A})).then((n)=>{if(n?.error!==void 0)se(n.error.message)})}let v=_h(),ue=e(g,{marginX:1,children:e(y$t,{onThemeSelect:ce,showIntroText:!0,helpText:"To change this later, run /theme"})}),fe=s(g,{flexDirection:"column",gap:1,paddingLeft:1,children:[e(_a,{children:"Security notes:"}),e(g,{flexDirection:"column",maxWidth:70,children:s(B,{children:[s(B.Item,{children:[e(o,{children:"Claude can make mistakes."}),s(o,{dimColor:!0,wrap:"wrap",children:["You're responsible for Claude's actions and should always",e(pre,{}),"review them, especially when running code.",e(pre,{})]})]}),s(B.Item,{children:[e(o,{children:"Due to prompt injection risks, only use it with code you trust"}),e(sy,{url:"https://code.claude.com/docs/en/security"})]})]})}),e(u0,{})]}),ge=e(dKi,{onSuccess:S}),X=re(vfr,[]);function he(){{let t=z.current;if(t!==null){if(!t.finishing)t.finishing=!0,V("Loading your organization's managed settings\u2026"),import("

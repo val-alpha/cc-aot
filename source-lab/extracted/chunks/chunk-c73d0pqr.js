@@ -1,0 +1,12 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-c73d0pqr.js
+// Offset: 207077270
+// Region: 207077300 to 207079510
+
+";var UHl=30000,ede="bridge-failed",YTn="disabled after repeated failures \xB7 restart to retry",s5i="Remote Control not started here";function BHl(e,{crossSessionMessaging:t},r=new Date){let n=e.startedAt>0&&e.startedAt<=r.getTime()?` (started ${Mk(new Date(e.startedAt),{now:r})})`:"";return`${s5i} \xB7 another Claude Code on this machine${n} already has Remote Control for this conversation${t?", so this terminal can't see your sessions on other machines and they can't reach it":""} \xB7 run /remote-control to move it to this terminal`}var i5i=150;function tQt(){let e=new Date,t=String(e.getHours()).padStart(2,"0"),r=String(e.getMinutes()).padStart(2,"0"),n=String(e.getSeconds()).padStart(2,"0");return`${t}:${r}:${n}`}function dIr(e,t){return`${vQ(void 0,t)}/code?environment=${e}`}function a5i(e,t){let r=t+20;return t+10-e%r}function MJn(e,t){let r=se(e),n=t-1,s=t+1;if(n>=r||s<0)return{before:e,shimmer:"",after:""};let g=Math.max(0,n),i=0,c="",a="",u="";for(let{segment:o}of Ud().segment(e)){let l=se(o);if(i+l<=g)c+=o;else if(i>s)u+=o;else a+=o;i+=l}return{before:c,shimmer:a,after:u}}var m={label:"/rc failed",color:"error"},d={label:"/rc reconnecting",color:"warning"},f={label:"/rc active",color:"success"},p={label:"/rc connecting\u2026",color:"warning"};function nJe({error:e,connected:t,sessionActive:r,reconnecting:n}){if(e)return m;if(n)return d;if(r||t)return f;return p}function FNo(e){return`Code anywhere with the Claude mobile app or ${e}`}var jHl="Or ask Claude to work in this folder from your projects on claude.ai";function $No(e){return`Continue coding in the Claude mobile app or ${e}`}var l5i="Run /remote-control to retry";function UNo(e){return e===k6t||e===ihn||e===E6t||e===g8e||e?.includes("/login")===!0||e?.includes("/remote-control")===!0||e?.includes("restart")===!0||e?.includes("policy")===!0||e?.includes("update")===!0}function WHl(e,t){return`\x1B]8;;${t}\x07${e}\x1B]8;;\x07`}
+export{UHl,ede,YTn,s5i,BHl,i5i,tQt,dIr,a5i,MJn,nJe,FNo,jHl,$No,l5i,UNo,WHl};
+ // @bun @bytecode
+// (c) Anthropic PBC. All rights reserved. Use is subject to the Legal Agreements outlined here: https://code.claude.com/docs/en/legal-and-compliance.
+
+// Version: 2.1.337
+import{N}from"

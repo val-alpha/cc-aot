@@ -1,0 +1,6 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-d0dqnq63.js
+// Offset: 225017043
+// Region: 225017073 to 225018171
+
+").clientsDrawScriptCalls()&&a.every((Q)=>(Q.pollEvent?.kind===qb||Q.pollEvent?.kind===kV)&&Q.pollEvent?.keepsRow!==!0)&&{hideRow:!0}}}return{data:I,endReason:"delivered"}}if(U()){if(q(e,!0,b))return k("queued_input",y?.whatArrived());for(let m of e.getCommandQueue())if(id(m)&&NJi(m))m.endedAWait=!0;return k("queued_input_for_turn_end",y?.whatArrived())}if(y?.scheduledFireDue())return k("scheduled_fire_due",Bts);if(y?.ownMessageArrived())return k("own_message",Uts);if(y?.messageForTurnEnd!==void 0&&await y.messageForTurnEnd())return k("teammate_message",sxd);if(z())return M&&!_?{data:{content:Jil(),eventCount:0,remainingWakeCount:0},endReason:"nothing_to_wait_for_input_closed"}:k("nothing_to_wait_for",y&&exd);let K=Date.now()-C,j=he()&&i!==void 0?i.ledger(E):[],h=j.length>0?[]:L(),S=y?.limitMs()??D;if(K>=S){if(y!==void 0&&h.length>0)return{data:{content:`nothing has reported yet; ${h.length} background ${O(h.length,"task")} still running. Call ${Ux} again to keep waiting.`,eventCount:0,remainingWakeCount:0},endReason:"status_work_running"};if(he()&&j.length>0){import.meta.require("

@@ -1,0 +1,12 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-48rth8fd.js
+// Offset: 240960387
+// Region: 240960417 to 240962644
+
+";var O={baseMs:1e4,floorMs:5000,capMs:600000},D=60000,x=3;function _2i({session:_,store:w,scope:r,alsoLookOn:M,storageV5:k,credentials:C}){if(!bgi()&&!kgi())return()=>{};let d=V5.of(_),e=[],s=!1,S=!1,A=new AbortController,c=0,a=!1,v=()=>{s=!0,A.abort();for(let t of e.splice(0))t()},l=()=>fOt(r.dynamicMcpConfig?.[zr]),m=()=>{let t=SV();return $s(zr)||t?.type==="disabled"&&t.heldBy!==void 0},u=(t)=>r.updateDynamicMcpConfig((o)=>({...o,[t.name]:t.config})),L=async(t)=>{if(await PO(),s||r.dynamicMcpConfig?.[zr]!==t||m()||pgi())return;let o=Iza(t,o1);if(o!==null)u(o),r.dropServer?.(zr,t)},h=async()=>{if(s||yR())return;ygi(),zXi();let t=r.dynamicMcpConfig?.[zr],o=SV(),n=_gi(),B=o!==void 0&&t!==void 0&&n==="none_yet"&&!a&&l()&&(o.config!==t||(o.type==="failed"||o.type==="connected")&&!o1(zr,t));if(n!=="none_yet")c=0;if(c>=x||n==="not_served")UGl();if(n!=="not_asked"&&!a){let I=n==="unreadable"||n==="none_yet"&&!m()?PI({...O,attempt:c}):D;a=!0,c++,W(I,A.signal,{unref:!0}).then(()=>{if(a=!1,!s)g()})}if(S)return;let b=ggi();if(!t&&!o&&n==="none_yet"&&b!==null)return pgi()?void 0:u(b);if(t&&!m()&&(Oza(t)||B))return L(t);if(l()||!bgi()||!VP()||!wgi())return;let T=Sdo(),{servers:R}=await zA(r.dynamicMcpConfig??{},{storageV5:k,credentials:C});if(await PO(),s||l()||Mae())return;if(Sdo()!==T)return h();let y=Pza({toolPermissionContext:w.getState().toolPermissionContext,configuredNames:new Set([...Object.keys(r.dynamicMcpConfig??{}),...Object.keys(R)]),fixedServerSet:DA()?"strict_mcp_config":l_()?"managed_mcp_config":null,deniedByPolicy:o1});if(y===null)S=!0;else if(y!=="waiting")u(y)},E=()=>h().catch(i),f=()=>void E(),p=()=>queueMicrotask(f),g=()=>void Promise.resolve().then(()=>af(C)).then(f,f),P=()=>{Sgi(d.getSnapshot().loginCompleted,"as_it_completed"),p()};try{if(e.push(d.subscribe(P)),e.push(Pr(p)),e.push(uD(p)),e.push(G_t(g)),e.push(LN(()=>{if(kgi())g()})),e.push(js.subscribe(p)),M!==void 0)e.push(M(E));Sgi(d.getSnapshot().loginCompleted,"later"),f()}catch(t){throw v(),t}return v}
+export{_2i};
+ // @bun @bytecode
+// (c) Anthropic PBC. All rights reserved. Use is subject to the Legal Agreements outlined here: https://code.claude.com/docs/en/legal-and-compliance.
+
+// Version: 2.1.337
+import{_2i}from"

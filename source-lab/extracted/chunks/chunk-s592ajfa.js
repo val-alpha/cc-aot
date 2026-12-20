@@ -1,0 +1,11 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-s592ajfa.js
+// Offset: 229188053
+// Region: 229188083 to 229190228
+
+");await Lt({credentials:D.credentials,storageV5:D.storageV5},(ir)=>pj({sessionId:j(),...ir}))}else if(await Kxn(D.storageV5,D.credentials))await i9l(D.storageV5,D.credentials);if(hs("grove_check_ms",performance.now()-re,re),ov("after_grove_check"),Dr().catch((Lt)=>i(L(Lt))),D.resumeSessionAt&&!D.resume){process.stderr.write(`Error: --resume-session-at requires --resume
+`),rd(1,"other","invalid_flags");return}if(D.resumeDropsTurn!==void 0&&!D.resumeSessionAt){process.stderr.write(`Error: --resume-drops-turn requires --resume-session-at
+`),rd(1,"other","invalid_flags");return}if(D.rewindFiles&&!D.resume){process.stderr.write(`Error: --rewind-files requires --resume
+`),rd(1,"other","invalid_flags");return}if(D.rewindFiles&&o){process.stderr.write(`Error: --rewind-files is a standalone operation and cannot be used with a prompt
+`),rd(1,"other","invalid_flags");return}let se=typeof o!=="string";fvl(se),Vwi({hasStreamingInput:se,sdkUrl:D.sdkUrl,permissionMode:s().toolPermissionContext.mode}),aEr(iEr({hasStreamingInput:se,sdkUrl:D.sdkUrl}));let le=Date.now(),Me,Qe=Boolean(D.sdkUrl)&&process.env.CLAUDE_CODE_ENVIRONMENT_KIND!=="bridge";function We(Lt,ir){if(!Qe)return;Me=Lt,process.stderr.write(`SDKStartup: phase=${Lt} t=${Math.round((Date.now()-le)/100)/10}s${ir?` ${ir}`:""}
+`)}let st=$Bs({sdkUrl:Boolean(D.sdkUrl),remoteSessionId:r.CLAUDE_CODE_REMOTE_SESSION_ID,environmentKind:r.CLAUDE_CODE_ENVIRONMENT_KIND,disabled:r.CLAUDE_CODE_DISABLE_TURN_HANDOFF}),Ke=D.earlyRemoteLink?.usesRelayMarker??UBs({admission:st,relayConfigured:XA!==null&&XA.getTeleportRelayEnvConfig()!==null,persistsTranscript:!Tl(),sharedBackend:L8()});await pF(D.sdkUrl),qx();let Ze=cPl();We("connecting_transport");let Se=Ote(o,D,st,Ke,Ze),kt=IB(nEl);if(Se.resultDelivery=kt,CYr.of(e).record=Se.decidedCallsRecord,RZo(Hir),D.sdkUrl||D.outputFormat==="stream-json")og.of(e).setActive(Se),eEl();else og.of(e).markLocalTransport();og.of(e).markHeadlessStart({sdkUrl:D.sdkUrl,readsProcessStdin:kGl(o)});let tt=Boolean(D.sdkUrl)&&Boolean(r.CLAUDE_CODE_REMOTE_SESSION_ID)&&r.CLAUDE_CODE_ENVIRONMENT_KIND===void 0&&!r.CLAUDE_CODE_DISABLE_WORKING_SYNC;if(tt)import("

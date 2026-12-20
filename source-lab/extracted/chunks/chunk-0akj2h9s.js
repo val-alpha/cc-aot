@@ -1,0 +1,6 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-0akj2h9s.js
+// Offset: 243381092
+// Region: 243381122 to 243382259
+
+");return await m(),await rn("cli_mcp_serve","cli_mcp_serve_restricted"),"Error: claude mcp serve cannot enforce restricted mode, so it did not start. To serve every tool, start it without --restricted and set CLAUDE_CODE_RESTRICTED=0 in its environment (the program that starts it may have set the variable)."}var I=2000;async function _e({debug:d,verbose:m,transport:b,port:u,resultFormat:R,sessionTunnel:s},_,P){let f=x(),a=_Ft()?b??"stdio":"stdio",H=_Ft()?R??"raw":"raw";await Rl("tengu_mcp_start",{transport:p(a)});let h=0;if(u!==void 0){if(a!=="http")return await rn("cli_mcp_serve","cli_mcp_serve_bad_port"),Ss("Error: --port only works with --transport http");if(h=/^\d+$/.test(u)?Number(u):NaN,Number.isNaN(h)||h>65535)return await rn("cli_mcp_serve","cli_mcp_serve_bad_port"),Ss(`Error: --port must be a whole number from 0 to 65535, got '${u}'`)}if(a==="http"&&!bl())return await rn("cli_mcp_serve","cli_mcp_serve_http_spelling"),Ss('Error: --transport http must come right after "claude mcp serve", followed only by --port, --result-format, --session-tunnel, --debug or --verbose');let T;if(s){let{EX_CONFIG:r}=await import("

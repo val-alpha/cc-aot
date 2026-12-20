@@ -1,0 +1,6 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-6rp7c4zd.js
+// Offset: 211484656
+// Region: 211484686 to 211485611
+
+");await e(t,{bare:a.bare,forceInteractive:a.interactive||a.interview,evalDir:a.evalDir??m.opts().evalDir},o),cD()}));let u=n.command("test [dir]",{hidden:!0}).description(NF.test.description).allowUnknownOption().allowExcessArguments(!0).configureHelp({formatHelp:()=>zer()?gFo:h(n.args)}).action(()=>zer()?Zn(`claude plugin test: not run from this spelling. Use \`claude ${NF.test.usage}\`, with no options before \`plugin\``):h(["--",...n.args]));function h(o){return n.commands=n.commands.filter((t)=>t!==u),n.parse(o,{from:"user"}),Zn()}n.configureHelp({...n.configureHelp(),visibleCommands(o){let t=Ykn.prototype.visibleCommands.call(this,o);if(o!==n||!zer())return t;return[...t,u].sort((a,e)=>a.name().localeCompare(e.name()))}}),n.command("details <name>").description(NF.details.description).addOption(r()).action(d(async(o,t,a,e)=>{let[{pluginDetailsHandler:i},{createSubcommandRoot:l}]=await Promise.all([import("

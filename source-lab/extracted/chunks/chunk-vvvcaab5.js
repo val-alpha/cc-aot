@@ -1,0 +1,6 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-vvvcaab5.js
+// Offset: 197483757
+// Region: 197483787 to 197484680
+
+")).resolveAnchoredReadPath(e,r);if(_===null)throw T(e);if(_==="stale_root_id")throw T(e,void 0,"stale_root_id");let L=()=>{let P=m?.whyNotServed();if(P!==void 0)throw R=P,T(e)},I;if(W){if(m===void 0)throw T(e);L();let P=be(r.within);if(P===void 0)throw R="unfit_within",T(e);R="fault";let E=await De(e,m,typeof i==="function"?i():i,(V,N,B)=>Phc(V,N,B,d));if(R=E.path===null?E.why:E.step,E.path===null)throw T(e);if(!Ee(P,E.path))throw R="outside",T(e);I=E.path}let O=_?.absPath??I??Ft(e),S=r===void 0?psr(O):O,M=S===O?void 0:await Pm(O),H=typeof i==="function"?i():i;if(M!==void 0&&(M.unresolved||M.spellings.some((P)=>["deny","ask"].some((E)=>Xa(P,H,"read",E)!==null))))throw T(e);let _e=r===void 0?s?.():void 0,ee=_e!==void 0&&a3(H)?void 0:_e;g=ee!==void 0&&q(ee,S);let j=await he(e,S,H,d,async({handle:P,openedStat:E,canonicalPath:V})=>{if(h===!0){let{takenByPathRefusal:Je}=await import("

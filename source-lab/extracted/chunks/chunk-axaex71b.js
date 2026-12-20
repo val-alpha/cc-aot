@@ -1,0 +1,6 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-axaex71b.js
+// Offset: 188865648
+// Region: 188865678 to 188866608
+
+")},kEt=Rms;var gYn={type:"local-jsx",name:"setup-bedrock",description:"Change Amazon Bedrock authentication, region, or pinned models",isEnabled:()=>O2("bedrock")===void 0&&!0,get isHidden(){return!r.CLAUDE_CODE_USE_BEDROCK}};var hYn={type:"local-jsx",name:"setup-vertex",description:"Change Google Vertex AI authentication, project, region, or pinned models",isEnabled:()=>O2("vertex")===void 0&&!0,get isHidden(){return!r.CLAUDE_CODE_USE_VERTEX}};var olo="https://code.claude.com/docs/en/claude-code-on-the-web";function yYn(){return`Start a cloud agent that finds and verifies bugs in your branch (${mce()}, ${Tje()} USD) \xB7 Runs in a cloud session. See ${olo}`}var _Yn={type:"local-jsx",name:"ultrareview",get description(){return yYn()},isEnabled:()=>n7()},SYn={type:"local",name:"ultrareview",get description(){return yYn()},supportsNonInteractive:!0,isEnabled:()=>pe()&&n7(),get isHidden(){return!pe()},load:()=>import("

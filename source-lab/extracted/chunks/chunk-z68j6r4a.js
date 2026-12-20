@@ -1,0 +1,8 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-z68j6r4a.js
+// Offset: 211530370
+// Region: 211530400 to 211531757
+
+")]);return h(e,n,m,s,C(s))}let i=n,f=o;if(!e)Zn(hc(`Missing a server name.
+`,"Error: ")+"Usage: claude mcp add <name> <command> [args...]");else if(!i)Zn(hc(`Missing a command after the server name.
+`,"Error: ")+"Usage: claude mcp add <name> <command> [args...]");try{let m=vio(t.scope),h=hid(t.transport);if(t.xaa&&!Wue())Zn(hc("--xaa needs CLAUDE_CODE_ENABLE_XAA=1 in your environment","Error: "));let C=Boolean(t.xaa);if(C){let u=[];if(!t.clientId)u.push("--client-id");if(!t.clientSecret)u.push("--client-secret");if(!KMt())u.push("'claude mcp xaa setup' (settings.xaaIdp not configured)");if(u.length)Zn(hc(`--xaa needs: ${u.join(", ")}`,"Error: "))}let I=t.transport!==void 0,b=i.startsWith("http://")||i.startsWith("https://")||i.startsWith("localhost")||i.endsWith("/sse")||i.endsWith("/mcp");if(await Rl("tengu_mcp_add",{type:p(h),scope:p(m),source:w("command"),transport:p(h),transportExplicit:I,looksLikeUrl:b}),h==="sse"||h==="http"){let u=h==="sse"?"SSE":"HTTP",P=t.header?gid(t.header):void 0,g=t.callbackPort?by(t.callbackPort):void 0;if(g!==void 0&&(!Number.isInteger(g)||g<=0||g>65535))return Ss(hc("--callback-port must be a whole number from 1 to 65535","Error: "));let S=t.clientId||g||C?{...t.clientId&&{clientId:t.clientId},...g&&{callbackPort:g},...C&&{xaa:!0}}:void 0,{readClientSecret:M,saveMcpClientSecret:x}=import.meta.require("

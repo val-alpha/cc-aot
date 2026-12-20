@@ -1,0 +1,8 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-shnf0829.js
+// Offset: 225011937
+// Region: 225011967 to 225013259
+
+"),_=jVr()?vod():void 0,M=i===void 0||_===void 0?i??_:`${i}
+
+${_}`;if(g()&&M===void 0)return Hec();return NIi(g()?Mec():HIi,Dec(),M,_===void 0?void 0:Lec())}return i===void 0?Nec:NIi(HIi,void 0,i)},isTransparentWrapper(){return he()&&cS()},mapToolResultToToolResultBlockParam(e,t){return{tool_use_id:t,type:"tool_result",content:NIt(e.content,e.media)}},stripForStorage(e){return e},renderToolUseMessage(){return""},extractSearchText(){return""},create(e){let{agentId:t,messageQueue:i,toolState:g,taskRegistry:_,unlayeredPermissions:M}=e;return{async call(L,D){let{signal:s,parentMessage:b,onProgress:y}=D,E=he()&&cS()&&t!==void 0&&_gn({agentId:t,agentContext:e.agentContext,teammateContext:e.teammateContext})?t:void 0;if(t!==void 0&&E===void 0)throw new A(he()&&cS()?`${kr} isn't available here and isn't needed: each ${yr} call you make here waits for its script to finish and returns the result.`:"Poll is available on the main thread only","Poll refused for this agent");let C=E??ET,z=i,N=D.sameTurnEndRequested===!0;if(N||!z.tryBeginPollCall(E)){if(J(N?"turn_end_requested":"duplicate_call",0,0),he()&&cS())return{data:{content:Sst,eventCount:0,remainingWakeCount:0},hideRow:!0};return{data:{content:Sst,eventCount:0,remainingWakeCount:0}}}let W=he()&&cS(),U=he()&&import.meta.require("

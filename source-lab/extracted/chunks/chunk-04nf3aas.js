@@ -1,0 +1,12 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-04nf3aas.js
+// Offset: 200630572
+// Region: 200630602 to 200632822
+
+");return n.withLaunchValuesOfHybridConnection(e)}return e}function nr(e){let n={},s=fJt();for(let h of wan){let f=s[Ry(s,h)];if(f===void 0)continue;if(CHa.has(h)){if(xe(f))n[h]="1";continue}if(h==="CLAUDE_CODE_MCP_SERVE_CHILD"){n[h]="1";continue}if(f===""&&h!=="CLAUDE_SECURESTORAGE_CONFIG_DIR")continue;n[h]=f}let o=uus();if(o!==void 0)n.CLAUDE_CODE_MCP_SERVE_CHILD??=o;if(Tq())n.CLAUDE_CODE_HOST_GATEWAY_LINEAGE="1";let c=rr(e),i=c?{pin:"none"}:Rqt();n[dS]=i.pin;let u=i.profile??(i.pin==="none"?c?Zf(X6):X6():void 0);return delete n.ANTHROPIC_PROFILE,{...n,...u&&{ANTHROPIC_PROFILE:u}}}function rr(e){return e!==void 0&&e!==ue()&&exe.some((n)=>Zf(()=>r[n])!==r[n])}function or(e,n){let s=e?.startsWith("profile:")?goe()?.dir:n?void 0:Zf(()=>r.ANTHROPIC_CONFIG_DIR?.trim());return s?{ANTHROPIC_CONFIG_DIR:Se(s)}:{}}function Mt(e,n){let s=e?.startsWith("env-")?$wi():void 0,o=s!==void 0&&n!==void 0&&n!==ue()&&Esr(s)?.some((c)=>Zf(()=>r[c])!==r[c]);return s&&!o?{[dS]:s}:{}}async function sr(e,n){let s=ce(e,"--settings");if(s===void 0)return!1;try{let o=ee(s.trimStart().startsWith("{")?s:await _n(Se(ue(),s),"utf8")),{apiKeyHelper:c,env:i}=o,u=Esr(n[dS]??"")??[];return c!==void 0||Object.keys(i??{}).some((h)=>(h==="ANTHROPIC_PROFILE"?i?.[h]!==n.ANTHROPIC_PROFILE:h==="ANTHROPIC_CONFIG_DIR"?Se(String(i?.[h]))!==goe()?.dir:NWd.has(h)||u.some((f)=>f===h&&String(i?.[h]).trim()!==r[f]))||hR.includes(h)&&xe(String(i?.[h])))}catch{return!1}}function Ct(e){if(SNt(process.env))return{};let n=fJt(),s=cs(),o=Ry(n,"ANTHROPIC_BASE_URL"),c=s?.unpinned?{...n,[o]:[Zf(()=>fJt()[o]),n[o]].find((u)=>{try{return!!u&&woe(u)===s.url}catch{return!1}})??s.url}:n,i={};for(let u of PKe){if(!c[Ry(c,u.endpoint)]||u.selection!==void 0&&!xe(e[u.selection]))continue;for(let h of[u.endpoint,...u.companions]){let f=c[Ry(c,h)];if(f)i[h]=f}}return i}function Dt(e){return xg(Zl(e).replace(/[\s\x00-\x1f\x7f-\x9f]+/g," ").trim(),200)}
+export{cJt,B0o,Gvn,JDl,INs,zvn,uPr,TXn,MNs,j0o,fMe,YAc,uJt,XAc,JAc,QAc,ZAc,eCc,DNs,AXn,CXn,fJt};
+ // @bun @bytecode
+// (c) Anthropic PBC. All rights reserved. Use is subject to the Legal Agreements outlined here: https://code.claude.com/docs/en/legal-and-compliance.
+
+// Version: 2.1.337
+import{F0n}from"

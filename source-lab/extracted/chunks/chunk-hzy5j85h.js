@@ -1,0 +1,12 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-hzy5j85h.js
+// Offset: 199195760
+// Region: 199195790 to 199198062
+
+");if(!o())return;let e=new Set,r=[];for(let d of[rcn({ignoreEnvUrl:!0}),rcn()]){if(!d.ok||e.has(d.source.cacheKey))continue;e.add(d.source.cacheKey);let n=await F(d.source);if(n!==void 0)r.push(n.document)}let s=Pn();s.publishedDenyDocuments=r,s.publishedRowNames=void 0}catch(o){i(o)}}function oe(o){let e=Ee();for(let d of[...V6t,"fable"]){let n=SRi(o,d);if(n===void 0)continue;let l=G9e(d,MNe(e));if(l===void 0||E8e(n)!==E8e(l)||H(n)!==H(l))return{what:`the ${d} alias`,seed:n,compiled:l}}let r=qhn()?Ovo(o,"default"):{},s=r.perProvider??r.everywhere??(e==="firstParty"?o.state?.model:void 0);return s===void 0?null:{what:"the Default",seed:s,compiled:void 0}}function H(o){return/\[1m\]/i.test(o)}function ne(o,e,r){if(o!==void 0)return{catalog:xvo(o.document,e),kind:o.source};return{catalog:r?null:n9d(e),kind:"seed"}}async function re(o){if(se()){let e=o-Date.now();if(e>0)t(`[publishedCatalog] waiting up to ${e}ms for server-managed settings to be confirmed`),await de(e)}if(!o_o())return!1;return t("[publishedCatalog] server-managed settings name managed model-catalog source settings the server has not confirmed; deciding this session without them"),!0}function ae(o){let e=xMr();return e===null||e==="essential_traffic"&&(YHd()||BS()===null)||o&&y3i(e)}function se(){if(!lm()||hd()||tp()!==void 0)return!1;return o_o()||BS()===null}async function de(o){let e=()=>{},r=new Promise((s)=>{if(e=ple((d)=>{if(d!==void 0)s()}),tp()!==void 0)s()});try{await ie(r,o)}finally{e()}}function b(o,e,r){return{auth_kind:p(MKt()),headless:o,...e,...gAn()&&{facts_only:!0},...r&&{remote_settings_unconfirmed:!0}}}function y(o,e,r){eel(null),a("model_catalog_published",o,r),t(`[publishedCatalog] primary: published rows unavailable (${e}); using compiled behavior`)}function kMr({headless:o}){let e=Pn();if(e.catalogDecision===void 0)e.catalogDecision=ue(o).catch((r)=>i(r));return e.catalogDecision}async function ue(o){let e=o?void 0:oss();await h$l({headless:o}),await e,await U({headless:o}),await W(),kOo((r)=>vL(r,Gp(r))||F3(Gp(r))!==void 0)}
+export{pBs,kMr};
+ // @bun @bytecode
+// (c) Anthropic PBC. All rights reserved. Use is subject to the Legal Agreements outlined here: https://code.claude.com/docs/en/legal-and-compliance.
+
+// Version: 2.1.337
+import{fo}from"

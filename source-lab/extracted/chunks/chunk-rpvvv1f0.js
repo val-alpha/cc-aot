@@ -1,0 +1,6 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-rpvvv1f0.js
+// Offset: 185803932
+// Region: 185803962 to 185805168
+
+"),T=o.command.length>C?void 0:c().parse(o.command),k=T?a(o.command,T):void 0,g=k?.kind==="simple"?k.commands:[],P=g.flatMap((u)=>u.argv).filter((u)=>pe.has(u));if(n&&g.length>0&&P.length===0)return Xe(g);let y,I=g.length>1?Be:g.length===0?qe:void 0;if(P.length>0)y=Qe(P,g);else if(!n){let u=e.notReadOnlyReason?.(o,s);if(u?.part!==void 0)y=`The part it could not verify is \`${X(u.part)}\`: the command itself, or a flag, argument, variable prefix or redirect on it, is not on the read-only list.`;else if(u!==void 0)y=`Reason: ${X(u.message.replace(/\.$/,""),Ke)}.`;if(u?.everyInput===!0)I=void 0}return[Y,y,I].filter((u)=>u!==void 0).join(" ")}catch(n){return t(`coordinator Bash read-only check threw ${n instanceof Error?n.name:typeof n}; refusing`,{level:"error"}),Y}}function Ots(e,o,s){if(s.where==="refused"||!Oan(e,o))return s;if(s.where!=="here")return{where:"refused",message:Y};let n=e.inputSchema.safeParse(e.coerceInput?.(s.input)?.input??s.input),a=n.success?Cmo(e,n.data,o):null;return a===null?s:{where:"refused",message:a}}function Its(e){let o=e.timeout;return{...e,timeout:Math.min(typeof o==="number"&&o>0?o:wQ(),We)}}function Xe(e){let{containsAnyPlaceholder:o}=import.meta.require("

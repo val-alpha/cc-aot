@@ -1,0 +1,6 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-nyk10k3q.js
+// Offset: 248349517
+// Region: 248349547 to 248350665
+
+");if(n&&o===e)z=l().parse(S),Se={_meta:{[u]:!0}};Ce=n&&!Q&&r?.[p]==="1"}let ne=Ce&&E!==void 0?{...E,alwaysDenyRules:{}}:E,Z=z?.tool??o,R=Q?rg(JT(),o):rg(se,Z);if(!R){let e=`Tool ${Z} not found`;if(z!==void 0)return{isError:!0,content:[{type:"text",text:e}]};throw Error(e)}let{toolUseContext:ie,toolState:je}=oe(Q?Me(g,x):g,se,y.session,ne);if(Q&&TCn(r?.[Mpn]))ie.toolUseId=x2l(r?.[Mpn]);let ae={...z?.input??S},le=NWi(j).filter((e)=>(e in ae));try{if(!R.isEnabled()){let f=`Tool ${Z} is not enabled`;return t(`MCP server: ${f}`,{level:"error"}),{isError:!0,content:[{type:"text",text:f}]}}let e=n?skt(R,ae):zE(R,ln(ae,le));if(!e.success){let f=`Tool ${Z} arguments failed schema validation: ${e.error.message}`;return t(`MCP server: ${f}`,{level:"error"}),{isError:!0,content:[{type:"text",text:f}],...Se}}let l=await y.run(()=>R.validateInput?.(e.data,ie));if(l&&!l.result){let f=`Tool ${Z} input is invalid: ${l.message}`;return t(`MCP server: ${f}`,{level:"error"}),{isError:!0,content:[{type:"text",text:f}],...!l.deniedByPermissionRule&&Se}}let u=!1;if(n&&F==="rendered"){let{asksForEditResult:f}=await import("

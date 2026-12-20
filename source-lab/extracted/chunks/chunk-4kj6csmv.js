@@ -1,0 +1,12 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-4kj6csmv.js
+// Offset: 185585884
+// Region: 185585914 to 185588131
+
+");if(t.isForkSubagentEnabled())return!0}if(e.name===q)return!0;if(M(e)&&!Uzd())return!0;return!1}function Z(e){let o=[kn,Lm,wh].includes(e.name)&&cd();return e.isMcp!==!0&&(e.name===Gb||o)&&r.CLAUDE_CODE_SESSION_KIND==="bg"}function M(e){return e.isMcp!==!0&&e.name===QM&&bx()}function z4(e,o,n,{toolSearchAbsent:t=!1,placements:u="hooks",nonDeferrableBuiltins:a,walk:l={}}={}){let s=u==="hooks"?p(e.name):void 0;if(s!==void 0){if(!(o?.has(e.name)===s&&v(e.name)!==s))return s}if(t){if(o===void 0)return!1}else if(o===void 0)return u==="hooks"?Lse(e,a,l):_2t(e,a,l);if(n!==void 0&&(l.isPoolHidden??=K_(n)))return!1;let f=!o.has(e.name);if(x(e,a,f&&o.has(vr)))return!1;return f}function ZNa(e){let o=Yir(),n=R(e,o);return n!==void 0&&(e.alwaysListsWhenToUse===!0||o.whenToUse)&&Lse(e)?`${e.name}: ${n}`:e.name}function R(e,o){return(e.isMcp===!0?void 0:o.sentences.get(e.name))??e.whenToUse}function oui(e={}){return(Wan(e)?z:Y)+(vXd()?J:X)+Q}function rui(e,{heldInlineTools:o,nonDeferrableBuiltins:n,listed:t}){return P(e,o,n)&&!t.has(e.name)}function qts(e,o){return I(e)||Gxt(e)||e.isMcp!==!0&&JR(e,o)&&C()}function sui(e,{heldInlineTools:o,nonDeferrableBuiltins:n,listed:t,settled:u,loaded:a,pool:l}){return CJo(e)&&t.has(e.name)&&!u.has(e.name)&&Xhr.includes(e.name)&&A()&&!a.has(e.name)&&P(e,o,n)&&l.some((s)=>s.mcpInfo?.serverName===Kn&&!Xhr.includes(s.name))}function P(e,o,n){return o!==void 0&&!Lse(e,n)&&!AJo(e)}function eFa(e,o){if(e.isMcp===!0&&o.announced.has(e.name)&&!CJo(e))return;if(!z4(e,o.heldInlineTools,void 0,{nonDeferrableBuiltins:o.nonDeferrableBuiltins}))return;if(sui(e,o))return"resurfaced";if(o.announced.has(e.name))return;if(o.listed.has(e.name))return o.withdrawn.has(e.name)?"again":void 0;return rui(e,o)&&!qts(e,o.nonDeferrableBuiltins)?"surfaced":void 0}
+export{qFn,tui,hxd,VNa,gxd,qNa,_xd,yxd,Gts,Omo,zts,Sxd,wxd,YNa,bxd,Twc,Awc,kxd,XNa,Exd,Cwc,vxd,Kts,Rwc,xwc,nui,Pwc,Owc,Iwc,Mwc,Dwc,Lwc,dtt,JNa,TJo,Wan,Gxt,AJo,Imo,Txd,CJo,Axd,Lse,_2t,QNa,Vts,z4,ZNa,oui,rui,qts,sui,eFa};
+ // @bun @bytecode
+// (c) Anthropic PBC. All rights reserved. Use is subject to the Legal Agreements outlined here: https://code.claude.com/docs/en/legal-and-compliance.
+
+// Version: 2.1.337
+import{_S}from"

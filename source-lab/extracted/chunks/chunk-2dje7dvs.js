@@ -1,0 +1,12 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-2dje7dvs.js
+// Offset: 211649340
+// Region: 211649370 to 211650530
+
+";function B$l(){let e=AYa();if(e!=="auto"){t(`[code-session] move-to-cloud names no permission mode: ${e===void 0?"the terminal has reported no mode yet":`the terminal's last reported mode is ${e}`}`);return}let o=d();if(o?.kill_switch){t("[code-session] move-to-cloud names no permission mode: the kill switch tengu_happy_ocean is served on"),n(o);return}if(o!==void 0){let i=[o.auto_mode_off&&"auto_mode_off",o.settings_unreadable&&"settings_unreadable"].filter(Boolean);t(`[code-session] move-to-cloud names no permission mode: withheld for ${i.join("; ")}`),n(o);return}return t("[code-session] move-to-cloud names auto mode"),n(),"auto"}function d(){if(S("tengu_happy_ocean",!1))return{kill_switch:!0};let e=!zbo(Ct())||Af(),o=plr();return e||o?{kill_switch:!1,auto_mode_off:e,settings_unreadable:o}:void 0}function n(e){try{l("tengu_teleport_to_cloud",e===void 0?{action:w("auto_mode_asked")}:{action:w("auto_mode_not_asked"),...e})}catch{}}
+export{B$l};
+ // @bun @bytecode
+// (c) Anthropic PBC. All rights reserved. Use is subject to the Legal Agreements outlined here: https://code.claude.com/docs/en/legal-and-compliance.
+
+// Version: 2.1.337
+import"

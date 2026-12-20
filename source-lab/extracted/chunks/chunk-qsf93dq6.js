@@ -1,0 +1,6 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-qsf93dq6.js
+// Offset: 189057863
+// Region: 189057893 to 189058985
+
+");if(!await U().catch(()=>!1))return e.recovery="disabled",a("cloud_create_device_proof","recovery_disabled"),y;e.recovery="tried";let z,Z=await XMt(y,h[sRt],async(te)=>{let _e=await aRt(e);return e.reenrolled=!0,s({..._e,...g,[sRt]:te}).catch((le)=>{throw z={error:le},le})},"cloud_session");if(!e.reenrolled)await aRt(e);if(z!==void 0){if(!Ne(z.error))a("cloud_create_device_proof","resend_unanswered");throw z.error}if(!e.reenrolled)a("cloud_create_device_proof","not_reenrolled");else if(Z.status===403&&(R(Z.data)?.kind==="token_refused"||E(Z.data)==="session_stale_relogin"))a("cloud_create_device_proof","refused_after_reenroll");else c("cloud_create_device_proof");return Z}async function aRt(e){let o=await e.readBearer().catch(()=>{return});if(o!==void 0&&!z_())e.bearer=o,e.headers={...e.headers,...KW(o)};return e.headers}var HSs="this computer is not a trusted device for your account yet. Sign in again with /login to enroll it, then retry";async function uRt(e,o){if(o.profile||e.status!==403)return;let{classifyElevatedAuthError:s,readUntrustedDeviceRefusal:g}=await import("

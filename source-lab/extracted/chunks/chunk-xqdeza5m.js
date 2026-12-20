@@ -1,0 +1,6 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-xqdeza5m.js
+// Offset: 200596766
+// Region: 200596796 to 200597721
+
+")).respawnJob(...e)}var vn=["--plugin-dir","--plugin-dir-no-mcp","--settings","--mcp-config","--agents","--system-prompt-file","--append-system-prompt-file","--append-subagent-system-prompt-file","--debug-file"];function Tn(e,n){if(e==="--mcp-config")return n.trim()!==""&&!qe(n.trim(),!1);if(e==="--settings"||e==="--agents")return n!==""&&!/^\s*\{.*\}\s*$/s.test(n);return n!==""||e.startsWith("--plugin-dir")}function On(e){let n=V(e),s=ne(e),o=(s>=0?e.slice(0,s):e).some((i,u)=>!n.has(u)&&/^(-w|--worktree(=|$))/.test(Q(i).rest)),c=[...e];for(let{index:i,prefix:u,value:h}of Ne(e,"--add-dir"))c[i]=u+Lgd(h,ue(),o);for(let i of vn)for(let{index:u,prefix:h,value:f}of Ne(e,i))if(Tn(i,f)){let E=i==="--mcp-config"?f.trim():f;c[u]=h+Se(ue(),E)}return c}async function In(e){let n=Ne(e,"--add-dir").map(({value:u})=>u);if(n.length===0)return;let[{foldersToTrustForFlag:s},{untrustedAddedFolder:o}]=await Promise.all([import("

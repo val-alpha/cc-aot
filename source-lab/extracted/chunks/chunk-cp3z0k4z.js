@@ -1,0 +1,6 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-cp3z0k4z.js
+// Offset: 222726628
+// Region: 222726658 to 222727618
+
+";var sme="__replStep",J=`{${sme}();`,Q=`(${sme}(),`,D=`;${sme}();`,Ovt="__replRaw",ABt="__replAt",CBt="__replEnter",F="__replItem",ne=300000000,gjo=64,vUr=5;function Hoa(){return ne}var Y=500,B=2000000,se=120,_jo=`0/*${sme}*/||`,TUr=`0/*${sme}*/,`,W=`${Ovt}(${_jo}`,aen=`/*${sme}[`;function FRn(e){return e.replaceAll(/\/\*__replStep\[[^*]*\*\//g,"").replaceAll(/(?:const )?__replItem\/\*([^*]*)\*\//g,"$1").replaceAll(/\{[^\s;={]+=__replItem;;/g,"{").replaceAll(W,"(").replaceAll(_jo,"").replaceAll(TUr,"")}var yjo=[[D,""],[W,"("],[_jo,""],[TUr,""],[J,"{"],[Q,"("]],Z="This script is too costly to parse: it nests default values, destructuring or for heads too deeply, nests a lot of code too deeply, or has a regular expression with too many named groups. Move the inner parts into variables or functions of their own.",oe="bun:wrap";class xqe extends Error{place;constructor(e,s){super(e);this.place=s}}function f9(e,s,l){let{parse:i}=import.meta.require("

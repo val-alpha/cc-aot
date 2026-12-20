@@ -1,0 +1,12 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-ksaws0rb.js
+// Offset: 198516821
+// Region: 198516851 to 198519147
+
+")]);return r(t),a(e,t)}async function t3i(e,t={}){let n=d(!1,t),{armed:r}=await p(n,t);if(Vs("org_config_gate_headless"),!r&&(t.cloudArm===!0||!mve()||Ign()||!V(khn,{safe:!0})))return;let a=t.readPolicySlot??(()=>fe("policySettings")),i=a(),o=await e();if(!o.valid&&(r||vMr(o)))return o;if(r)await fAn({...t,interactive:!1});return(t.settingsInHand??(()=>["ok","none_configured"].includes(r3i().reason)))()&&a()===i?o:void 0}async function xCc(e={}){let t=d(!0,e),n=await p(t,e);if(Vs("org_config_gate_launch_lane"),!n.armed)return;if(!RMe(n.decision)){rUt(n,n.outcomes);return}if(!(e.attended??!pa())||e.showBlockedScreen===void 0)return await(e.retryFetches??hBs)(),fAn({...e,interactive:!0});return await rUt(n,n.outcomes),l(n,t,!0,{...e,retryFirst:!0})}async function p(e,t){let n=t.peek??OFo,r=n(e);if(MFo(r,t.isFlagFetchHeld,t.isFlagCacheEmpty))await d3i(t.fetchFlag),r=n(e);return a3i(r,()=>n(e),t.primeSettingsCacheAge)}async function l(e,t,n,r){let a=r.exit??((c)=>C(c,r.printMessage)),i=r.reportFinal??rUt;if(!n||!(r.attended??!pa())){let c=e;if(!n){let f=await h(e,t,r);if(f!==void 0){if(!RMe(f.decision)){await i(f,void 0,{outcome:"passed",recoveredAfterMs:f.decision.blockedMs});return}c=f}}return await i(c,void 0,{outcome:"exit"}),a(c)}let o=await r.showBlockedScreen?.();if(o===void 0)return await i(e,void 0,{outcome:"exit"}),a(e);let s=r.now??(()=>performance.now()),u=s()-e.decision.blockedMs,g=e,m=0,O=await o(e,async()=>(await(r.retryFetches??hBs)(),m+=1,g=(r.reevaluate??l3i)(t,Math.max(0,Math.round(s()-u)),m),g),{retryNow:r.retryFirst===!0});if(O==="passed"){await i(g,void 0,{outcome:"passed",recoveredAfterMs:Math.max(0,Math.round(s()-u))});return}return await i(g,void 0,{outcome:O}),a(g)}async function h(e,t,n){let{decision:r,flag:a}=e;if(r.verdict!=="blocked"||r.reason!=="unavailable_credential_refresh")return;let i=a.budgetMs-r.blockedMs;if(i<=0)return;let o=n.now??(()=>performance.now()),s=o();await ie((n.retryFetches??hBs)().catch(()=>{}),i);let u=Math.max(0,Math.round(o()-s));return(n.reevaluate??l3i)(t,r.blockedMs+u,1)}
+export{xFo,fAn,e3i,t3i,xCc};
+ // @bun @bytecode
+// (c) Anthropic PBC. All rights reserved. Use is subject to the Legal Agreements outlined here: https://code.claude.com/docs/en/legal-and-compliance.
+
+// Version: 2.1.337
+import{d}from"

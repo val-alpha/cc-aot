@@ -1,0 +1,12 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-8yzqswrh.js
+// Offset: 200782731
+// Region: 200782761 to 200784893
+
+");await e(o)}}catch(e){t(`[housekeeping] removed scheduled tasks not cleaned up, will try again: ${d(e)}`,{level:"warn"})}}async function Jzi(o,e){if(K())return;if(!o.backgroundHousekeeping.claim())return;if(Y9i(o),P1l(o),uk()){if(Veo(e),za())tjr(QLr.id,e)}if(H_()&&fe("localSettings")!==null&&!Fgn())iRo();let n=WMl(e);if(oe(n,o.clock),ce(e).catch(()=>{}),za())YIl(e),xni(e),setInterval(xni,QOl,e).unref();setInterval($Sd,QOl).unref();let p=0,s=0;function l(){try{let f=Date.now();if(f-s>IUt)p=f;if(f-p<jpc*bva()||!G()){s=f+JOl,setTimeout(l,JOl,o).unref();return}re(e)}catch(f){i(f)}}let g="sentinel-unchecked";async function h(){if(i0()){setTimeout(y,QLs).unref();return}if(za()&&Dy()>Date.now()-60000){setTimeout(y,QLs).unref();return}if(g!=="done"){if(g==="sentinel-unchecked"){if(g="sweep-due",await Wpc(e)){setTimeout(y,QLs).unref();return}}g="done",stn(e).then((_)=>{if(_===null)l();else t(`[housekeeping] leaving leftover marketplace downloads alone, as always while the retention clean-up is paused (${_}).`)},(_)=>t(`[housekeeping] leftover marketplace downloads not looked for, will try again in a later session: ${d(_)}`,{level:"warn"}));let f=await qda(e,void 0)===void 0;if(await je(e),ae()&&e!==void 0)await Vda(rt(),o.backgroundHousekeeping);if(f&&ae()&&e!==void 0){await Kda(e);let _=await e.write(ft.state("last-cleanup"),new Date().toISOString(),{publishDiscipline:"inPlace"});if(!_.ok)t(`.last-cleanup write failed: ${_.error.code}`,{level:"error"})}else if(f)await Ye(pe(rt(),".last-cleanup"),new Date().toISOString()).catch((_)=>Wa(_)?t(`.last-cleanup write failed: ${_.code} ${_.message}`,{level:"error"}):i(_))}if(za()&&Dy()>Date.now()-60000){setTimeout(y,QLs).unref();return}await yhi(),await q()}function y(){return h().catch((f)=>MBe(f)?t(`background housekeeping failed: ${f.message}`,{level:"error"}):i(f))}setTimeout(y,Bpc).unref()}
+export{QLs,Bpc,JOl,jpc,QOl,Wpc,Jzi};
+ // @bun @bytecode
+// (c) Anthropic PBC. All rights reserved. Use is subject to the Legal Agreements outlined here: https://code.claude.com/docs/en/legal-and-compliance.
+
+// Version: 2.1.337
+import{QLs,Bpc,JOl,jpc,QOl,Wpc,Jzi}from"

@@ -1,0 +1,12 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-m08fj29n.js
+// Offset: 186053571
+// Region: 186053601 to 186055233
+
+";import{constants as c}from"fs";import{lstat as g,open as b}from"fs/promises";import{join as m}from"path";async function TRe(e,n,r){return mer(await wmi(e,n,r),r)}function mer(e,n){if(e.state!=="read")return e;try{return{state:"read",json:ee(e.bytes.toString("utf-8"))}}catch(r){return t(`${f(n)} could not be read: ${d(r)}`),{state:"unusable",readFailed:!(r instanceof SyntaxError)}}}function f(e){return e==="plugin catalog cache"?"Plugin catalog cache":`Plugin directory ${e}`}async function wmi(e,n,r,s){if(K())return{state:"absent"};let l=m(rc(),e),o=f(r);try{if(Gr===0&&(await g(l)).isSymbolicLink())return t(`${o} is a symbolic link; ignoring it`,{level:"warn"}),{state:"unusable",readFailed:!1};await using i=await b(l,c.O_RDONLY|Gr|Oo);let a=await i.stat();if(!a.isFile())return t(`${o} is not a file; ignoring it`,{level:"warn"}),{state:"unusable",readFailed:!1};if(s!==void 0)return a.size>n?{state:"unusable",readFailed:!1}:{state:"read",bytes:await SO(i,s,"file")};let u=await SO(i,n+1,"file",a.size);if(u.length>n)return t(`${o} is too large; ignoring it`,{level:"warn"}),{state:"unusable",readFailed:!1};return{state:"read",bytes:u}}catch(i){if(Y(i))return{state:"absent"};let a=k(i);if(a==="ELOOP"||a==="EMLINK")return t(`${o} is a symbolic link; ignoring it`,{level:"warn"}),{state:"unusable",readFailed:!1};return t(`${o} could not be read: ${d(i)}`),{state:"unusable",readFailed:!0}}}
+export{TRe,mer,wmi};
+ // @bun @bytecode
+// (c) Anthropic PBC. All rights reserved. Use is subject to the Legal Agreements outlined here: https://code.claude.com/docs/en/legal-and-compliance.
+
+// Version: 2.1.337
+import{je}from"

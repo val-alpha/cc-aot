@@ -1,0 +1,7 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-f6xjv7fd.js
+// Offset: 221333583
+// Region: 221333613 to 221334873
+
+");return(await u(e,{baseUrl:n}))?.title||void 0}function us(e){return{...e.environmentOrigin,...e.environmentRevivedAt!==void 0&&{environmentRevivedAt:e.environmentRevivedAt}}}function ho(e,n,u,o,E,f,P,T,N,B){let D=setInterval((X,Z,j,b,Me,Oe,U,fe,$e,et)=>void Z().then((te)=>U(()=>{if(Oe.aborted||et())return Promise.resolve(!1);if(b.activeSessionIds!==void 0&&(b.activeSessionIdsPersistedAt===void 0||!$e(b.activeSessionIdsPersistedAt,Date.now(),fe)))delete b.activeSessionIds,delete b.activeSessionIdsPersistedAt;return X(j,{...b,procStart:te},Me)})),3600000,e,n,u,o,E,f,P,T,N,B);return D.unref?.(),D}function lo(e,n){let u=ju(n?`${dx}  ${e}`:e,process.stdout.columns||80);console.log(`${n?Fe.yellow(u):u}
+`)}async function _o(e,n,u){if(e)return qqa((o)=>{t(`[bridge:init] ${o}`,{level:"warn"})});if(!n)return;return qqa((o)=>{t(`[bridge:init] session debug logs are off: ${o}`,{level:"warn"}),u(`Session debug logs are off: ${o}`)})}async function co(e){let n=await import("readline"),u=n.createInterface({input:process.stdin,output:process.stdout}),o=await new Promise((E)=>{if(u.question(e,E),!process.stdin.isTTY)u.once("line",E);u.once("close",()=>E(void 0))});return u.close(),o}async function uo(e,n){let{cliErrorAfterAnalyticsFlush:u}=await import("

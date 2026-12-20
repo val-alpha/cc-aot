@@ -1,0 +1,19 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-2ggvay0d.js
+// Offset: 240579426
+// Region: 240579456 to 240582990
+
+");if(z)return;if(A=ie()?await Te(q,K).catch(()=>!1):!1,z){if(A)A=!1,U(q,K);return}if(J_()&&Ise(g)&&!BFn(g))UGr(g??pr());if(!A)M=setInterval(()=>{if(!ie())return;Te(q,K).then((I)=>{if(z){if(I)U(q,K);return}if(I){if(A=!0,M)clearInterval(M),M=null}}).catch((I)=>t(String(I),{level:"error"}))},on),M.unref?.();Le(!0).then(ke);let S=mmt(g);J=je(()=>r.watch(S,{persistent:!1,ignoreInitial:!0,awaitWriteFinish:{stabilityThreshold:sn},ignorePermissionErrors:!0})),X=setInterval(ke,tn),X.unref?.()}function je(r){let S=r();S.on("error",(h)=>t(`[ScheduledTasks] watcher error: ${h}`,{level:"warn"}));let I=()=>{if(z||J!==S)return;J=je(r),J.once("ready",()=>void Le(!1)),S.close().catch((h)=>t(`[ScheduledTasks] watcher close failed: ${h}`,{level:"warn"}))};return S.on("add",I),S.on("change",I),S.on("unlink",()=>{if(!z){G=[];let h=new Set(ee.map((x)=>x.id));if(g===void 0)for(let x of nf())h.add(x.id);for(let x of b.keys())if(!h.has(x))b.delete(x)}}),S}return{start(){if(z=!1,H?.(),H=null,g!==void 0){t(`[ScheduledTasks] scheduler start() \u2014 dir=${g}, hasTasks=${Bxt(g)}`),me();return}if(t(`[ScheduledTasks] scheduler start() \u2014 enabled=${zIs()}, hasTasks=${Bxt()}`),de.add(j()),ce??=nh((r)=>{de.add(r)}),!zIs()&&(y||oe!==void 0||Bxt()))ZKe(!0);if(zIs()){me();return}H=_Tl(()=>void me())},stop(){if(z=!0,H?.(),H=null,ce?.(),ce=null,X)clearInterval(X),X=null;if(M)clearInterval(M),M=null;if(J?.close(),J=null,A)A=!1,U(q,K)},getNextFireTime(){let r=1/0;for(let S of b.values())if(S<r)r=S;return r===1/0?null:r},checkNow(){ke()},isFireDue(){if(W?.())return!1;let r=Date.now(),S=se?.()??ybe,I=(h,x)=>{let D=b.get(h.id)??Han(h,S);return D!==null&&r>=D&&h.agentId===void 0&&(!B||B(h))&&!Be(h,x)};return G.some((h)=>I(h,!1)&&fe(h))||g===void 0&&nf().some((h)=>I(h,!0))||ee.some((h)=>I(h,!0))}}}function kLs(s){let o=s.length>1,d=`The following one-shot scheduled task${o?"s were":" was"} missed while Claude was not running. ${o?"They have":"It has"} already been removed from .claude/scheduled_tasks.json.
+
+Do NOT execute ${o?"these prompts":"this prompt"} yet. First use the AskUserQuestion tool to ask whether to run ${o?"each one":"it"} now. Only execute if the user confirms.`,y=s.map((p)=>`${`[${d7(p.cron)}, created ${new Date(p.createdAt).toLocaleString()}]`}
+${zNt(p.prompt)}`);return`${d}
+
+${y.join(`
+
+`)}`}function XGi(s){let o=F(s,(p)=>(p.createdUnderSignIn??Dan)===Dan),d=s.length-o,y=[];if(d>0){let p=O(d,"it","them");y.push(`${He(d)}. Another organization may have created ${p}. To run ${p}, close this session and start Claude Code here signed in to the organization that created ${p}.`)}if(o>0){let p=O(o,"it","them");y.push(`${He(o)}. ${O(o,"It names","They name")} no organization. An older version or a sign-in without one saved ${p}. To run ${p}, close this session, then start Claude Code here with --resume on the session that created ${p}, signed in the same way as that session. Or schedule ${p} again.`)}return y.push("To remove a skipped task, ask Claude to list scheduled tasks and cancel it."),y.join(" ")}function He(s){return`Skipped ${s} scheduled ${O(s,"task")} in .claude/scheduled_tasks.json`}function we(s,o){let d=()=>Xe(Error("scheduled task handler threw (message not reported: it may contain user text)",{cause:s}),o);try{let y=Xe(L(s),o);return IG(y)===o?y:d()}catch{return d()}}
+export{YGi,kLs,XGi};
+ // @bun @bytecode
+// (c) Anthropic PBC. All rights reserved. Use is subject to the Legal Agreements outlined here: https://code.claude.com/docs/en/legal-and-compliance.
+
+// Version: 2.1.337
+import"

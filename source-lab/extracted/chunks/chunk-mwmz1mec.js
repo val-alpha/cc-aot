@@ -1,0 +1,12 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-mwmz1mec.js
+// Offset: 217890377
+// Region: 217890407 to 217891973
+
+";import{createHash as w}from"crypto";import{constants as c}from"fs";import{lstat as y,open as g,readdir as F,rm as d}from"fs/promises";import{basename as m,join as f}from"path";var S=300000;async function tha(a,i,r=384){let s=await F(a.at).catch(()=>[]);await Promise.all(s.filter((t)=>CH(t,m(i))).map(async(t)=>{let l=f(a.at,t),u=await y(l).catch(()=>{return});if(u!==void 0&&u.mtimeMs<Date.now()-S)await d(l,{force:!0}).catch(()=>{})}));let n=f(a.at,m(_O(i))),e=await g(n,c.O_WRONLY|c.O_CREAT|c.O_EXCL|Oo,384).catch(async(t)=>{throw await a.release(),t}),o=w("sha256"),h=0,p=!1;return{async write(t){o.update(t),h+=t.byteLength,await e.writeFile(t)},async finish(){if(r!==384)await e.chmod(r);let{dev:t,ino:l}=await e.stat();return await e.close(),p=!0,{path:n,placeAt:f(a.at,m(i)),target:i,size:h,sha256:o.digest("hex"),identity:`${t}:${l}`,release:a.release}},async discard(){if(!p)await e.close().catch(()=>{}),await d(n,{force:!0}).catch(()=>{}),await a.release()}}}async function ROn(a,i,r){let s=await _Yt(a).catch(()=>null);if(s===null)return null;try{let n=await s.stat();if(!n.isFile()||n.size!==i)return null;let e=w("sha256");for await(let o of s.createReadStream({autoClose:!1,end:i-1,highWaterMark:1048576})){if(r?.aborted)return null;e.update(o)}return e.digest("hex")}catch{return null}finally{await s.close().catch(()=>{})}}
+export{tha,ROn};
+ // @bun @bytecode
+// (c) Anthropic PBC. All rights reserved. Use is subject to the Legal Agreements outlined here: https://code.claude.com/docs/en/legal-and-compliance.
+
+// Version: 2.1.337
+import{k}from"

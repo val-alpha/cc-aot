@@ -1,0 +1,6 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-h8dmhbk3.js
+// Offset: 197568249
+// Region: 197568279 to 197569376
+
+"),O=await N(ne,ut,o,{markOutputAsPasted:Qe,sentForDirectory:me});return $t("input_command"),Us(O,yt)}let fe=ce!=="all"&&(Ct||!ne?.startsWith("/")),Xe=ce===void 0,st=ks&&!Q&&ue!==!1,ze=st&&la(pe),Vt=ze&&!et,ds=typeof Ue==="string"?void 0:Ue;if(IE("query_attachment_loading_start"),fe&&Xe)rs("input_attachments");let Lt=fe&&Xe?await r7e(T1e(et?null:ne,{...o,submittedFromComposer:ct,submittedLineAsShown:Te,submittedOwnLine:Zt},T??null,[],{now:()=>new Date().toISOString(),uuid:()=>Os()},R,x,{isRegularUserPrompt:st,isHumanTypedPrompt:Vt,isHumanPrompt:ze,promptBlocks:ds,ownFilePaths:et?ms:void 0,fromConnector:us,localStdinOrigin:je,preExpansionInput:Te,pastedContents:g,suppressWorkflowKeyword:xe,heldAppend:ue===!1&&!Q&&Z!==!0&&(pe===void 0||pe.kind==="human")})):[];$t("input_attachments");let nt=ge&&ge.length>0?Bt({type:"inlined_image_paths",paths:ge,names:Me,...Le?.positions.length&&Le}):null,Ts=zt?Imd():void 0,vt=Ts?Bt({type:"thread_state",...Ts}):null;if(IE("query_attachment_loading_end"),Ot!==null&&!Ct&&Ot.startsWith("/")){rs("input_command");let{processSlashCommand:N}=await import("

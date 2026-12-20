@@ -1,0 +1,12 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-73xzgksk.js
+// Offset: 228216404
+// Region: 228216434 to 228218138
+
+";var s=5000;function opa(e,t){let o={sentAhead:!1,negotiationDenylisted:t,listChangedBeforeHandler:!1,handlerRegistered:!1};return ot().toolsListAhead.set(e,o),o}function TQl(e,t,o){e.page=t,e.pageSentAtMs=o}function AQl(e){if(e.page!==void 0)e.expiry=setTimeout(n,s,e),e.expiry.unref?.()}function rpa(e){n(e)}function CQl(e){let t=ot().toolsListAhead.get(e);if(t?.page===void 0||t.pageSentAtMs===void 0)return;let o={page:t.page,sentAtMs:t.pageSentAtMs};return n(t),o}function RQl(e,t){try{let o=ot().toolsListAhead.get(e);if(o!==void 0&&o.firstPageMark===void 0)o.firstPageMark=zLt(t)??"unmarked"}catch{}}function xQl(e,t){let o=ot().toolsListAhead.get(e);if(o!==void 0)o.earlyAnswer=t}function HYs(e){let t=ot().toolsListAhead.get(e);if(t===void 0)return;if(n(t),t.sentAhead&&!t.handlerRegistered)t.listChangedBeforeHandler=!0}function PQl(e){let t=ot().toolsListAhead.get(e);if(t===void 0)return!1;t.handlerRegistered=!0;let o=t.listChangedBeforeHandler;return t.listChangedBeforeHandler=!1,o}function Sro(e){if(e===void 0)return{};return{toolsListAhead:e.sentAhead,...e.earlyAnswer!==void 0&&{toolsListAheadEarlyAnswer:p(e.earlyAnswer)},...e.firstPageMark!==void 0&&{toolsListFirstPageMark:p(e.firstPageMark)}}}function OQl(e){let t=ot().toolsListAhead.get(Zm(e.client));return t===void 0?{}:{...Sro(t),negotiationDenylisted:t.negotiationDenylisted}}function n(e){clearTimeout(e.expiry),e.page=void 0,e.pageSentAtMs=void 0,e.expiry=void 0}
+export{opa,TQl,AQl,rpa,CQl,RQl,xQl,HYs,PQl,Sro,OQl};
+ // @bun @bytecode
+// (c) Anthropic PBC. All rights reserved. Use is subject to the Legal Agreements outlined here: https://code.claude.com/docs/en/legal-and-compliance.
+
+// Version: 2.1.337
+import{w}from"

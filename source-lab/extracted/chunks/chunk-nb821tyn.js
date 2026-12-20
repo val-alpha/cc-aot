@@ -1,0 +1,18 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-nb821tyn.js
+// Offset: 193688304
+// Region: 193688334 to 193691005
+
+";var boo="Work was recorded from this worktree since it was made. That work is stored elsewhere and isn't affected by removing it.",m="A mod made it before this session was resumed, and Claude Code can't check what it holds now, so it is kept.",_ca="A mod made it, and no mod enabled here can take it away, so it is kept.",SPn="A mod made it, and Claude Code can't check what it holds from here, so it is kept.";function oDe(e){return Ql(String(e??""),{head:150,tail:50}).slice(1,-1).replace(/[\p{Cc}\p{Cf}\p{Cs}\p{Zl}\p{Zp}\p{Default_Ignorable_Code_Point}<>`]/gu,"").trim()||void 0}function koo(e,r){if(e.enteredExisting)return;if(lil(e))return m;let{vcsCopy:n,realPath:d}=e;if(n?.madeBy!=="mod"||d===void 0)return;let t={path:d,name:n.name,vcs:n.vcs};return WK.get()?.isHooked("vcs.release",t,r)?void 0:_ca}function Pzo(e){let{worktreePath:r,originalCwd:n,realPath:d,vcsCopy:t}=e,o=K$(n)?r:n,a={from:o,realPath:d,agentId:void 0};if(t?.madeBy==="mod")return{worktreePath:r,hookBased:!0,copy:t,...a};let i={worktreePath:r,worktreeBranch:e.worktreeBranch,headCommit:UL(String(e.originalHeadCommit))?e.originalHeadCommit:void 0,baseChangeset:e.originalChangeset,sessionDir:o,hookBased:e.hookBased};return{...i,copy:t??{madeBy:"core",name:e.worktreeName,...Asn(i)},...a}}function Ozo(e,r){if(e.enteredExisting)return;let n=Pzo(e),d=n.realPath?aRt(n,r):void 0,t=n.copy.madeBy==="mod";if(d===void 0)return t?async()=>({unknown:"a mod made it, and no loaded mod reads it"}):void 0;return async()=>{let{answer:o,isCores:a}=await d();if(a&&(o.unknown===q7r||o.unknown===T8o))return{unknown:o.unknown};if(a&&!t)return;if(o.unknown!==void 0)return{unknown:a?"a mod made it, and no mod read it":`a mod said \u201C${oDe(o.unknown)??""}\u201D`};let i=o.changes.length,{unpublished:s,revision:c}=o,u=[i>0&&`${i} uncommitted ${O(i,"file")}`,s>0&&`${s} unpublished ${O(s,"revision")}`].filter(Boolean).join(" and "),f=s===0&&c!==void 0&&c!==n.copy.revision;if(t)return u===""&&e[mEs]?{unknown:T8o}:{changedFiles:i,unpublished:s,held:u,isMoved:f};if(u!=="")return{unknown:`a mod counts ${u}`};return f?{unknown:"a mod says work was recorded from it"}:void 0}}
+export{boo,_ca,SPn,oDe,koo,Pzo,Ozo};
+ // @bun @bytecode
+// (c) Anthropic PBC. All rights reserved. Use is subject to the Legal Agreements outlined here: https://code.claude.com/docs/en/legal-and-compliance.
+
+// Version: 2.1.337
+var hXl="claude-cloud-trash",eGr=".claude-cloud-trash",gXl=".gitignore";
+export{hXl,eGr,gXl};
+ // @bun @bytecode
+// (c) Anthropic PBC. All rights reserved. Use is subject to the Legal Agreements outlined here: https://code.claude.com/docs/en/legal-and-compliance.
+
+// Version: 2.1.337
+import{d}from"

@@ -1,0 +1,6 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-22yrnm34.js
+// Offset: 229364066
+// Region: 229364096 to 229364982
+
+")).safeWireMessage}catch{bt=null}let vt=bt?bt(d(it),"(error detail withheld: it contains control or invisible characters)"):"(error detail unavailable)",Wt=bt?bt(`The session's working directory is ${ue()}.`,"The session stayed in its previous working directory."):"The session stayed in its previous working directory.";La("set_cwd",d(it)),un(te,`set_cwd: relocation failed \u2014 ${uje(e,vt,"(error detail withheld)")}. ${uje(e,Wt,"The session stayed in its previous working directory.")}`)}}else if(te.request.subtype==="claim_session"){let _e=te.request;async function it(bt,vt){let Wt=await U.startDeferredMcpServers?.(new Set([...E().mcp.clients.map((At)=>At.name),...kr.clients.map((At)=>At.name),...Object.keys(kr.configs)]),bt,vt);Ci.noteServersStartedSinceKick(Wt??[],{waitByName:!1})}try{let{handleClaimSessionRequest:bt,startHeldPluginServersAfterRefresh:vt}=await import("

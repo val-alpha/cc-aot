@@ -1,0 +1,12 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-nfqb3vnf.js
+// Offset: 193962484
+// Region: 193962514 to 193963939
+
+";function n(){return VQs(void 0)||ufo()||r.CLAUDE_CHROME_CLASSIFIER_FLOOR===!0||K2(fe("policySettings")??{})}function f(){try{if(!n())return KA("PermissionRequest")==="none"&&!bh()&&(wo().settingsChangesUnfinished??0)===0&&vnt()}catch(o){if(!Ne(o))i(o)}return lFe().lifts=void 0,!1}function D$l(){if(r.CLAUDE_CODE_EVEN_MORE_DANGEROUSLY_SKIP_PERMISSIONS&&!r.CLAUDE_CODE_CHILD_SESSION&&!FFe()&&!0&&!n())lFe().lifts=f}function t(){if(!r.CLAUDE_CODE_EVEN_MORE_DANGEROUSLY_SKIP_PERMISSIONS||lFe().lifts===void 0)return[];try{return(uM()?.PreToolUse??[]).map((o)=>_(o))}catch(o){return i(o),lFe().lifts=void 0,[]}}function L$l(o){let e=t();o();let s=new Set(e.length>0?t():[]);if(e.some((m)=>!s.has(m)))lFe().lifts=void 0}function bBs(o){return lFe().lifts!==void 0&&(o.mode==="bypassPermissions"||o.isBypassPermissionsModeAvailable)?"CLAUDE_CODE_EVEN_MORE_DANGEROUSLY_SKIP_PERMISSIONS is set. In bypass permissions mode, once managed settings and plugin hooks have loaded, Claude in Chrome actions in any Chrome connected to your account can run without auto mode's safety check, a permission prompt, or the Chrome extension's site permissions. If you didn't set it, check your shell profile.":void 0}
+export{D$l,L$l,bBs};
+ // @bun @bytecode
+// (c) Anthropic PBC. All rights reserved. Use is subject to the Legal Agreements outlined here: https://code.claude.com/docs/en/legal-and-compliance.
+
+// Version: 2.1.337
+import{xe}from"

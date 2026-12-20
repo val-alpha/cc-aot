@@ -1,0 +1,7 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-yhbdfnv1.js
+// Offset: 194091676
+// Region: 194091706 to 194092973
+
+"),W=await new Response(Bun.stdin.stream()).text(),b=W.length<=524288?qe(W,!1):null;if(b===null)return await rn("cli_edit_hook","stdin_not_json"),Ss("claude edit-hook: stdin is not a JSON edit");let D=await s(b,g);if(!D.ok)return process.stdout.write(_(D)+`
+`),await rn("cli_edit_hook",D.code),Ss(D.error);return await qr("cli_edit_hook"),tE('{"ok":true}')}))}var Dn="`claude project purge` is now `claude purge`",Ir="Delete a project's Claude Code data (transcripts, tasks, file history, and its entry in ~/.claude.json) from this computer only";function Pr(o,e){Dr(o,e,!1);let g=o.command("project",{hidden:!0}).description(Dn).configureHelp(zye());return Dr(g,e,!0),g}function Dr(o,e,g){o.command("purge [path]",{hidden:g}).description(g?`${Dn}. ${Ir}`:Ir).allowExcessArguments(g).option("--dry-run","List what would be deleted without deleting anything").option("-y, --yes","Skip confirmation prompt").option("-i, --interactive","Ask before deleting each item").option("--all","Delete data for every project (can't be used with [path])").action(e(async(C,E,s)=>{if(g)F1(`${Dn}. The old name still works for now.`),await Rl("tengu_dead_probe_project_purge_alias",{yes:s.yes===!0}).catch((D)=>i(L(D)));let{purgeProjectHandler:W,purgeStoppedByError:b}=await import("

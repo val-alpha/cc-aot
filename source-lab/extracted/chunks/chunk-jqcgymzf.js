@@ -1,0 +1,11 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-jqcgymzf.js
+// Offset: 244366220
+// Region: 244366250 to 244368382
+
+")]),{customSystemPrompt:p,appendSystemPrompt:f}=e.options,u=await Zxt(e),{defaultSystemPrompt:y,userContext:C,systemContext:g}=await s({session:e.session,tools:u,mainLoopModel:e.modelFacts.model,customSystemPrompt:p,excludeDynamicSections:e.options.excludeDynamicSections,cacheBreakerPhrase:e.options.cacheBreakerPhrase,analysisOnly:!0,storageV5:e.storageV5,credentials:e.credentials}),h=n(o(r(p,y),{model:e.modelFacts.model,tools:u,mcpClients:e.options.mcpClients,appendSystemPrompt:f,analysisOnly:!0})),i=e.messages.filter((t)=>!JO(t)),d=i.at(-1),_=ho(d?.type==="assistant"&&d.message.stop_reason===null?i.slice(0,-1):i);return{systemPrompt:h,userContext:C,systemContext:g,toolUseContext:e,forkContextMessages:_,advisorModel:e.getAdvisorSetting()}}var P="/recap only runs when you ask for it yourself in this session: from the terminal, the Claude app or claude.ai/code, or over Remote Control. A message relayed from Slack, Teams or a project thread, or sent by a scheduled task or another program, can't request it.",B=async(e,l)=>{if(!lRe(l)&&S("tengu_playful_hare",!0))return{type:"text",value:P};let s=!1,n=!1,r=await tqn(()=>x1o(l.abortController.signal,async()=>{try{let o=await k(l);return s=o!==null,o}catch(o){throw n=!0,o}}));switch(r.kind){case"ok":if(r.capped)a("recap_command","capped",{fallback_params:s});else c("recap_command",{fallback_params:s});return{type:"text",value:r.text};case"api-error":return m("recap_command","api_error",{fallback_params:s}),{type:"text",value:r.text,outcome:{kind:"failed"}};case"no-turn":return{type:"text",value:"Nothing to recap yet \u2014 send a message first."};case"aborted":return{type:"text",value:"Recap cancelled."};case"failed":return m("recap_command",n?"fallback_rebuild_failed":"failed",{fallback_params:s}),{type:"text",value:"Couldn't generate a recap. Run with --debug for details.",outcome:{kind:"failed"}}}};export{B as call};
+ // @bun @bytecode
+// (c) Anthropic PBC. All rights reserved. Use is subject to the Legal Agreements outlined here: https://code.claude.com/docs/en/legal-and-compliance.
+
+// Version: 2.1.337
+import{Goo,zoo,Igc,Dre,yua,EPc,Sua,vPc}from"

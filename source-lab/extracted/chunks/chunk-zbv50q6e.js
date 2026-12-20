@@ -1,0 +1,12 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-zbv50q6e.js
+// Offset: 237398383
+// Region: 237398413 to 237399626
+
+";function KLo(e,f,u,o){let t={};for(let n of e){let i=u[n],r=A7n(Nr(f,n)??"");if(r===""){if(i?.sensitive===!0&&Nr(o??{},n)!==void 0)continue;if(i?.type==="number")continue;if(i?.required!==!0&&Nr(o??{},n)===void 0)continue}let p=Nr(o??{},n);if(i?.type==="string"&&i.multiple===!0&&Array.isArray(p)&&r===A7n(String(p)))t[n]=p;else if(i?.type==="number"){let s=Number(r);t[n]=Number.isNaN(s)?r:s}else if(i?.type==="boolean"){let s=Ken(r);if(s!==void 0)t[n]=s}else t[n]=r}return t}function VLo(e,f){let u={};for(let o of Object.keys(e)){let t=e[o],n=t?.sensitive===!0?void 0:Nr(f??{},o),i=T7n(t);if(t?.type==="boolean"){u[o]=String(Y4s(Nr(f??{},o)??t.default));continue}u[o]=i===void 0?n===void 0?"":String(n):[n,t?.default].find((r)=>typeof r==="string"&&i.includes(r))??i[0]??""}return u}function T7n(e){if(e?.type==="boolean")return d;return e?.type==="string"&&e.multiple!==!0?e.options:void 0}var d=["true","false"];function A7n(e){return(e.split(/\r\n|\r|\n/,1)[0]??"").trim()}
+export{KLo,VLo,T7n,A7n};
+ // @bun @bytecode
+// (c) Anthropic PBC. All rights reserved. Use is subject to the Legal Agreements outlined here: https://code.claude.com/docs/en/legal-and-compliance.
+
+// Version: 2.1.337
+import{Fn}from"

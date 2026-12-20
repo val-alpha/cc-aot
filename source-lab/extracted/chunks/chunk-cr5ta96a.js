@@ -1,0 +1,6 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-cr5ta96a.js
+// Offset: 214511228
+// Region: 214511258 to 214512147
+
+";var h=["default","reset","none","gray","grey"],A=5000;async function Vxc(i,e,r){return i(await B4s(r,e),{display:"system"}),null}async function B4s(i,e){if(Ru())return"Cannot set color: This session is a teammate. Teammate colors are assigned by the team leader.";let r=i?.trim()??"",o=r===""?dC[Math.floor(Math.random()*dC.length)]:r.toLowerCase(),n=h.includes(o);if(!n&&!dC.includes(o)){let t=dC.join(", ");return`"${o}" isn't an available color. Options: ${t}, default`}let S=j(),C=Yf(),d=n?"default":o,f=n?void 0:o,u=mF("sessionRecord");if(!u)await zYo(S,d,C,e.storageV5);e.setAppState((t)=>aTt(t,{color:f}));let m=n?"Session color reset to default":`Session color set to: ${o}`;if(u){l("tengu_agent_color_set",{});let t=sr()?.sessionId;if(!t||!mc()||pt())return`${m} on this screen only: this terminal can't save it to the cloud session.`;let{updateSessionColorTag:v}=await import("

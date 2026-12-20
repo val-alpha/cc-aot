@@ -1,0 +1,6 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-g0z28kr5.js
+// Offset: 197624127
+// Region: 197624157 to 197625275
+
+");if(a())return{lines:[],hasHardFailure:!1}}R8s();let f=n?.pendingUserModel?.trim(),d=A7o(f),i=uws(d),s=jNe(),u=C7o(f!==void 0,i,s,eu());switch(Ee()){case"bedrock":return{lines:await b(u),hasHardFailure:!1};case"vertex":return{lines:await D(u),hasHardFailure:!1};case"mantle":{let a=!1;if(s!==null){let e=Kt(s.trim().toLowerCase());a=!(e==="opus"||e==="best"||yt(e)===yt(li[PKn].firstParty))&&g5t()}let o=i!=null&&i!==""||eu()!=null||a;return T(o)}case"foundry":{let a=b_a("foundry"),o=a&&Rin(u,a);if(o&&!c(o.envVar))_(o.envVar,o.value);return{lines:[],hasHardFailure:!1}}default:return{lines:[],hasHardFailure:!1}}}function k(n,f){let d=[];for(let i of n)HEl(i.candidate),l(f==="bedrock"?"tengu_bedrock_default_fallback":"tengu_vertex_default_fallback",{tier:p(i.tier??"default"),default_key:w("document_default"),fallback_key:w("tier_default"),cross_tier:w("false")}),d.push(`Default model: ${i.name} not available on this account \u2014 not used as this session's default`);return d}async function b(n){let{checkBedrockDefaultAvailability:f,checkBedrockDocumentDefaults:d,seedEnvDefaultForUserPin:i}=await import("

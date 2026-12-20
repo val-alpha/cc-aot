@@ -1,0 +1,6 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-y8yq5d7q.js
+// Offset: 189643378
+// Region: 189643408 to 189644275
+
+")]),Ut=rn(s.url),_n=await AIt(s.url)!==null,un=_n?null:Ut;if(Ut!==null&&_n)z=[Wt(Ut)];if(un!==null){let En=Zo();if(En!==void 0)return En.end("tool_not_runnable"),{behavior:"deny",message:Rno,decisionReason:{type:"other",reason:"artifact_link"}};let Ln=Wt(un);z=[Ln,Dt(un)];let Gn={prompt:s.prompt},xo=h.permissions(),Fo=(Bo)=>({behavior:"deny",message:`Fetching this artifact is blocked by your ${Pt(Bo.ruleValue.toolName)} deny rule (${Pt(xn(Bo.ruleValue))}).`,decisionReason:{type:"rule",rule:Bo}}),uo=(Bo)=>Z?.({forcedBy:Bo})??{behavior:"ask",message:`Claude wants to fetch the artifact at ${Ln} \u2014 your ${Bo.ruleValue.toolName} ask rule covers this artifact read`,decisionReason:{type:"rule",rule:Bo},suppressAlwaysAllowRule:!0},co=mn(xo,un,s.url,"deny",Gn);if(co!==null)return Fo(co);if(await s6r(h.tools,xo)){U=Ln;let Bo=await xno(s.url),Yo=(await import("

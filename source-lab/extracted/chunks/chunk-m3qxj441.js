@@ -1,0 +1,12 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-m3qxj441.js
+// Offset: 203877559
+// Region: 203877589 to 203879912
+
+")).holdSettingsBesideAHelper;if(h)return o;return r=f((b,_)=>n?void n.push([b,_]):v(b,_)),S=Ht(async()=>r?.end()),g(v),u});return y.then(()=>{if(r!==void 0)c("attach_settings_held_beside_helper")},(u)=>{m("attach_settings_held_beside_helper","hold_failed"),g(s),t(`[deviceBind] attach could not hold the settings beside the session's helper: ${d(u)}`)}).catch(()=>{}),{binding:y.catch(()=>o),kept:y.then(()=>!0,()=>!1),end:()=>{h=!0,S?.(),r?.end()}}}function NGi(e){let i=e.binding.catch((n)=>(t(`[deviceBind] attach binding failed unexpectedly: ${d(n)}`),{status:"disabled"})),o=!1,s;return i.then((n)=>{if(o||n.status!=="bound"||!nlt(n.toolHostLink))return;s=(e.startRegistration??nDo)({sessionId:e.sessionId,getAccessToken:e.getAccessToken,orgUuid:e.orgUuid,getDeviceId:()=>n.deviceId,cloudClient:e.cloudClient,storageV5:e.storageV5,...e.dirSync!==void 0&&{dirSync:e.dirSync},...e.folderRelation!==void 0&&{folderRelation:e.folderRelation},...e.onNotice&&{onNotice:e.onNotice},...e.servedSettingsChanged&&{servedSettingsChanged:e.servedSettingsChanged},...e.deviceMcpQuestion&&{deviceMcpQuestion:e.deviceMcpQuestion},...e.lentMcpServers&&{lentMcpServers:e.lentMcpServers}})}).catch((n)=>{t(`[deviceBind] attach could not start the device registration: ${d(n)}`)}),{announceSettled:(n)=>s?.announceSettled(n),serving:i.then(()=>s?.serving),notice:i.then((n)=>n.status==="unbound"?{text:UZr(n.reason),toast:!0}:n.status==="created_unbound"?{text:$Zr(n.reason),toast:!0}:n.status==="bound"&&e.toolServingOn&&!nlt(n.toolHostLink)?uvd(n.toolHostLink):void 0),stop:async()=>{o=!0,await s?.stop()},heldServedCall:(n)=>s?.heldServedCall(n)??hSe}}function D(e){return l("tengu_device_bind_attach",{outcome:p(e)}),a("device_bind_attach",e),{status:"unbound",reason:e}}function A(e,i){if(l("tengu_device_bind_attach",{outcome:p(e)}),e==="session_unreadable")a("device_bind_attach",e);else m("device_bind_attach",e);return t(`[deviceBind] attach could not check the session's binding (${e}): ${d(i)}`),{status:"unbound",reason:e}}
+export{PGi,OGi,lAc,IGi,MGi,DGi,SLs,dAc,LGi,HGi,NGi};
+ // @bun @bytecode
+// (c) Anthropic PBC. All rights reserved. Use is subject to the Legal Agreements outlined here: https://code.claude.com/docs/en/legal-and-compliance.
+
+// Version: 2.1.337
+import{PGi,OGi,lAc,IGi,MGi,DGi,SLs,dAc,LGi,HGi,NGi}from"

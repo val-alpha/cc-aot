@@ -1,0 +1,7 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-hh7zrgt2.js
+// Offset: 225333634
+// Region: 225333664 to 225334742
+
+"),oe=W();if(oe!==void 0)return U(oe,B);let H=await Ne(a.sessionId,he(g,V.map((i)=>i.file_name),o),F,V,ee.hopChain,void 0,o.credentials,void 0,!1,{signal:D,mayStillSend:()=>W()===void 0});if(!H.ok){let m=o.tools.some((I)=>mt(I,yc))?` Call ${yc} to see who is reachable now.`:"",S=ve(H)?a.byName?` \u2014 that session may have ended, been archived, or disconnected.${m}`:` \u2014 the peer session may have ended or restarted, so this bridge ID is stale.${m}`:"";return U(`${Ie(a.label,H,S)}${H.mayHaveArrived&&a.previouslyPinned?`
+${ECn}`:""}`,B,H.mayHaveArrived)}if(Z(!0,V.length),a.pin)kCn(o.setSendMessagePins,a.pin.displayName,a.pin);let $e=_e(H,{sessionId:a.sessionId,kind:te,name:a.byName?a.label:void 0});return{data:{success:!0,message:`${V.length} ${O(V.length,"file")} \u2192 ${a.label}${a.identityNote??""}${a.contestedNote??""}${$e?`${NUo(!0).display} Silence is not agreement.`:""}`,msg_id:H.msgId,files:B}}}}}});async function Be(e){let r=VS();if(!(r?.restricted||rue())||!f3())return;let c=r?.restricted?r:Bz(),{registeredLivePeerForSocket:o}=import.meta.require("

@@ -1,0 +1,16 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-tjwexraj.js
+// Offset: 202091224
+// Region: 202091254 to 202092581
+
+";import{homedir as s}from"os";import{dirname as v,join as n,resolve as C}from"path";function a(){let e=r.SHELL||"",i=s(),l=n(i,".claude");if(e.endsWith("/zsh")||e.endsWith("/zsh.exe")){let o=n(l,"completion.zsh");return{name:"zsh",rcFile:n(i,".zshrc"),cacheFile:o,completionLine:`[[ -f "${o}" ]] && source "${o}"`,shellFlag:"zsh"}}if(e.endsWith("/bash")||e.endsWith("/bash.exe")){let o=n(l,"completion.bash");return{name:"bash",rcFile:n(i,".bashrc"),cacheFile:o,completionLine:`[ -f "${o}" ] && source "${o}"`,shellFlag:"bash"}}if(e.endsWith("/fish")||e.endsWith("/fish.exe")){let o=r.XDG_CONFIG_HOME||n(i,".config"),c=n(l,"completion.fish");return{name:"fish",rcFile:n(o,"fish","config.fish"),cacheFile:c,completionLine:`[ -f "${c}" ] && source "${c}"`,shellFlag:"fish"}}return null}async function k4i(){return}function m(e){let{cmd:i,prefixArgs:l}=Xc();return vt(i,[...l,"completion",e.shellFlag,"--output",e.cacheFile])}
+export{k4i};
+ // @bun @bytecode
+// (c) Anthropic PBC. All rights reserved. Use is subject to the Legal Agreements outlined here: https://code.claude.com/docs/en/legal-and-compliance.
+
+// Version: 2.1.337
+ // @bun @bytecode
+// (c) Anthropic PBC. All rights reserved. Use is subject to the Legal Agreements outlined here: https://code.claude.com/docs/en/legal-and-compliance.
+
+// Version: 2.1.337
+import"

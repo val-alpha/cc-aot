@@ -1,0 +1,6 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-z4wt3kte.js
+// Offset: 197625275
+// Region: 197625305 to 197626470
+
+"),s=i(n);if(s&&!c(s.envVar))_(s.envVar,s.value);let[u,a]=await m("bedrock",f,d),o=[];for(let e of u){if(c(e.envVar))continue;if(process.env[e.envVar]=e.fallbackBedrockId,Svo(e.envVar,e.fallbackBedrockId),e.tier==="sonnet")XZa("bedrock",e.fallbackBedrockId,LLe);if(e.tier==="haiku"){if(!c("ANTHROPIC_DEFAULT_HAIKU_MODEL"))r.set("ANTHROPIC_DEFAULT_HAIKU_MODEL",e.fallbackBedrockId)}if(e.crossTier)r.set("ANTHROPIC_DEFAULT_OPUS_MODEL_NAME",e.fallbackName),r.set("ANTHROPIC_DEFAULT_OPUS_MODEL_DESCRIPTION",`Opus unavailable \u2014 using ${e.fallbackName}`);l("tengu_bedrock_default_fallback",{tier:p(e.tier),default_key:e.documentTargetId?w("document_target"):p(e.defaultKey),fallback_key:p(e.fallbackKey),cross_tier:w(e.crossTier?"true":"false")}),o.push(e.crossTier?`${_4[e.tier]}: ${e.defaultName} not available \u2014 using ${e.fallbackName}. Enable ${e.defaultName} in the Bedrock console to upgrade.`:`${_4[e.tier]}: ${e.defaultName} not available \u2014 using ${e.fallbackName} for this session`)}return o.push(...k(a,"bedrock")),o}async function D(n){let{checkVertexDefaultAvailability:f,checkVertexDocumentDefaults:d,seedEnvDefaultForUserPin:i}=await import("

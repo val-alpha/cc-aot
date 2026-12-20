@@ -1,0 +1,12 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-nmh0f5ad.js
+// Offset: 180973958
+// Region: 180973988 to 180976372
+
+");r=p(e),o.set(e,r)}let{skillRoot:n,getPromptForCommand:s}=r;pMt(e.hooks??{},t);let a={type:"prompt",name:e.name,description:typeof e.description==="function"?"":e.description,menuDescription:typeof e.menuDescription==="function"?void 0:e.menuDescription,listingDescription:typeof e.listingDescription==="function"?void 0:e.listingDescription,aliases:e.aliases,hasUserSpecifiedDescription:!0,allowedTools:e.allowedTools??[],getAllowedTools:e.getAllowedTools,disallowedTools:e.disallowedTools??[],argumentHint:typeof e.argumentHint==="function"?void 0:e.argumentHint,whenToUse:typeof e.whenToUse==="function"?void 0:e.whenToUse,subcommands:e.subcommands,subcommandsBareOnly:e.subcommandsBareOnly,model:e.model,disableModelInvocation:typeof e.disableModelInvocation==="function"?!0:e.disableModelInvocation??!1,disableBridgeInvocation:e.disableBridgeInvocation,userInvocable:e.userInvocable??!0,terminalOriented:e.terminalOriented,argsMayContainSlashCommands:e.argsMayContainSlashCommands,contentLength:0,source:"bundled",loadedFrom:"bundled",hooks:e.hooks,context:e.context,getContext:e.getContext,agent:e.agent,background:e.background,formatForegroundForkResult:e.formatForegroundForkResult,skillRoot:n,isEnabled:e.isEnabled??(()=>!0),policyGate:typeof e.policyGate==="function"?void 0:e.policyGate,requires:e.requires,isHidden:e.rowFromHost||!(e.userInvocable??!0),rowFromHost:e.rowFromHost,userFacingName:e.userFacingName,progressMessage:e.progressMessage??"running",getPromptForCommand:s,getEffort:e.getEffort,getDefaultEffort:e.getDefaultEffort,onUserTypedArgs:e.onUserTypedArgs,getArgumentCompletions:e.getArgumentCompletions,enterTakesArgumentCompletion:e.enterTakesArgumentCompletion};return _ot(a,"description",e.description),_ot(a,"menuDescription",e.menuDescription),_ot(a,"listingDescription",e.listingDescription),_ot(a,"argumentHint",e.argumentHint),_ot(a,"whenToUse",e.whenToUse),Ips(a,"disableModelInvocation",e.disableModelInvocation),Dps(a,e.policyGate),Mps(a,e.isHidden),a}
+export{TWe,Rmi,Pgo,yBn,Ser,Ogo,xmi,qwc,OQ,Ywc,Xwc,F0e,NPt,SBn,nWa,oWa,rWa,Pmi,Xss,wer,wBn,Omi,ZI,FPt,sWa,ber,Whe,sie,iie,Imi,T_,sf,iWa,$Pt,Fdn,aA,Mmi,ker,AWe,Jss,U0d,Dmi,lht,B0d,aWa};
+ // @bun @bytecode
+// (c) Anthropic PBC. All rights reserved. Use is subject to the Legal Agreements outlined here: https://code.claude.com/docs/en/legal-and-compliance.
+
+// Version: 2.1.337
+import{hOo}from"

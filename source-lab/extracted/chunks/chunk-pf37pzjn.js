@@ -1,0 +1,14 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-pf37pzjn.js
+// Offset: 225684434
+// Region: 225684464 to 225684875
+
+";var o=48;function jUo(r){return m5(Rdt(r)).replace(/[\s\u2800]+/g," ").trim()}function GHr(r,t){let n=ju(jUo(t),o,{hard:!0,trim:!0}).split(`
+`);return[r,...n.map((i)=>`\u2502 ${i}`)].join(`
+`)}
+export{jUo,GHr};
+ // @bun @bytecode
+// (c) Anthropic PBC. All rights reserved. Use is subject to the Legal Agreements outlined here: https://code.claude.com/docs/en/legal-and-compliance.
+
+// Version: 2.1.337
+import"

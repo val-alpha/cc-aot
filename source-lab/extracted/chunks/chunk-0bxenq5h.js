@@ -1,0 +1,6 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-0bxenq5h.js
+// Offset: 249588509
+// Region: 249588539 to 249589604
+
+"),g=await p({mount_path:a,force:c,connector_checks_made:d,browser_checks_made:h,...on().safeParse(s).success&&{asks_mount:!0}},l);return g.ok?{summary:"staged",output:{...y(g),...g.standing_vs_placed_code!==void 0&&{standing_vs_placed_code:g.standing_vs_placed_code}}}:{summary:"not staged",output:g}}var je="WorkspaceDiffForRemote",rn=30000,sn={perFileMs:2000,totalMs:6000},an=f(()=>Le({permission_context:l4()})),Ka=f(()=>u({answer:YYd().omit({next:!0}).refine((e)=>{let o=0;for(let s of[...e.diff?.hunks??[],...e.diff?.uncommittedHunks??[]])for(let a of s.hunks)for(let c of a.lines)o+=c.length;return o<=wFt&&Buffer.byteLength(_(e))<=wFt}).optional()}));async function Vt(e,o,s){if(Oe(e)&&xK(e.permission_context))throw Error("permission_context is too large");return ln(an().parse(e),o,s)}var ln=$a(1,cn);async function cn({permission_context:e},o,s){o.throwIfAborted(),s.callerGone?.throwIfAborted();let a=s.launchPermissionContext&&Jbt(s.launchPermissionContext);if(!a)return{summary:"read denied",output:{}};let{buildWorkspaceDiffResponse:c}=await import("

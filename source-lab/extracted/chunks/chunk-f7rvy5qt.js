@@ -1,0 +1,6 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-f7rvy5qt.js
+// Offset: 195711891
+// Region: 195711921 to 195713132
+
+"),l=o.liveToolHostChecks(k.dir,S),E=o.liveToolHostSwitches({dir:k.dir,checks:l,isOfferingFolder:()=>G?.getToolHostAdvert().kind==="advertise",hasAccessToken:()=>Boolean(g())}),O,F=!1;G=await o.watchToolHostAdvert({log:p,checks:l,refuse:o.helperRefusal,onVerdict:(fe)=>{if(O!==void 0&&o.isSwitchedOffRemotely(fe))O.sweep("gate_off").catch((K)=>i(L(K)))}}),s=(fe)=>{try{O=o.buildToolHostWorkHandler({folder:k.dir,switches:E,...fe,onLiveCountChange:(K)=>H({type:"rc_serving_tools",count:K})},{unattendedGrant:void 0,withoutShellSecrets:!1})}catch(K){i(L(K))}return O};let Q;y=async()=>{if(O!==void 0)Q??=o.sweepToolHostForShutdown(O);await Q},r.addEventListener("abort",()=>void y?.(),{once:!0})}catch(o){i(L(o))}let R=!1;try{await N({dir:k.dir,name:k.name,spawnMode:k.spawnMode,capacity:k.capacity,permissionMode:k.permissionMode,createSessionOnStart:k.createSessionOnStart,getAccessToken:g,onAuth401:h.reportAuth401,log:p,storageV5:m,credentials:S,onBusyChange:U,persistActiveSessionsOnShutdown:se,awaitShutdownCause:de,getToolHostAdvert:G?.getToolHostAdvert,createToolHostHandler:s},r)}catch(o){if(!(o instanceof re))throw o;p(o.message),R=!0}finally{await y?.();let{cleanupSessionPluginCache:o}=await import("

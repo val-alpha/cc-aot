@@ -1,0 +1,12 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-1pmp4jw6.js
+// Offset: 186403129
+// Region: 186403159 to 186405175
+
+";function jsn(){if(!Zi())return!1;return yyt()}function i(){return!s()&&jsn()&&!pe()&&S("tengu_c4e_slash_upsell",!1)}swd({isC4EUpsellCommandEnabled:i});function t(){try{return ll().source==="none"&&Km({skipRetrievingKeyFromApiKeyHelper:!0}).source==="none"}catch{return!1}}function o(e){if(e.managedDisabled?.isDisabled())return{variant:"policy_disabled",value:e.managedDisabled.reason};if(t()){let n=IN();return{variant:"signed_out",value:n===void 0?`/${e.name} requires a claude.ai subscription. Run /login to sign in with your claude.ai account.`:mDt(n,`/${e.name} can't be used`,{needs:`/${e.name} needs`,toUse:"To use it"})}}return{variant:"c4e",value:`/${e.name} is available with Claude for Enterprise \u2014 ask your admin about migrating from API-key access.`}}function a(e){return{type:"local",name:e.name,aliases:e.aliases,description:`${e.description} \u2014 available with Claude for Enterprise`,isEnabled:i,isHidden:!0,supportsNonInteractive:!1,load:()=>Promise.resolve({call:async()=>{let{variant:n,value:r}=o(e);return l("tengu_c4e_slash_upsell_shown",{command:p(e.name),variant:p(n)}),{type:"text",value:r}}})}}function s(){return Ot()}var aOa=[a({name:"ultraplan",description:"A cloud session drafts a plan you can edit and approve"}),a({name:"ultrareview",description:"Find and verify bugs in your branch using a cloud session"}),a({name:"teleport",aliases:["tp"],description:"Resume a cloud session here"}),a({name:"remote-control",aliases:["rc"],description:"Control this session from your phone or claude.ai/code",managedDisabled:{isDisabled:()=>JY(),reason:rie}}),a({name:"schedule",aliases:["routines"],description:"Create and manage scheduled tasks that run in the cloud"}),a({name:"autofix-pr",description:"Monitor and autofix any issues with the current PR"})];
+export{jsn,aOa};
+ // @bun @bytecode
+// (c) Anthropic PBC. All rights reserved. Use is subject to the Legal Agreements outlined here: https://code.claude.com/docs/en/legal-and-compliance.
+
+// Version: 2.1.337
+import{d,k,Y}from"

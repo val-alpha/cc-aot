@@ -1,0 +1,6 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-kcwevhzy.js
+// Offset: 203942996
+// Region: 203943026 to 203943952
+
+");return Be({sessionId:o,boundDeviceUuid:y.then((te)=>te.status==="bound"?te.deviceId:void 0,()=>{return}),isOnSelfHostedRunner:f.then(qes,()=>!1),storageV5:n?.storageV5,credentials:n?.credentials,signal:V.signal,...P9(h)?{launchConsent:h,isProjectSynced:pqr(s),isProjectStillSynced:async()=>BVo(s)&&lAt(!0,s?.gitRoot)}:h&&{launchConsent:h}})})().catch((e)=>{t(`[attachRemote] settings re-send could not start: ${d(e)}`,{level:"warn"});return}),[Fe,G,{handle:Ie,elsewhere:K,maybeElsewhere:z,lookup:X},J,Me,Q]=await Promise.all([ce(u.cwd,n?.storageV5).then(le),ye,R,Ne,Oe,null]);if(!Me)throw l("tengu_remote_attach_session_rejected",{reason:w("settings_not_kept")}),new A(Ee,"cloud attach refused: the copies of the settings could not be kept beside a helper","settings_not_kept");he(G);let i=pe(G),Z=i?.messages??[];F.hasRemoteReplyChannel=!1,F.workerInventory=i?.lastWorkerInventory??null;let I=cC()&&!n?.viewerOnly?import("

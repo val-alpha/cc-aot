@@ -1,0 +1,12 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-bgp878je.js
+// Offset: 208514405
+// Region: 208514435 to 208516557
+
+";import{isIP as m}from"net";import{hostname as d}from"os";async function SKi(e){return avn(e)&&await wKi(e)}function avn(e){return j8e(e)&&e.errorCode!==void 0&&(e.config.type==="claudeai-proxy"?i(nMn(e.config)):(e.config.type==="http"||e.config.type==="sse")&&i(e.config.url))&&!Hrc()&&S("tengu_smooth_lark",!0)===!0}async function wKi(e){try{return await p(e)&&await a(e,lX)}catch(r){return s(r),!0}}async function XRr(e){try{return await a(e,y)&&await a(e,lX)&&await p(e)&&avn(e)}catch(r){return s(r),!1}}async function p(e){try{let r=await f(e);return r?.scope===e.config.scope&&l(e.name,r)===l(e.name,e.config)}catch(r){return s(r),!1}}function l(e,r){return Qr(e,{...r,...rni(r)})}async function f({name:e,config:r}){let{scope:n,pluginSource:o}=r;switch(n){case"claudeai":return _6e()?null:r;case"dynamic":if(JDt(r))return r;if(l_())return null;if(o===void 0)return PN()?null:r;return bdo(e,r)||Pge("skills",{source:"plugin",plugin:o})||XOe(r)&&qte()?null:Zva(e);default:return tN(e)}}async function y(){let e=await or().readAsyncStrict?.(void 0,{inaccessibleAs:"failureIfTransient",unreadableFileAs:"failure",unparsableEntryAs:"failure"});if(e===Di)throw Object.assign(Error("It could not be read"),{code:"READ_FAILED"});return e?.mcpOAuth}function s(e){t(`[mcp] A reconnect could not read the credential store or the server's entry: ${zp(e)}`,{level:"warn"})}async function a({name:e,config:r},n){if(r.type!=="http"&&r.type!=="sse")return!0;if(r.oauth?.xaa)return!1;let o=(await n())?.[Ef(e,r)];if(!o)return!0;let c=o.discoveryState,u=c?.authorizationServerMetadata;return!Cz()&&!r.oauth?.authServerMetadataUrl&&i(c?.authorizationServerUrl)&&(u===void 0||i(u.token_endpoint))}function i(e){let r=typeof e==="string"?URL.parse(e):null;if(r?.protocol!=="https:")return!1;let n=r.hostname.replace(/\.+$/,"");return m(n.replace(/^\[|\]$/g,""))===0&&!vG(n)&&!sNn(n)&&!Ufo(Be(n,"."),d())}
+export{SKi,avn,wKi,XRr};
+ // @bun @bytecode
+// (c) Anthropic PBC. All rights reserved. Use is subject to the Legal Agreements outlined here: https://code.claude.com/docs/en/legal-and-compliance.
+
+// Version: 2.1.337
+import{E}from"

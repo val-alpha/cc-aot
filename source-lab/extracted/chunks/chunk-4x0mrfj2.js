@@ -1,0 +1,12 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-4x0mrfj2.js
+// Offset: 206571213
+// Region: 206571243 to 206572403
+
+";import{randomUUID as r}from"crypto";var n="You can continue now. Continue the task you were working on when the usage limit was reached; do not repeat work that is already complete.";function d6l(e){return e===n}function cAe(){return Ot()&&gn()?.billingType!=="usage_based"&&Cs()&&za()&&!Wn()&&!Gt()}function een(e){return Dx(e)&&e.rateLimitType==="five_hour"&&cAe()}var o=["five_hour","seven_day","seven_day_overage_included","seven_day_opus","seven_day_sonnet"];function rjo(e){return Dx(e)&&e.rateLimitType!==void 0&&o.includes(e.rateLimitType)&&cAe()}function c6l(e,i=Date.now()){let t=e.rateLimitType;return e.status==="rejected"&&t!==void 0&&t!=="five_hour"&&o.includes(t)&&(e.resetsAt===void 0||e.resetsAt*1000>i)?t:void 0}function Kdt(){return oUr(Po(),tI())}function Vdt(){MP({agentId:dt(),mode:"prompt",priority:"later",value:n,uuid:r(),origin:{kind:"auto-continuation"},isMeta:!0,skipSlashCommands:!0})}
+export{d6l,cAe,een,rjo,c6l,Kdt,Vdt};
+ // @bun @bytecode
+// (c) Anthropic PBC. All rights reserved. Use is subject to the Legal Agreements outlined here: https://code.claude.com/docs/en/legal-and-compliance.
+
+// Version: 2.1.337
+import{je}from"

@@ -1,0 +1,6 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-681xc78t.js
+// Offset: 202291797
+// Region: 202291827 to 202292849
+
+")]);return u===null?null:e(f,{children:u})}async function he(){let n=Date.now();try{await cn(Dr(),Ke,ge),t(`[STARTUP] post-onboarding GB await ${Date.now()-n}ms`)}catch(u){if(t(`[STARTUP] post-onboarding GB await ${Date.now()-n}ms: ${u}`,{level:"warn"}),!(u instanceof Error&&u.message===ge))i(L(u))}return ayd(),null}function Oe(n){let A=E(4),{afterMs:u,onDone:f,children:P}=n,k,T;if(A[0]!==u||A[1]!==f)k=()=>{let _=setTimeout(f,u);return()=>clearTimeout(_)},T=[u,f],A[0]=u,A[1]=f,A[2]=k,A[3]=T;else k=A[2],T=A[3];return D(k,T),P}var ue={bedrock:{accepted:"tengu_bedrock_upgrade_accepted",declined:"tengu_bedrock_upgrade_declined",saveFailed:"tengu_bedrock_upgrade_save_failed",relaunch:"tengu_bedrock_upgrade_relaunch"},vertex:{accepted:"tengu_vertex_upgrade_accepted",declined:"tengu_vertex_upgrade_declined",saveFailed:"tengu_vertex_upgrade_save_failed",relaunch:"tengu_vertex_upgrade_relaunch"}};function Ae(n,u){let f=ue[n];return async(P)=>{if(Ee()!==n)return null;try{{let{startIsSureToBeRefused:M}=await import("

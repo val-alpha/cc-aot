@@ -1,0 +1,6 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-n2731pe0.js
+// Offset: 221359367
+// Region: 221359397 to 221360442
+
+");await K({waitForOAuthRefresh:!1});let pe=!bn&&gt!=="single-session";for(let s of Un)s.off("error",_r);try{process.exit(pe?Esc:0)}catch(s){process.kill(process.pid,"SIGKILL")}}class Dn extends Error{constructor(e){super(e);this.name="BridgeHeadlessPermanentError"}}function fo(e,n){if(!e)return null;let u=n??"Remote Control is disabled by your organization's policy.";if(e==="org_denied")return new Dn(u);if(e==="latched")return new A(u,"Remote Control denied: HIPAA latch from an earlier organization (transient, re-evaluated on respawn)");if(e==="route_missing")return new A(u,"Remote Control denied: policy route not served (404)");return new A(u,"Remote Control denied: policy cache miss (transient)")}async function Iu(e,n){let{dir:u,log:o}=e,E=MS();if(E)throw new A(`${E} \u2014 Remote Control sessions are not started unwrapped; the worker retries once the launcher is fixed`,"Remote Control worker refused: corporate launcher unresolvable (transient)");dw(u);let{setOriginalCwd:f,setCwdState:P,isHomeDirectorySession:T}=await import("

@@ -1,0 +1,6 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-59xmxtwz.js
+// Offset: 229328925
+// Region: 229328955 to 229329848
+
+").reportLostSubagentReplEvals;let e_=new rC({drain:Je,messageQueue:Ke,getTasks:()=>E().tasks,canUseTool:R,maxBudgetUsd:U.maxBudgetUsd}),RV=e_.startStrandedResume(gw(E,D)),bV=pB(o.sessionState),CV=o.isRemoteTransport()?void 0:tL(o.sessionState,tn,()=>Mr!==null||ci!==void 0,e.host.clock),AV=eL({store:Se,drain:Je,io:o,ccrRecap:e.ccrRecap,stopping:()=>Go()||$t(),idleAllowedAtTurnEnd:()=>Ln.retirement===void 0&&Bf()});if(EN({messageQueue:Ke,drain:Je,routeWakes:()=>e_.route(),kick:()=>void li()}),WF({toolState:go,registry:go.get(Eb),lateOutcomes:go.get(clt),askAboutGivenUpCalls:(q)=>pMl(go,q),messageQueue:Ke,drain:Je,permissionMode:()=>E().toolPermissionContext.mode}),le)t(`[print.ts] Auto-resuming deferred tool: ${le.toolName} (${le.toolUseID})`),Ke.enqueue({rowSource:"harness",mode:"prompt",agentId:dt(),value:DJs(),uuid:Zs(),isMeta:!0}),li();{let{setOnEnqueue:q}=import.meta.require("

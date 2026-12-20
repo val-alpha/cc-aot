@@ -1,0 +1,6 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-x9v3prfm.js
+// Offset: 247187338
+// Region: 247187368 to 247188296
+
+"),F=g===void 0?void 0:await R(p.map((r)=>`${g}/${r}`),_),y=p.filter((r)=>F?.has(`${g}/${r}`)===!1),O=y.map((r)=>`${g}/${r}`);await Promise.all(Array.from({length:Math.max(1,A-1)},async()=>{for(let r=y.shift();r!==void 0&&!_.aborted;r=y.shift())await E(`${g}/${r}`,I,AbortSignal.any([_,AbortSignal.timeout(W)]))}));let w=(await T(c,m,!0)).length===0?"stored":"still_waiting";if(w==="stored"&&O.length>0)H(O,o);return{summary:w,output:{status:w}}}async function b(t){let e=[];for(let o of t)e.push(await M(o).then(({size:s})=>s,()=>{return}));return e}async function H(t,e){try{if(await e()){let o=await b(t);setTimeout(U,v,t,o,e).unref()}}catch(o){i(L(o))}}function G(t,e){if(e===void 0)return"gone";if(e===t)return;return e>t?"grew":"shrank"}async function U(t,e,o){try{if(!await o())return;let s=await b(t),c=e.flatMap((m,p)=>m===void 0?[]:[G(m,s[p])]);if(c.length===0)return;let{logFeatureOk:a,logFeatureSad:d}=await import("

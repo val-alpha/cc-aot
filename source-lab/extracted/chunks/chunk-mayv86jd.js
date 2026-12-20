@@ -1,0 +1,6 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-mayv86jd.js
+// Offset: 197600382
+// Region: 197600412 to 197601305
+
+");return te({draftId:U.draft_id,description:E,type:U.type,title:U.title,area:U.area,attachTranscript:U.attach_transcript,surface:U.surface,messages:me?.messages??[],storageV5:me?.toolUseContext.storageV5,host:me?.toolUseContext.session?.host,credentials:me?.toolUseContext.credentials})}if(me===null)return{feedback_id:null,unavailable_reason:"no turn received yet"};let K=await MEt({messages:me.messages,description:E,surface:U?.surface??"sdk",storageV5:me.toolUseContext.storageV5,host:me.toolUseContext.session?.host,credentials:me.toolUseContext.credentials});return K.success?{feedback_id:K.feedbackId}:{feedback_id:null,is_zdr_org:K.isZdrOrg,failure_reason:K.failureReason,status_code:K.statusCode,unavailable_reason:gdt(K)}},submitSurveyFeedback:async(E)=>{if(me===null)return{feedback_id:null,unavailable_reason:"no turn received yet"};let{submitSurveyFeedbackForSdk:U}=await import("

@@ -1,0 +1,12 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-mg94kn7r.js
+// Offset: 242582977
+// Region: 242583007 to 242585125
+
+"),o=await WKl(e.listing.files,(i)=>Q(e.root,i,e.hashes[i.path]),J);return"missed"in o?o:r(Object.fromEntries(o),{mtime:ee})}async function oe(e){let r=await kZi(e);if(!Array.isArray(r))return ceo(e,r,"nothing");let o=await bhc(e);if(typeof o!=="string")return ceo(e,o,"nothing");let s=await khc(o,e);return"kind"in s?ceo(e,s,"uploading"):Shc(e,await KKl(e,s),r)}async function te(e,r){let o=await lBo(re(e));if("kind"in o)return o;if("missed"in o)return bZi(o);return o.length>HGs?QT("too-large"):oe(whc(o,e,r)).catch((i)=>QT("failed",[d(i)]))}async function se(e,r,o){let s=await q(e,r);return"kind"in s?s:te(s.plan,{organization:r.organization,mode:e.mode,signal:o,agreed:!0})}async function ie(e,r){let{refusal:o,organization:s,shown:i}=r;if(o!==void 0)return QT(o);if(s===void 0)return QT(vZi());return i!==void 0?se(xZi(e),{digest:i,drafts:r.drafts,organization:s},r.signal):QT("nobody-to-ask")}function ne(e,r){let o=r.question!==void 0&&RZi(r.question)!==e?.question,s=r.shown!==void 0&&LNr(r.shown)!==e?.lines;return e!==void 0&&(o||s)?"other-question":void 0}function pe(e,r){if(!(e.kind==="refused"&&e.refusal.kind==="stopped"))return;t(`plugin publish: stopped: ${e.refusal.details.join(" ")}`),r.appendSystemMessage?.(wu(mZi(e).join(`
+`),"warning"))}import{realpath as fe}from"fs/promises";import{resolve as ae}from"path";async function me(e,r,o){let s=ae(ue(),e.path);return r&&PZi([s,await fe(s).catch(()=>s)],o)?"write-denied":void 0}async function de(e,r,o){let s=SBo.of(o.session),i=s.get(r.toolUseId??""),a=i?.digest;s.delete(r.toolUseId??"");let p=i?.drafts===!0,n=CZi(e,o)??IFr()??ne(i,e)??(await AZi(e,o))?.refusal.kind??await me(e,p,o),l=await EZi(n),m=await ie(e,{shown:a,drafts:p,organization:l,refusal:n,signal:r.signal}),f=m.kind==="refused"?TZi(m,o):m;return pe(f,o),await(f.kind==="refused"?rn("plugin_publish",f.refusal.kind):qr("plugin_publish")),f}export{u as default,de as run};
+ // @bun @bytecode
+// (c) Anthropic PBC. All rights reserved. Use is subject to the Legal Agreements outlined here: https://code.claude.com/docs/en/legal-and-compliance.
+
+// Version: 2.1.337
+import{mh}from"

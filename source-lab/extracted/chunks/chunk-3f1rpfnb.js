@@ -1,0 +1,6 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-3f1rpfnb.js
+// Offset: 203800492
+// Region: 203800522 to 203801696
+
+")).createServingReadiness(),S=performance.now();await d.whenReady();let Y=Math.round(performance.now()-S),{cloudClient:k}=e,J=await(e.isEnabled??(()=>z5i({cloudClient:k})))();if(w=!0,!J)return!1;let Q=e.isEgressAllowed??aut;if(!Q())return t("[deviceBridge] skipped: non-essential egress disabled, non-first-party provider, or remote sessions policy-denied"),!1;if(o)return!1;if(r==="bridge"&&(e.isBridgeRefused??cAi)())return t("[deviceBridge] skipped: the bridge cannot check a device proof and trusted devices are required or unknown"),g=!0,m("device_bridge_register","trusted_devices_required_or_unknown"),e.onNotice?.($e,Il["serving_off.bridge_trusted_devices"]),!1;let M=await(e.getAccount??KG)(),H=e.orgUuid;if(!H||M.status!=="resolved")return l("tengu_device_bridge_skipped",{missing_org:H===void 0,missing_account:M.status==="missing",account_mismatch:M.status==="mismatch"}),t(`[deviceBridge] skipped: ${H?`account ${M.status}`:"no org"}`),!1;let{accountUuid:_e}=M,Te=PIr(xIr);if(A=de(),A.setGroup(SUs,[]),await ZUn(),await bWe(),o)return!1;let W=tne(void 0,{ignoringMute:!0});if(W===void 0){if(await FJn(),o)return!1}let ie=W===void 0&&!hA()&&iAn()?await import("

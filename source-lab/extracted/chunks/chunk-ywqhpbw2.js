@@ -1,0 +1,6 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-ywqhpbw2.js
+// Offset: 197599374
+// Region: 197599404 to 197600382
+
+"),fe=me.toolUseContext.getAppState();if(!q())return{canRewind:!1,error:"File rewinding is not enabled."};if(!K(fe.fileHistory,E))return{canRewind:!1,error:"No file checkpoint found for this message."};if(U?.dryRun??!1){let st=await te(fe.fileHistory,E);return{canRewind:!0,filesChanged:st?.filesChanged,insertions:st?.insertions,deletions:st?.deletions}}let Xe;try{Xe=await Fe(()=>fe.fileHistory,E)}catch(st){return{canRewind:!1,error:d(st)}}return{canRewind:!0,skippedLinks:Xe?.skippedLinks}},submitFeedback:async(E,U)=>{if(U?.draft_id==null){if(me===null)return{feedback_id:null,unavailable_reason:(ZUe().kind==="disabled"?DMe():null)??"no turn received yet"};if(U?.save_locally===!0)return C1s({messages:me.messages,description:E,surface:U?.surface??"sdk",storageV5:me.toolUseContext.storageV5,host:me.toolUseContext.session?.host})}await l9();let q=DMe();if(q)return{feedback_id:null,unavailable_reason:q};if(U?.draft_id!=null){let{submitDraftFromRequest:te}=await import("

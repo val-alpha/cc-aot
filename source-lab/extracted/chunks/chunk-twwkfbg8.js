@@ -1,0 +1,6 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-twwkfbg8.js
+// Offset: 186644438
+// Region: 186644468 to 186645681
+
+"),g=p()?.bridgeSessionId;s=typeof g==="string"?Nn(g):""}let u=(async()=>{let p,g={truncated:!1,pages:0},y=Date.now();try{p=await i({status:g,throwOnError:!0,exhaustive:!0,includeBridgeKind:!0,keepUntitledSince:Uie()?Date.now()-x:void 0,statuses:["active","paused"],pageSize:200,takeRequest:()=>e.requestsLeft()>0&&e.requests.push(Date.now())>0,requestReason:"agent_resolver",credentials:o})}catch(f){t(`[agents:cloud] session list threw: ${f instanceof TypeError?"malformed session-list response \u2014 ":""}${jdr(f)}`,{level:"error"});let S={duration_ms:Date.now()-y};if(!l&&jdr(f).endsWith("OAuth token lacks a scope this endpoint accepts"))return e.refused={credential:n,at:Date.now()},a("send_message_cloud_list","scope_refused",S),{sessions:[],unavailable:"gate_off"};m("send_message_cloud_list","fetch_failed",S);let b=e.failed;return e.failed={credential:n,at:Date.now(),wait:b?.credential===n?Math.min(2*b.wait||A,q):0},{sessions:[],unavailable:"fetch_failed"}}e.failed=void 0,e.lastReadRequests=g.truncated?L:g.pages,c("send_message_cloud_list",{duration_ms:Date.now()-y,page_count:g.pages,search_truncated:g.truncated});let h=!1;if(l){let{isRemoteControlPeerUnreachableFromHere:f}=import.meta.require("

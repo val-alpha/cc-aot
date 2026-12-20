@@ -1,0 +1,11 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-szcnsthq.js
+// Offset: 250619110
+// Region: 250619140 to 250621339
+
+";import{existsSync as l}from"fs";var k=64,b=16,p=new G(()=>({held:new Map,making:new Map})),c=f(()=>u({agent_id:n().regex(/^a[0-9a-f]{7,32}$/)})),E=f(()=>u({path:n().max(4096).regex(/^\/[^\p{C}\p{Zl}\p{Zp}]*$/u),branch:n().max(255).regex(/^[A-Za-z0-9_./-]*$/).optional(),headCommit:n().regex(/^[0-9a-f]{40,64}$/).optional()})),v=f(()=>u({outcome:B(["removed","kept","unknown"])}));function O(a,i){return p.of(a.session.host).held.get(i)?.path}async function S(a,i){let s=Ns(we());if(s===null)throw Error("the session is not in a git repository");let t=await HBe(uYn(a),{newIn:s}),o={path:t.worktreePath,branch:t.worktreeBranch,headCommit:t.headCommit,gitRoot:t.gitRoot,hookBased:t.hookBased};if(i.aborted){if(o.hookBased!==!0)await WSe(o.path,o.branch,o.gitRoot,!1,"agent_tool");i.throwIfAborted()}return o}async function M(a,i,s){let{agent_id:t}=c().parse(a),{held:o,making:e}=p.of(s.session.host),m=e.get(t),r=o.get(t)??(m===void 0?void 0:await m);if(r===void 0){if(o.size+e.size>=k){for(let[d,{path:h}]of o)if(!l(h))o.delete(d),tco(d)}if(o.size+e.size>=k||e.size>=b)throw Error("this server already holds its most subagent worktrees");let g=S(t,i);e.set(t,g);try{r=await g}finally{e.delete(t)}o.set(t,r),DCt(r.path,t)}return{summary:"subagent worktree made",output:{path:r.path,branch:r.branch,headCommit:r.headCommit}}}async function T(a,i,s){let{agent_id:t}=c().parse(a),{held:o}=p.of(s.session.host),e=o.get(t);if(e===void 0)return{summary:"no such worktree",output:{outcome:"unknown"}};if(e.hookBased===!0||e.headCommit===void 0||await ctn(e.path,e.headCommit)){if(e.gitRoot!==void 0)await Zqe(e.path,e.gitRoot);return{summary:"worktree kept",output:{outcome:"kept"}}}let{outcome:r}=await WSe(e.path,e.branch,e.gitRoot,!1,"agent_tool");if(r!=="removed")return{summary:"worktree kept",output:{outcome:"kept"}};return o.delete(t),tco(t),{summary:"worktree removed",output:{outcome:"removed"}}}export{O as heldSubagentWorktree,M as makeSubagentWorktree,T as removeSubagentWorktree};
+ // @bun @bytecode
+// (c) Anthropic PBC. All rights reserved. Use is subject to the Legal Agreements outlined here: https://code.claude.com/docs/en/legal-and-compliance.
+
+// Version: 2.1.337
+import{oWi,Apc}from"

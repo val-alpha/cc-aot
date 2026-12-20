@@ -1,0 +1,6 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-07475tah.js
+// Offset: 221345086
+// Region: 221345116 to 221346062
+
+"),Mt=WNo({baseUrl:De,getAccessToken:Qe,runnerVersion:{ISSUES_EXPLAINER:"report the issue at https://github.com/anthropics/claude-code/issues",PACKAGE_URL:"@anthropic-ai/claude-code",README_URL:"https://code.claude.com/docs/en/overview",VERSION:"2.1.337",FEEDBACK_CHANNEL:"https://github.com/anthropics/claude-code/issues",BUILD_TIME:"2026-12-04T04:46:11Z",GIT_SHA:"880a43ce831a9c306f0191847d8afc895dd017e8",HOOKS_WORKER_URL:"/$bunfs/root/src/plugins/functionHooks/hooks-worker/hooks-worker.js",DD_SOURCEMAP_GROUP:"default"}.VERSION,onDebug:t,onAuth401:(s)=>en(s,u,n),getTrustedDeviceToken:Gv,untrustedDevice:{recover:async(s)=>{let R=await ePe(s,u);return GJa(),R},hint:sEe},useCcrV2SessionCrud:nne}),Et=Rt,Sn;if(be){let{readBridgePointer:s,PERSISTED_SESSION_RESUME_WINDOW_MS:R,isPersistedStampFresh:x,freshProjectThreadSessionIds:F,freshParkedProjectThreadSessionIds:oe,isBridgePointerWriterAlive:we,environmentRevivedAtAfter:it}=await import("

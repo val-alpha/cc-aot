@@ -1,0 +1,11 @@
+// Extracted from Claude Code v2.1.337 JIT binary
+// Chunk: chunk-s7a4neh0.js
+// Offset: 199772294
+// Region: 199772324 to 199774313
+
+")]);if(n(l()))process.stderr.write("Plugin flags before `remote-control` are not used: sessions would not protect those folders. Install the plugin, or set CLAUDE_CODE_PLUGIN_DIRS to a folder outside the project.\n");await P(i,e,o,t)}var D=new Map([["verbose",()=>!0],["debug",()=>!0],["debugToStderr",()=>!0],["debugFile",()=>!0],["axScreenReader",()=>!0],["workload",()=>!0],["sessionId",()=>!0],["name",()=>!0],["remoteControlSessionNamePrefix",()=>!0],["pluginDir",()=>!0],["pluginDirNoMcp",()=>!0],["pluginUrl",()=>!0],["addDir",()=>!0],["ide",()=>!0],["chrome",(e)=>e===!0],["model",()=>!0],["effort",()=>!0],["fallbackModel",()=>!0],["betas",()=>!0],["thinking",()=>!0],["thinkingDisplay",()=>!0],["maxThinkingTokens",()=>!0],["autocompact",()=>!0],["allowedTools",()=>!0],["dangerouslySkipPermissions",()=>!0],["allowDangerouslySkipPermissions",()=>!0],["enableAutoMode",()=>!0],["bare",()=>!0]]);function v(e){return e.filter(({key:o,value:t})=>!D.get(o)?.(t)).map(({flag:o})=>o)}function L(e){let o=e.map((n)=>`\`${n}\``).join(", "),[t,r]=e.length===1?["it","is"]:["them","are"],i=(e.includes("--permission-mode")?" Set the permission mode with `claude remote-control --permission-mode <mode>`.":"")+(e.includes("--settings")?" Pass settings with `claude remote-control --settings <file>`.":"");return`Error: ${o} before \`remote-control\` ${r} not carried over to the sessions Remote Control starts, so Remote Control refuses to start rather than drop ${t} \u2014 remove ${t}, and give Remote Control's own options after the verb (see \`claude remote-control --help\`).`+i}export{B as enterRemoteControl,_ as refuseRemoteControlIneligible,b as refuseRemoteControlLocally,L as rootOptionsRefusedMessage,v as rootOptionsRemoteControlRefuses,P as startRemoteControl};
+ // @bun @bytecode
+// (c) Anthropic PBC. All rights reserved. Use is subject to the Legal Agreements outlined here: https://code.claude.com/docs/en/legal-and-compliance.
+
+// Version: 2.1.337
+import{n,ce,x,u}from"
