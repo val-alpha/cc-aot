@@ -1,8 +1,8 @@
-# 10 Putaran Kedua -- Deep Analysis Results
+# Rounds 11-20: Deep Analysis Results
 
 Hasil 10 putaran pencarian dengan pendekatan deep analysis (bukan counting saja).
 
-## ROUND1: Function Body Extraction
+## ROUND11: Function Body Extraction
 
 **Metode**: Extract complete function bodies dari chunks dengan brace matching.
 
@@ -16,19 +16,19 @@ Contoh functions:
 
 **Kesimpulan**: Terdapat transport/communication layer (kemungkinan MCP atau IPC).
 
-## ROUND2: UI Components Analysis
+## ROUND12: UI Components Analysis
 
 **Ditemukan**: 50 chunks mengandung UI component references.
 
 Components: Button, Input, Select, Progress, Svg, Fragment, hoverOf, autoFocus
 
-## ROUND3: Configuration Schemas
+## ROUND13: Configuration Schemas
 
 **Ditemukan**: 38 chunks mengandung schema definitions.
 
 Patterns: `schema`, `properties`, `required`, JSON Schema structures
 
-## ROUND4: Error Messages Context
+## ROUND14: Error Messages Context
 
 **Ditemukan**: 203 error messages dengan context.
 
@@ -38,27 +38,27 @@ Sample errors:
 - "RemoteAgentTask archive failed"
 - "coordinator Bash read-only check threw"
 
-## ROUND5: Prompt Templates
+## ROUND15: Prompt Templates
 
 **Ditemukan**: 55 chunks mengandung prompt templates.
 
-## ROUND6: Tool Definitions
+## ROUND16: Tool Definitions
 
 **Ditemukan**: 83 chunks mengandung tool definitions.
 
-## ROUND7: Model Configurations
+## ROUND17: Model Configurations
 
 **Ditemukan**: 63 chunks mengandung model configurations.
 
-## ROUND8: Session Management
+## ROUND18: Session Management
 
 **Ditemukan**: 112 chunks mengandung session management logic.
 
-## ROUND9: Plugin System
+## ROUND19: Plugin System
 
 **Ditemukan**: 84 chunks mengandung plugin system references.
 
-## ROUND10: Unexplored Features
+## ROUND20: Unexplored Features
 
 **Fitur baru ditemukan**:
 
