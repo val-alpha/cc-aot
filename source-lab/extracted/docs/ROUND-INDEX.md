@@ -1,6 +1,6 @@
 # Round Tracking Index
 
-Tracking semua putaran pencarian. Setiap batch 10 putaran, numbering kumulatif.
+Tracking semua putaran pencarian. Numbering kumulatif.
 
 ## Batch Structure
 
@@ -9,23 +9,18 @@ Tracking semua putaran pencarian. Setiap batch 10 putaran, numbering kumulatif.
 | Batch 1 | ROUND1-ROUND10 | Done |
 | Batch 2 | ROUND11-ROUND20 | Done |
 | Batch 3 | ROUND21-ROUND40 | Done |
-| Batch 4 | ROUND41-ROUND60 | Next |
+| Batch 4 | ROUND41-ROUND100 | Done |
+| Batch 5 | ROUND101+ | Next |
 
-## Batch 1: Rounds 1-10
+## Batch Summaries
 
-Summary: `TEN-ROUND-SCAN.md`
-Individual docs: `rounds/ROUND1-10-*.md`
+| Batch | Rounds | Summary File |
+|-------|--------|--------------|
+| 1 | 1-10 | `TEN-ROUND-SCAN.md` |
+| 2 | 11-20 | `ROUNDS-11-20.md` |
+| 3 | 21-40 | `ROUNDS-21-40.md` |
+| 4 | 41-100 | `ROUNDS-41-100.md` |
 
-## Batch 2: Rounds 11-20
+## Total Rounds Completed
 
-Summary: `ROUNDS-11-20.md`
-Focus: Deep analysis (function bodies, UI, schemas, errors, prompts, tools, models, sessions, plugins)
-
-## Batch 3: Rounds 21-40
-
-Summary: `ROUNDS-21-40.md`
-Focus: Deep research on new features (ultraplan, coordinator, side_question) + content distribution
-
-## Batch 4: Rounds 41-60 (Next)
-
-Akan ditentukan saat batch 4 dimulai.
+**100 rounds** across 4 batches.
