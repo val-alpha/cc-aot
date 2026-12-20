@@ -10,7 +10,7 @@ extracted/
 │   ├── tasks/     # Dokumentasi Task 1-3
 │   ├── rounds/    # Dokumentasi ROUND1-10
 │   └── ...        # Dokumentasi lainnya
-├── source/        # TypeScript source files (dengan type annotations)
+├── source/        # TypeScript source files
 ├── raw/           # Raw extracted JavaScript & data
 └── chunks/        # 1211 extracted chunk files (16 MB)
 ```
@@ -19,17 +19,20 @@ extracted/
 
 | File | Deskripsi |
 |------|-----------|
-| `ROUNDS-1-100-SUMMARY.md` | **Summary komprehensif rounds 1-100** |
-| `CLAUDE-CODE-FEATURE-MAP.md` | **Feature mapping Claude Code** (22 kategori) |
-| `ROUND-INDEX.md` | Index tracking semua rounds |
-| `TEN-ROUND-SCAN.md` | Batch 1 summary (rounds 1-10) |
-| `ROUNDS-11-20.md` | Batch 2 summary (rounds 11-20) |
-| `ROUNDS-21-40.md` | Batch 3 summary (rounds 21-40) |
-| `ROUNDS-41-100.md` | Batch 4 summary (rounds 41-100) |
+| `ROUNDS-1-100-SUMMARY.md` | Summary komprehensif rounds 1-100 |
+| `CLAUDE-CODE-FEATURE-MAP.md` | Feature mapping (22 kategori) |
+| `DEEP-RESEARCH-VERIFICATION.md` | Verifikasi fitur vs dokumentasi resmi |
+| `SOURCE-GROUPS.md` | Pengelompokan source code |
+| `ROUND-CHECK-PLAN.md` | Plan untuk round check batch 5 |
+| `ROUND-INDEX.md` | Index tracking rounds |
+| `TEN-ROUND-SCAN.md` | Batch 1 summary |
+| `ROUNDS-11-20.md` | Batch 2 summary |
+| `ROUNDS-21-40.md` | Batch 3 summary |
+| `ROUNDS-41-100.md` | Batch 4 summary |
 | `tasks/` | Dokumentasi Task 1-3 |
-| `rounds/` | Dokumentasi ROUND1-10 individual |
+| `rounds/` | Dokumentasi ROUND1-10 |
 | `FEATURES.md` | Ringkasan fitur utama |
-| `FEATURES-v2.md` | Inventory fitur lengkap v2 |
+| `FEATURES-v2.md` | Inventory fitur v2 |
 | `DEEP-INVENTORY.md` | Env vars, API, internal systems |
 | `DEEP-RESEARCH.md` | Deep research workflow |
 | `TERMINAL-UI.md` | Terminal UI architecture |
@@ -53,7 +56,7 @@ extracted/
 | `deep-research-workflow.js` | Deep research workflow (raw) |
 | `ink-nodes.js` | Ink node types |
 | `ink-renderer.js` | Yoga layout engine |
-| `extracted-constructs.json` | Metadata constructs (1.8 MB) |
+| `extracted-constructs.json` | Metadata constructs |
 
 ## chunks/ - Extracted Chunk Files
 
@@ -63,4 +66,5 @@ extracted/
 
 - Binary: Claude Code v2.1.337 (JIT) dari GitHub releases
 - AOT comparison: Claude Code v2.1.339 dari GitHub releases
+- Dokumentasi resmi: code.claude.com/docs
 - Repo: https://github.com/val-alpha/cc-aot
